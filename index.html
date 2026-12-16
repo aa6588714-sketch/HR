@@ -9,15 +9,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      /* لوحة ألوان جذابة: الكحلي الملكي + السماوي المضيء + المرجاني + الزمردي */
       --navy-deep: #0b132b;
       --navy-mid: #1c2541;
-      --primary: #2563eb;          /* أزرق ملكي مشرق */
-      --cyan: #06b6d4;             /* سماوي مضيء */
-      --emerald: #10b981;          /* زمردي للموافقات */
-      --coral: #f43f5e;            /* مرجاني جذاب للتنبيهات والرفض */
-      --amber: #f59e0b;            /* ذهبي للمعلق */
-      --violet: #7c3aed;           /* بنفسجي ملكي للتدرجات */
+      --primary: #2563eb;
+      --cyan: #06b6d4;
+      --emerald: #10b981;
+      --coral: #f43f5e;
+      --amber: #f59e0b;
+      --violet: #7c3aed;
 
       --bg-body: #eef3f9;
       --bg-card: #ffffff;
@@ -35,375 +34,187 @@
 
     /* ================= ANIMATED BUTTONS ================= */
     .btn-anim {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 10px 22px;
-      border: none;
-      border-radius: 12px;
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: #fff;
+      position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 22px; border: none; border-radius: 12px; font-size: 0.92rem; font-weight: 700; color: #fff;
       background: linear-gradient(135deg, #2563eb 0%, #06b6d4 50%, #7c3aed 100%);
-      background-size: 220% auto;
-      cursor: pointer;
-      overflow: hidden;
-      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
-      transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+      background-size: 220% auto; cursor: pointer; overflow: hidden;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3); transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
     }
-
     .btn-anim::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 55%;
-      height: 100%;
+      content: ''; position: absolute; top: 0; left: -100%; width: 55%; height: 100%;
       background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
-      transform: skewX(-25deg);
-      transition: 0.65s;
+      transform: skewX(-25deg); transition: 0.65s;
     }
-
     .btn-anim:hover::before { left: 150%; }
-    .btn-anim:hover {
-      background-position: right center;
-      transform: translateY(-3px) scale(1.02);
-      box-shadow: 0 14px 28px rgba(6, 182, 212, 0.38);
-    }
+    .btn-anim:hover { background-position: right center; transform: translateY(-3px) scale(1.02); box-shadow: 0 14px 28px rgba(6, 182, 212, 0.38); }
     .btn-anim:active { transform: translateY(1px) scale(0.97); }
-    .btn-anim:hover svg.spin-hover { transform: rotate(90deg); }
+    .btn-anim:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
     .btn-anim svg { transition: transform 0.35s ease; }
+    .btn-anim:hover svg.spin-hover { transform: rotate(90deg); }
 
     .btn-approve {
       background: linear-gradient(135deg, #059669, #10b981);
-      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
-      padding: 6px 14px;
-      font-size: 0.82rem;
-      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3); padding: 6px 14px; font-size: 0.82rem; border-radius: 10px;
     }
-    .btn-approve:hover { box-shadow: 0 8px 20px rgba(16, 185, 129, 0.45); }
-
     .btn-reject {
       background: linear-gradient(135deg, #e11d48, #f43f5e);
-      box-shadow: 0 4px 12px rgba(244, 63, 94, 0.3);
-      padding: 6px 14px;
-      font-size: 0.82rem;
-      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(244, 63, 94, 0.3); padding: 6px 14px; font-size: 0.82rem; border-radius: 10px;
     }
-    .btn-reject:hover { box-shadow: 0 8px 20px rgba(244, 63, 94, 0.45); }
 
     .btn-outline {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 15px;
-      border-radius: 11px;
-      border: 1.5px solid var(--border);
-      background: #fff;
-      color: var(--text-main);
-      font-weight: 700;
-      font-size: 0.85rem;
-      cursor: pointer;
-      transition: var(--transition);
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 15px; border-radius: 11px;
+      border: 1.5px solid var(--border); background: #fff; color: var(--text-main); font-weight: 700; font-size: 0.85rem;
+      cursor: pointer; transition: var(--transition);
     }
-    .btn-outline:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-      background: #eff6ff;
-      transform: translateY(-2px);
-      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.14);
-    }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); background: #eff6ff; transform: translateY(-2px); }
 
     .icon-btn {
       width: 34px; height: 34px; border-radius: 10px; border: none;
-      display: inline-flex; align-items: center; justify-content: center;
-      cursor: pointer; transition: var(--transition);
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: var(--transition);
     }
-    .icon-btn.view { background: #e0f2fe; color: #0284c7; }
-    .icon-btn.view:hover { background: #0284c7; color: #fff; transform: scale(1.1); }
     .icon-btn.del { background: #ffe4e6; color: #e11d48; }
     .icon-btn.del:hover { background: #e11d48; color: #fff; transform: scale(1.1) rotate(8deg); }
 
     .ripple {
-      position: absolute; border-radius: 50%;
-      background: rgba(255, 255, 255, 0.48);
+      position: absolute; border-radius: 50%; background: rgba(255, 255, 255, 0.48);
       transform: scale(0); animation: rippleAnim 0.6s linear; pointer-events: none;
     }
     @keyframes rippleAnim { to { transform: scale(4); opacity: 0; } }
 
-    /* ================= LOGIN SCREEN ================= */
+    /* ================= LOGIN VIEW ================= */
     #loginView {
-      position: fixed; inset: 0; z-index: 5000;
-      display: flex; align-items: center; justify-content: center; padding: 20px;
-      background: radial-gradient(circle at top right, #1e1b4b, #0b132b 55%, #0f172a 100%);
-      overflow-y: auto;
+      position: fixed; inset: 0; z-index: 5000; display: flex; align-items: center; justify-content: center; padding: 20px;
+      background: radial-gradient(circle at top right, #1e1b4b, #0b132b 55%, #0f172a 100%); overflow-y: auto;
     }
-
-    .aurora-orb {
-      position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.45;
-      animation: floatOrb 9s ease-in-out infinite alternate; pointer-events: none;
-    }
+    .aurora-orb { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.45; animation: floatOrb 9s ease-in-out infinite alternate; pointer-events: none; }
     .orb-1 { width: 380px; height: 380px; background: #2563eb; top: -80px; right: -80px; }
     .orb-2 { width: 320px; height: 320px; background: #06b6d4; bottom: -60px; left: -60px; animation-delay: 2s; }
     .orb-3 { width: 260px; height: 260px; background: #f43f5e; top: 45%; left: 30%; opacity: 0.25; animation-delay: 4s; }
-
-    @keyframes floatOrb {
-      from { transform: translate(0, 0) scale(1); }
-      to { transform: translate(30px, -25px) scale(1.12); }
-    }
+    @keyframes floatOrb { from { transform: translate(0,0) scale(1); } to { transform: translate(30px,-25px) scale(1.12); } }
 
     .login-card {
-      position: relative; z-index: 2;
-      width: 100%; max-width: 450px;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(20px);
-      border-radius: 26px;
-      padding: 34px 30px;
-      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
-      border: 1px solid rgba(255, 255, 255, 0.5);
+      position: relative; z-index: 2; width: 100%; max-width: 440px;
+      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(20px);
+      border-radius: 26px; padding: 34px 30px; box-shadow: 0 30px 60px rgba(0,0,0,0.4);
       animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
+    @keyframes popIn { from { opacity: 0; transform: scale(0.92) translateY(20px); } to { opacity: 1; transform: scale(1) translateY(0); } }
 
-    @keyframes popIn {
-      from { opacity: 0; transform: scale(0.92) translateY(20px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
-    }
-
-    .login-brand {
-      display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 24px;
-    }
+    .login-brand { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 24px; }
     .login-brand-icon {
-      width: 62px; height: 62px; border-radius: 18px;
-      background: linear-gradient(135deg, #2563eb, #06b6d4);
-      display: flex; align-items: center; justify-content: center;
-      color: #fff; margin-bottom: 12px;
+      width: 62px; height: 62px; border-radius: 18px; background: linear-gradient(135deg, #2563eb, #06b6d4);
+      display: flex; align-items: center; justify-content: center; color: #fff; margin-bottom: 12px;
       box-shadow: 0 12px 24px rgba(37, 99, 235, 0.35);
     }
     .login-brand h1 { font-size: 1.45rem; font-weight: 900; color: var(--navy-deep); }
-    .login-brand p { font-size: 0.88rem; color: var(--text-muted); margin-top: 2px; }
+    .login-brand p { font-size: 0.88rem; color: var(--text-muted); }
 
-    .input-group { margin-bottom: 16px; position: relative; }
+    .input-group { margin-bottom: 16px; }
     .input-group label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 6px; color: var(--navy-mid); }
     .input-wrap { position: relative; display: flex; align-items: center; }
     .input-wrap input {
-      width: 100%; padding: 11px 42px 11px 14px;
-      border-radius: 12px; border: 1.5px solid var(--border);
+      width: 100%; padding: 11px 42px 11px 14px; border-radius: 12px; border: 1.5px solid var(--border);
       font-size: 0.92rem; outline: none; transition: var(--transition); background: #f8fafc;
     }
-    .input-wrap input:focus {
-      border-color: var(--primary); background: #fff;
-      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
-    }
-    .input-icon-r {
-      position: absolute; right: 13px; color: var(--text-muted); pointer-events: none;
-    }
-    .toggle-pass {
-      position: absolute; left: 12px; background: none; border: none; cursor: pointer; color: var(--text-muted);
-    }
-
-    .quick-demo-box {
-      margin-top: 20px; padding-top: 16px; border-top: 1px dashed var(--border);
-    }
-    .quick-demo-box p { font-size: 0.8rem; color: var(--text-muted); text-align: center; margin-bottom: 10px; font-weight: 600; }
-    .quick-demo-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .input-wrap input:focus { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14); }
+    .input-icon-r { position: absolute; right: 13px; color: var(--text-muted); pointer-events: none; }
+    .toggle-pass { position: absolute; left: 12px; background: none; border: none; cursor: pointer; color: var(--text-muted); font-size: 1rem; }
 
     /* ================= APP SHELL ================= */
     #appView { display: none; }
-
     .topbar {
       position: fixed; top: 0; left: 0; right: 0; height: 70px;
       background: linear-gradient(135deg, #0b132b 0%, #1e3a8a 55%, #0891b2 100%);
-      color: #fff; display: flex; align-items: center; justify-content: space-between;
-      padding: 0 22px; z-index: 1000;
+      color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 22px; z-index: 1000;
       box-shadow: 0 6px 24px rgba(11, 19, 43, 0.25);
     }
-
     .topbar-right { display: flex; align-items: center; gap: 14px; }
     .brand-pill {
-      background: rgba(255, 255, 255, 0.96); padding: 6px 14px; border-radius: 12px;
+      background: rgba(255,255,255,0.96); padding: 6px 14px; border-radius: 12px;
       display: flex; align-items: center; gap: 7px; font-weight: 900; font-size: 1.08rem;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
     }
-    .brand-pill span {
-      background: linear-gradient(135deg, #2563eb, #06b6d4);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
+    .brand-pill span { background: linear-gradient(135deg, #2563eb, #06b6d4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
 
     .menu-btn {
-      background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #fff; width: 40px; height: 40px; border-radius: 11px; cursor: pointer;
-      display: flex; align-items: center; justify-content: center; transition: var(--transition);
+      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22); color: #fff;
+      width: 40px; height: 40px; border-radius: 11px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: var(--transition);
     }
-    .menu-btn:hover { background: rgba(255, 255, 255, 0.26); transform: rotate(90deg); }
+    .menu-btn:hover { background: rgba(255,255,255,0.26); transform: rotate(90deg); }
 
     .topbar-left { display: flex; align-items: center; gap: 10px; }
+    .role-pill { padding: 5px 12px; border-radius: 50px; font-size: 0.78rem; font-weight: 800; background: rgba(6, 182, 212, 0.25); border: 1px solid rgba(6, 182, 212, 0.5); color: #cffafe; }
+    .role-pill.manager { background: rgba(244, 63, 94, 0.25); border-color: rgba(244, 63, 94, 0.6); color: #ffe4e6; }
 
-    .role-pill {
-      padding: 5px 12px; border-radius: 50px; font-size: 0.78rem; font-weight: 800;
-      background: rgba(6, 182, 212, 0.25); border: 1px solid rgba(6, 182, 212, 0.5); color: #cffafe;
-    }
-    .role-pill.manager {
-      background: rgba(244, 63, 94, 0.25); border-color: rgba(244, 63, 94, 0.6); color: #ffe4e6;
-    }
+    .user-chip { display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.12); padding: 5px 12px; border-radius: 50px; border: 1px solid rgba(255,255,255,0.2); }
+    .user-avatar { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #06b6d4, #3b82f6); display: flex; align-items: center; justify-content: center; font-weight: 800; border: 2px solid #fff; }
+    .logout-btn { background: rgba(244, 63, 94, 0.88); color: #fff; border: none; padding: 8px 14px; border-radius: 10px; font-weight: 700; font-size: 0.82rem; cursor: pointer; display: flex; align-items: center; gap: 6px; transition: var(--transition); }
+    .logout-btn:hover { background: #e11d48; transform: translateY(-2px); }
 
-    .user-chip {
-      display: flex; align-items: center; gap: 10px;
-      background: rgba(255, 255, 255, 0.12); padding: 5px 12px; border-radius: 50px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-    }
-    .user-avatar {
-      width: 36px; height: 36px; border-radius: 50%;
-      background: linear-gradient(135deg, #06b6d4, #3b82f6);
-      display: flex; align-items: center; justify-content: center; font-weight: 800; border: 2px solid #fff;
-    }
-    .logout-btn {
-      background: rgba(244, 63, 94, 0.85); color: #fff; border: none;
-      padding: 8px 14px; border-radius: 10px; font-weight: 700; font-size: 0.82rem;
-      cursor: pointer; display: flex; align-items: center; gap: 6px; transition: var(--transition);
-    }
-    .logout-btn:hover { background: #e11d48; transform: translateY(-2px); box-shadow: 0 6px 15px rgba(244, 63, 94, 0.4); }
-
-    /* ================= SIDEBAR ================= */
+    /* ================= SIDEBAR & CONTENT ================= */
     .sidebar {
-      width: 270px; background: #ffffff; border-left: 1px solid var(--border);
-      padding: 20px 14px; position: fixed; top: 70px; bottom: 0; right: 0;
-      overflow-y: auto; transition: var(--transition); z-index: 900;
-      box-shadow: -4px 0 24px rgba(11, 19, 43, 0.04);
+      width: 270px; background: #fff; border-left: 1px solid var(--border); padding: 20px 14px;
+      position: fixed; top: 70px; bottom: 0; right: 0; overflow-y: auto; transition: var(--transition); z-index: 900;
     }
     .sidebar.collapsed { transform: translateX(100%); }
-
-    .nav-title {
-      font-size: 0.76rem; font-weight: 800; color: var(--text-muted);
-      padding: 14px 12px 6px; letter-spacing: 0.4px;
-    }
-
+    .nav-title { font-size: 0.76rem; font-weight: 800; color: var(--text-muted); padding: 14px 12px 6px; }
     .nav-item {
-      position: relative; display: flex; align-items: center; gap: 11px; width: 100%;
-      padding: 11px 14px; margin-bottom: 5px; border: none; background: transparent;
-      color: var(--text-main); font-size: 0.92rem; font-weight: 700; border-radius: 13px;
-      cursor: pointer; text-align: right; transition: var(--transition); overflow: hidden;
+      position: relative; display: flex; align-items: center; gap: 11px; width: 100%; padding: 11px 14px; margin-bottom: 5px;
+      border: none; background: transparent; color: var(--text-main); font-size: 0.92rem; font-weight: 700;
+      border-radius: 13px; cursor: pointer; text-align: right; transition: var(--transition); overflow: hidden;
     }
-    .nav-item svg { width: 20px; height: 20px; color: var(--text-muted); transition: var(--transition); flex-shrink: 0; }
     .nav-item:hover { background: #eff6ff; color: var(--primary); transform: translateX(-5px); }
-    .nav-item:hover svg { color: var(--primary); transform: scale(1.15); }
-    .nav-item.active {
-      background: linear-gradient(135deg, #2563eb 0%, #06b6d4 100%);
-      color: #fff; box-shadow: 0 8px 18px rgba(37, 99, 235, 0.28);
-    }
-    .nav-item.active svg { color: #fff; }
-
-    .nav-badge {
-      margin-right: auto; background: var(--coral); color: #fff;
-      font-size: 0.72rem; font-weight: 800; padding: 2px 8px; border-radius: 20px;
-      animation: pulseBadge 1.8s infinite;
-    }
+    .nav-item.active { background: linear-gradient(135deg, #2563eb 0%, #06b6d4 100%); color: #fff; box-shadow: 0 8px 18px rgba(37, 99, 235, 0.28); }
+    .nav-badge { margin-right: auto; background: var(--coral); color: #fff; font-size: 0.72rem; font-weight: 800; padding: 2px 8px; border-radius: 20px; animation: pulseBadge 1.8s infinite; }
     @keyframes pulseBadge { 0%,100%{transform:scale(1)} 50%{transform:scale(1.12)} }
 
-    /* ================= MAIN CONTENT ================= */
-    .main-content {
-      margin-right: 270px; padding: 94px 24px 30px; transition: var(--transition);
-    }
+    .main-content { margin-right: 270px; padding: 94px 24px 30px; transition: var(--transition); }
     .main-content.expanded { margin-right: 0; }
-
     .page-view { display: none; animation: fadeUp 0.35s ease forwards; }
     .page-view.active { display: block; }
     @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
 
-    .card {
-      background: var(--bg-card); border-radius: var(--radius); padding: 20px;
-      border: 1px solid var(--border); box-shadow: var(--shadow-sm);
-      transition: var(--transition); margin-bottom: 20px;
-    }
+    .card { background: var(--bg-card); border-radius: var(--radius); padding: 20px; border: 1px solid var(--border); box-shadow: var(--shadow-sm); transition: var(--transition); margin-bottom: 20px; }
     .card:hover { box-shadow: var(--shadow-md); }
-
-    .page-header-bar {
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;
-      background: #fff; padding: 16px 22px; border-radius: var(--radius);
-      border: 1px solid var(--border); margin-bottom: 20px; box-shadow: var(--shadow-sm);
-    }
+    .page-header-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; background: #fff; padding: 16px 22px; border-radius: var(--radius); border: 1px solid var(--border); margin-bottom: 20px; box-shadow: var(--shadow-sm); }
     .page-header-title { display: flex; align-items: center; gap: 12px; font-size: 1.12rem; font-weight: 800; color: var(--navy-deep); }
-    .title-icon {
-      width: 42px; height: 42px; border-radius: 13px;
-      background: linear-gradient(135deg, rgba(37, 99, 235, 0.12), rgba(6, 182, 212, 0.15));
-      color: var(--primary); display: flex; align-items: center; justify-content: center;
-    }
+    .title-icon { width: 42px; height: 42px; border-radius: 13px; background: linear-gradient(135deg, rgba(37, 99, 235, 0.12), rgba(6, 182, 212, 0.15)); color: var(--primary); display: flex; align-items: center; justify-content: center; }
 
-    .perf-banner {
-      background: linear-gradient(135deg, #eff6ff 0%, #ecfeff 100%);
-      border: 1px solid #bae6fd; border-radius: 14px; padding: 16px 20px;
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
-    }
-    .perf-badge {
-      background: linear-gradient(135deg, #2563eb, #06b6d4); color: #fff;
-      padding: 6px 16px; border-radius: 50px; font-weight: 800; font-size: 0.95rem;
-      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.25);
-    }
+    .perf-banner { background: linear-gradient(135deg, #eff6ff 0%, #ecfeff 100%); border: 1px solid #bae6fd; border-radius: 14px; padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .perf-badge { background: linear-gradient(135deg, #2563eb, #06b6d4); color: #fff; padding: 6px 16px; border-radius: 50px; font-weight: 800; font-size: 0.95rem; }
 
-    /* ================= KPI GRID ================= */
-    .kpi-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 16px; margin-bottom: 22px;
-    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 22px; }
     .kpi-card {
-      background: #fff; border-radius: var(--radius); padding: 18px 20px;
-      border: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between;
-      box-shadow: var(--shadow-sm); transition: var(--transition); cursor: pointer; position: relative; overflow: hidden;
-    }
-    .kpi-card::after {
-      content: ''; position: absolute; bottom: 0; right: 0; width: 100%; height: 3.5px;
-      background: linear-gradient(90deg, var(--primary), var(--cyan));
-      transform: scaleX(0); transform-origin: right; transition: transform 0.35s ease;
+      background: #fff; border-radius: var(--radius); padding: 18px 20px; border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; box-shadow: var(--shadow-sm); transition: var(--transition); cursor: pointer;
     }
     .kpi-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
-    .kpi-card:hover::after { transform: scaleX(1); }
     .kpi-label { font-size: 0.86rem; color: var(--text-muted); font-weight: 700; margin-bottom: 4px; }
     .kpi-value { font-size: 1.4rem; font-weight: 900; color: var(--navy-deep); }
-    .kpi-icon {
-      width: 50px; height: 50px; border-radius: 15px; display: flex; align-items: center; justify-content: center;
-      color: #fff; transition: var(--transition);
-    }
-    .kpi-card:hover .kpi-icon { transform: rotate(-8deg) scale(1.1); }
-
-    .g-blue { background: linear-gradient(135deg, #2563eb, #60a5fa); box-shadow: 0 8px 16px rgba(37, 99, 235, 0.28); }
-    .g-cyan { background: linear-gradient(135deg, #0891b2, #22d3ee); box-shadow: 0 8px 16px rgba(6, 182, 212, 0.28); }
-    .g-emerald { background: linear-gradient(135deg, #059669, #34d399); box-shadow: 0 8px 16px rgba(16, 185, 129, 0.28); }
-    .g-amber { background: linear-gradient(135deg, #d97706, #fbbf24); box-shadow: 0 8px 16px rgba(245, 158, 11, 0.28); }
-    .g-coral { background: linear-gradient(135deg, #e11d48, #fb7185); box-shadow: 0 8px 16px rgba(244, 63, 94, 0.28); }
-    .g-violet { background: linear-gradient(135deg, #6d28d9, #a78bfa); box-shadow: 0 8px 16px rgba(124, 58, 237, 0.28); }
+    .kpi-icon { width: 50px; height: 50px; border-radius: 15px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.3rem; }
+    .g-blue { background: linear-gradient(135deg, #2563eb, #60a5fa); }
+    .g-cyan { background: linear-gradient(135deg, #0891b2, #22d3ee); }
+    .g-emerald { background: linear-gradient(135deg, #059669, #34d399); }
+    .g-amber { background: linear-gradient(135deg, #d97706, #fbbf24); }
+    .g-coral { background: linear-gradient(135deg, #e11d48, #fb7185); }
+    .g-violet { background: linear-gradient(135deg, #6d28d9, #a78bfa); }
 
     .dashboard-split { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
-
-    /* ================= DONUT CHART ================= */
     .donut-wrapper { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 18px 0; }
     .donut-container { position: relative; width: 200px; height: 200px; }
     .donut-svg { transform: rotate(-90deg); width: 100%; height: 100%; }
     .donut-bg { fill: none; stroke: #e2e8f0; stroke-width: 17; }
-    .donut-progress {
-      fill: none; stroke: url(#donutGrad); stroke-width: 17; stroke-linecap: round;
-      stroke-dasharray: 502.65; stroke-dashoffset: 110.58;
-    }
-    .donut-center {
-      position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
-    }
+    .donut-progress { fill: none; stroke: url(#donutGrad); stroke-width: 17; stroke-linecap: round; stroke-dasharray: 502.65; stroke-dashoffset: 110.58; }
+    .donut-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
     .donut-center strong { font-size: 1.75rem; font-weight: 900; color: var(--primary); }
     .donut-center span { font-size: 0.85rem; color: var(--text-muted); font-weight: 600; }
 
-    /* ================= TABLES & BADGES ================= */
     .table-responsive { overflow-x: auto; border-radius: 12px; }
     table { width: 100%; border-collapse: collapse; min-width: 680px; }
-    th {
-      background: #f8fafc; color: var(--text-muted); font-weight: 800; font-size: 0.83rem;
-      padding: 14px 16px; text-align: right; border-bottom: 2px solid var(--border); white-space: nowrap;
-    }
+    th { background: #f8fafc; color: var(--text-muted); font-weight: 800; font-size: 0.83rem; padding: 14px 16px; text-align: right; border-bottom: 2px solid var(--border); white-space: nowrap; }
     td { padding: 14px 16px; border-bottom: 1px solid #f1f5f9; font-size: 0.89rem; vertical-align: middle; }
     tbody tr:hover { background: #f8fafc; }
 
-    .badge {
-      display: inline-flex; align-items: center; gap: 5px; padding: 4px 12px;
-      border-radius: 50px; font-size: 0.77rem; font-weight: 800; white-space: nowrap;
-    }
+    .badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 12px; border-radius: 50px; font-size: 0.77rem; font-weight: 800; white-space: nowrap; }
     .b-success { background: #d1fae5; color: #047857; border: 1px solid #6ee7b7; }
     .b-warning { background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; }
     .b-danger { background: #ffe4e6; color: #be123c; border: 1px solid #fda4af; }
@@ -411,48 +222,22 @@
     .b-neutral { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
 
     .filters-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 18px; }
-    .form-control {
-      padding: 9px 14px; border-radius: 11px; border: 1.5px solid var(--border);
-      background: #fff; font-size: 0.88rem; color: var(--text-main); outline: none; transition: var(--transition);
-    }
+    .form-control { padding: 9px 14px; border-radius: 11px; border: 1.5px solid var(--border); background: #fff; font-size: 0.88rem; color: var(--text-main); outline: none; transition: var(--transition); }
     .form-control:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14); }
 
-    /* ================= MODAL & TOAST ================= */
-    .modal-overlay {
-      position: fixed; inset: 0; background: rgba(11, 19, 43, 0.6); backdrop-filter: blur(5px);
-      display: none; align-items: center; justify-content: center; z-index: 3000; padding: 20px;
-    }
+    .modal-overlay { position: fixed; inset: 0; background: rgba(11, 19, 43, 0.6); backdrop-filter: blur(5px); display: none; align-items: center; justify-content: center; z-index: 3000; padding: 20px; }
     .modal-overlay.open { display: flex; }
-    .modal-box {
-      background: #fff; width: 100%; max-width: 500px; border-radius: 22px; padding: 26px;
-      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3); animation: popIn 0.3s ease;
-    }
-    .modal-header {
-      display: flex; align-items: center; justify-content: space-between;
-      margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
-    }
+    .modal-box { background: #fff; width: 100%; max-width: 500px; border-radius: 22px; padding: 26px; box-shadow: 0 30px 60px rgba(0,0,0,0.3); animation: popIn 0.3s ease; }
+    .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
     .form-group { margin-bottom: 14px; }
     .form-group label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 6px; }
     .form-group .form-control { width: 100%; }
 
-    .notif-card {
-      background: #fff; border: 1px solid var(--border); border-radius: 15px;
-      padding: 16px 20px; margin-bottom: 12px; display: flex; align-items: flex-start; gap: 14px;
-      transition: var(--transition);
-    }
+    .notif-card { background: #fff; border: 1px solid var(--border); border-radius: 15px; padding: 16px 20px; margin-bottom: 12px; display: flex; align-items: flex-start; gap: 14px; transition: var(--transition); }
     .notif-card:hover { border-color: var(--cyan); transform: translateX(-4px); box-shadow: var(--shadow-md); }
-    .notif-icon {
-      width: 42px; height: 42px; border-radius: 12px; background: #eff6ff; color: var(--primary);
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-    }
+    .notif-icon { width: 42px; height: 42px; border-radius: 12px; background: #eff6ff; color: var(--primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 
-    .toast {
-      position: fixed; bottom: 24px; left: 24px; z-index: 6000;
-      background: linear-gradient(135deg, #0b132b, #2563eb); color: #fff;
-      padding: 12px 22px; border-radius: 14px; font-weight: 700;
-      box-shadow: 0 12px 28px rgba(11, 19, 43, 0.35);
-      transform: translateY(120px); opacity: 0; transition: var(--transition);
-    }
+    .toast { position: fixed; bottom: 24px; left: 24px; z-index: 6000; background: linear-gradient(135deg, #0b132b, #2563eb); color: #fff; padding: 12px 22px; border-radius: 14px; font-weight: 700; box-shadow: 0 12px 28px rgba(11, 19, 43, 0.35); transform: translateY(120px); opacity: 0; transition: var(--transition); }
     .toast.show { transform: translateY(0); opacity: 1; }
 
     @media (max-width: 992px) {
@@ -483,7 +268,7 @@
           </svg>
         </div>
         <h1>HalaSat HR System</h1>
-        <p>نظام إدارة الموارد البشرية والدوام</p>
+        <p>تسجيل الدخول عبر البريد الإلكتروني</p>
       </div>
 
       <form onsubmit="handleLogin(event)">
@@ -491,7 +276,7 @@
           <label>البريد الإلكتروني</label>
           <div class="input-wrap">
             <svg class="input-icon-r" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-            <input type="email" id="loginEmail" placeholder="example@halasat.iq" required />
+            <input type="email" id="loginEmail" placeholder="example@gmail.com" required />
           </div>
         </div>
 
@@ -504,27 +289,15 @@
           </div>
         </div>
 
-        <button type="submit" class="btn-anim" style="width:100%; padding:13px; font-size:1rem; margin-top:6px;">
+        <button type="submit" id="loginBtn" class="btn-anim" style="width:100%; padding:13px; font-size:1rem; margin-top:6px;">
           <span>تسجيل الدخول</span>
           <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
         </button>
       </form>
-
-      <div class="quick-demo-box">
-        <p>دخول سريع للتجربة (موظف أو مدير):</p>
-        <div class="quick-demo-btns">
-          <button type="button" class="btn-outline" style="justify-content:center" onclick="quickLogin('employee')">
-            👤 دخول كـ موظف
-          </button>
-          <button type="button" class="btn-outline" style="justify-content:center; border-color:#f43f5e; color:#e11d48" onclick="quickLogin('manager')">
-            🛡️ دخول كـ مدير
-          </button>
-        </div>
-      </div>
     </div>
   </section>
 
-  <!-- ==================== 2. واجهة النظام الرئيسية ==================== -->
+  <!-- ==================== 2. واجهة النظام ==================== -->
   <div id="appView">
     <header class="topbar">
       <div class="topbar-right">
@@ -540,15 +313,12 @@
 
       <div class="topbar-left">
         <span class="role-pill" id="roleBadge">حساب الموظف</span>
-        <button class="btn-outline" style="padding:6px 12px; font-size:0.78rem; background:rgba(255,255,255,0.14); color:#fff; border-color:rgba(255,255,255,0.28)" onclick="switchRole()">
-          🔄 تبديل إلى <span id="switchRoleText">المدير</span>
-        </button>
         <div class="user-chip">
           <div class="user-info-text" style="text-align:left; line-height:1.2">
-            <div style="font-weight:800; font-size:0.86rem" id="topUserName">أنمار علي جبر</div>
-            <div style="font-size:0.7rem; opacity:0.85" id="topUserEmail">anmar@halasat.iq</div>
+            <div style="font-weight:800; font-size:0.86rem" id="topUserName">-</div>
+            <div style="font-size:0.7rem; opacity:0.85" id="topUserEmail">-</div>
           </div>
-          <div class="user-avatar" id="topAvatar">أع</div>
+          <div class="user-avatar" id="topAvatar">-</div>
         </div>
         <button class="logout-btn" onclick="logout()">
           <span>خروج</span>
@@ -572,26 +342,11 @@
         </div>
 
         <div class="kpi-grid">
-          <div class="kpi-card" onclick="navigateTo('emp-leaves')">
-            <div><div class="kpi-label">رصيد الإجازات</div><div class="kpi-value">1 يوم</div></div>
-            <div class="kpi-icon g-blue"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line></svg></div>
-          </div>
-          <div class="kpi-card" onclick="navigateTo('emp-leaves')">
-            <div><div class="kpi-label">الزمنيات المتبقية</div><div class="kpi-value">4 ساعات</div></div>
-            <div class="kpi-icon g-cyan"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></div>
-          </div>
-          <div class="kpi-card" onclick="navigateTo('emp-fingerprints')">
-            <div><div class="kpi-label">دقائق التأخير</div><div class="kpi-value">0 دقيقة</div></div>
-            <div class="kpi-icon g-amber"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2 2"></path></svg></div>
-          </div>
-          <div class="kpi-card" onclick="navigateTo('emp-warnings')">
-            <div><div class="kpi-label">أيام الخصم</div><div class="kpi-value">0 يوم</div></div>
-            <div class="kpi-icon g-coral"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><line x1="20" y1="4" x2="8.12" y2="15.88"></line></svg></div>
-          </div>
-          <div class="kpi-card" onclick="navigateTo('emp-overtime')">
-            <div><div class="kpi-label">الساعات التعويضية</div><div class="kpi-value">0 ساعة</div></div>
-            <div class="kpi-icon g-violet"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M2 12h4M18 12h4"></path></svg></div>
-          </div>
+          <div class="kpi-card" onclick="navigateTo('emp-leaves')"><div><div class="kpi-label">رصيد الإجازات</div><div class="kpi-value">1 يوم</div></div><div class="kpi-icon g-blue">📅</div></div>
+          <div class="kpi-card" onclick="navigateTo('emp-leaves')"><div><div class="kpi-label">الزمنيات المتبقية</div><div class="kpi-value">4 ساعات</div></div><div class="kpi-icon g-cyan">⏰</div></div>
+          <div class="kpi-card" onclick="navigateTo('emp-fingerprints')"><div><div class="kpi-label">دقائق التأخير</div><div class="kpi-value">0 دقيقة</div></div><div class="kpi-icon g-amber">⏱️</div></div>
+          <div class="kpi-card" onclick="navigateTo('emp-warnings')"><div><div class="kpi-label">أيام الخصم</div><div class="kpi-value">0 يوم</div></div><div class="kpi-icon g-coral">✂️</div></div>
+          <div class="kpi-card" onclick="navigateTo('emp-overtime')"><div><div class="kpi-label">الساعات التعويضية</div><div class="kpi-value">0 ساعة</div></div><div class="kpi-icon g-violet">⚡</div></div>
         </div>
 
         <div class="dashboard-split">
@@ -600,48 +355,39 @@
               <div><h3 style="color:var(--primary)">البصمات</h3><small style="color:var(--text-muted)">بصمات الحضور والخروج لآخر 6 أيام</small></div>
               <button class="btn-outline" onclick="navigateTo('emp-fingerprints')">عرض السجل ←</button>
             </div>
-            <div class="table-responsive">
-              <table style="min-width:100%">
-                <thead><tr><th>التاريخ</th><th>بصمة الدخول</th><th>بصمة الخروج</th></tr></thead>
-                <tbody>
-                  <tr><td><strong>2026-12-16</strong></td><td><span class="badge b-success">08:19 ص</span></td><td>--:--</td></tr>
-                  <tr><td><strong>2026-12-15</strong></td><td><span class="badge b-success">08:36 ص</span></td><td>15:57 م</td></tr>
-                  <tr><td><strong>2026-12-14</strong></td><td><span class="badge b-success">08:30 ص</span></td><td>15:58 م</td></tr>
-                  <tr><td><strong>2026-12-13</strong></td><td>--:--</td><td>--:--</td></tr>
-                </tbody>
-              </table>
-            </div>
+            <div class="table-responsive"><table style="min-width:100%">
+              <thead><tr><th>التاريخ</th><th>بصمة الدخول</th><th>بصمة الخروج</th></tr></thead>
+              <tbody>
+                <tr><td><strong>2026-12-16</strong></td><td><span class="badge b-success">08:19 ص</span></td><td>--:--</td></tr>
+                <tr><td><strong>2026-12-15</strong></td><td><span class="badge b-success">08:36 ص</span></td><td>15:57 م</td></tr>
+                <tr><td><strong>2026-12-14</strong></td><td><span class="badge b-success">08:30 ص</span></td><td>15:58 م</td></tr>
+                <tr><td><strong>2026-12-13</strong></td><td>--:--</td><td>--:--</td></tr>
+              </tbody>
+            </table></div>
           </div>
           <div class="card">
             <h3 style="color:var(--primary)">الدقائق المتاحة المتبقية</h3>
             <small style="color:var(--text-muted)">100 دقيقة للشهر</small>
-            <div class="donut-wrapper">
-              <div class="donut-container">
-                <svg class="donut-svg" viewBox="0 0 180 180">
-                  <defs><linearGradient id="donutGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs>
-                  <circle class="donut-bg" cx="90" cy="90" r="80" />
-                  <circle class="donut-progress" cx="90" cy="90" r="80" />
-                </svg>
-                <div class="donut-center"><strong>78</strong><span>دقيقة متبقية</span></div>
-              </div>
-            </div>
+            <div class="donut-wrapper"><div class="donut-container">
+              <svg class="donut-svg" viewBox="0 0 180 180">
+                <defs><linearGradient id="donutGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs>
+                <circle class="donut-bg" cx="90" cy="90" r="80" /><circle class="donut-progress" cx="90" cy="90" r="80" />
+              </svg>
+              <div class="donut-center"><strong>78</strong><span>دقيقة متبقية</span></div>
+            </div></div>
           </div>
         </div>
       </section>
 
       <section class="page-view" id="page-emp-fingerprints">
-        <div class="page-header-bar">
-          <div class="page-header-title"><div class="title-icon">👆</div><span>بصماتي</span></div>
-          <select class="form-control"><option>الشهر الحالي</option><option>الشهر السابق</option></select>
-        </div>
+        <div class="page-header-bar"><div class="page-header-title"><div class="title-icon">👆</div><span>بصماتي</span></div></div>
         <div class="card"><div class="table-responsive"><table>
-          <thead><tr><th>تاريخ البصمة</th><th>بصمة الدخول</th><th>بصمة الخروج</th><th>الإجازة</th><th>أيام الخصم</th><th>دقائق الخصم</th><th>ملاحظات</th></tr></thead>
+          <thead><tr><th>تاريخ البصمة</th><th>بصمة الدخول</th><th>بصمة الخروج</th><th>أيام الخصم</th><th>دقائق الخصم</th><th>ملاحظات</th></tr></thead>
           <tbody>
-            <tr><td><strong>2026-12-16 (أربعاء)</strong></td><td>08:19 ص <small>Dev Office</small></td><td>--:--</td><td>-</td><td>0</td><td>0</td><td>-</td></tr>
-            <tr><td><strong>2026-12-15 (ثلاثاء)</strong></td><td>08:36 ص <small>Dev Office</small></td><td>15:57 م</td><td>-</td><td>0</td><td><span class="badge b-warning">2</span></td><td>-</td></tr>
-            <tr><td><strong>2026-12-14 (إثنين)</strong></td><td>08:30 ص <small>Dev Office</small></td><td>15:58 م</td><td>-</td><td>0</td><td><span class="badge b-warning">1</span></td><td>-</td></tr>
-            <tr><td><strong>2026-12-13 (أحد)</strong></td><td>--:--</td><td>--:--</td><td><span class="badge b-neutral">اعتيادية مدفوعة - معلقة</span></td><td>0</td><td>0</td><td>-</td></tr>
-            <tr><td><strong>2026-12-11 (جمعة)</strong></td><td>--:--</td><td>--:--</td><td>-</td><td>0</td><td>0</td><td><span class="badge b-neutral">• عطلة الموظف</span></td></tr>
+            <tr><td><strong>2026-12-16 (أربعاء)</strong></td><td>08:19 ص <small>Dev Office</small></td><td>--:--</td><td>0</td><td>0</td><td>-</td></tr>
+            <tr><td><strong>2026-12-15 (ثلاثاء)</strong></td><td>08:36 ص <small>Dev Office</small></td><td>15:57 م</td><td>0</td><td><span class="badge b-warning">2</span></td><td>-</td></tr>
+            <tr><td><strong>2026-12-14 (إثنين)</strong></td><td>08:30 ص <small>Dev Office</small></td><td>15:58 م</td><td>0</td><td><span class="badge b-warning">1</span></td><td>-</td></tr>
+            <tr><td><strong>2026-12-11 (جمعة)</strong></td><td>--:--</td><td>--:--</td><td>0</td><td>0</td><td><span class="badge b-neutral">• عطلة الموظف</span></td></tr>
           </tbody>
         </table></div></div>
       </section>
@@ -657,21 +403,14 @@
         <div class="card">
           <div class="filters-bar">
             <select class="form-control" id="empLeaveStatusFilter" onchange="renderEmpLeaves()">
-              <option value="all">الحالة: الكل</option>
-              <option value="معلقة">معلقة</option>
-              <option value="مقبولة">مقبولة</option>
-              <option value="مرفوضة">مرفوضة</option>
+              <option value="all">الحالة: الكل</option><option value="معلقة">معلقة</option><option value="مقبولة">مقبولة</option><option value="مرفوضة">مرفوضة</option>
             </select>
-            <select class="form-control" id="empLeaveTypeFilter" onchange="renderEmpLeaves()">
-              <option value="all">نوع الإجازة: الكل</option>
-            </select>
+            <select class="form-control" id="empLeaveTypeFilter" onchange="renderEmpLeaves()"><option value="all">نوع الإجازة: الكل</option></select>
           </div>
-          <div class="table-responsive">
-            <table>
-              <thead><tr><th>الموظف</th><th>القسم</th><th>نوع الإجازة</th><th>المدة</th><th>التاريخ</th><th>الحالة</th><th>ملاحظة المدير</th><th>الفعاليات</th></tr></thead>
-              <tbody id="empLeavesBody"></tbody>
-            </table>
-          </div>
+          <div class="table-responsive"><table>
+            <thead><tr><th>الموظف</th><th>القسم</th><th>نوع الإجازة</th><th>المدة</th><th>التاريخ</th><th>الحالة</th><th>ملاحظة المدير</th><th>الفعاليات</th></tr></thead>
+            <tbody id="empLeavesBody"></tbody>
+          </table></div>
         </div>
       </section>
 
@@ -690,24 +429,13 @@
       </section>
 
       <section class="page-view" id="page-emp-bonuses">
-        <div class="page-header-bar">
-          <div class="page-header-title"><div class="title-icon">🎁</div><span>المكافئات</span></div>
-          <div class="perf-badge" id="empBonusTotal">المجموع: 50,000 د.ع</div>
-        </div>
-        <div class="card"><div class="table-responsive"><table>
-          <thead><tr><th>الموظف/القسم</th><th>النوع</th><th>الحالة</th><th>المبلغ</th><th>الوصف</th><th>بواسطة</th></tr></thead>
-          <tbody id="empBonusesBody"></tbody>
-        </table></div></div>
+        <div class="page-header-bar"><div class="page-header-title"><div class="title-icon">🎁</div><span>المكافئات</span></div><div class="perf-badge" id="empBonusTotal">المجموع: 0 د.ع</div></div>
+        <div class="card"><div class="table-responsive"><table><thead><tr><th>الموظف/القسم</th><th>النوع</th><th>الحالة</th><th>المبلغ</th><th>الوصف</th><th>بواسطة</th></tr></thead><tbody id="empBonusesBody"></tbody></table></div></div>
       </section>
 
       <section class="page-view" id="page-emp-warnings">
-        <div class="page-header-bar">
-          <div class="page-header-title"><div class="title-icon">⚠️</div><span>الأنذارات والخصومات</span></div>
-        </div>
-        <div class="card"><div class="table-responsive"><table>
-          <thead><tr><th>الموظف</th><th>النوع</th><th>المبلغ / الأيام</th><th>السبب</th><th>التاريخ</th></tr></thead>
-          <tbody id="empWarningsBody"></tbody>
-        </table></div></div>
+        <div class="page-header-bar"><div class="page-header-title"><div class="title-icon">⚠️</div><span>الأنذارات والخصومات</span></div></div>
+        <div class="card"><div class="table-responsive"><table><thead><tr><th>الموظف</th><th>النوع</th><th>المبلغ</th><th>السبب</th><th>التاريخ</th></tr></thead><tbody id="empWarningsBody"></tbody></table></div></div>
       </section>
 
       <section class="page-view" id="page-emp-overtime">
@@ -715,12 +443,12 @@
         <div class="card" style="text-align:center; padding:50px; color:var(--text-muted)">لا توجد بيانات مسجلة حالياً</div>
       </section>
 
-      <!-- ============ صفحات المدير (Manager Dashboard) ============ -->
+      <!-- ============ صفحات المدير ============ -->
       <section class="page-view" id="page-mgr-home">
         <div class="page-header-bar" style="background: linear-gradient(135deg, #0b132b, #1e3a8a); color:#fff; border:none;">
           <div>
             <h2 style="font-size:1.25rem; font-weight:900;">لوحة تحكم المدير التنفيذية 🛡️</h2>
-            <p style="font-size:0.85rem; opacity:0.85;">إدارة الموافقات، الإجازات، الدوام الأونلاين، ومتابعة الموظفين</p>
+            <p style="font-size:0.85rem; opacity:0.85;">مربوطة لحظياً مع قاعدة بيانات Firebase Firestore</p>
           </div>
           <button class="btn-anim" onclick="openModal('mgrBonusModal')">
             <svg class="spin-hover" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
@@ -729,35 +457,21 @@
         </div>
 
         <div class="kpi-grid">
-          <div class="kpi-card" onclick="navigateTo('mgr-leaves')">
-            <div><div class="kpi-label">إجازات بانتظار الموافقة</div><div class="kpi-value" id="kpiPendingLeaves">0</div></div>
-            <div class="kpi-icon g-amber">⏳</div>
-          </div>
-          <div class="kpi-card" onclick="navigateTo('mgr-online')">
-            <div><div class="kpi-label">طلبات أونلاين معلقة</div><div class="kpi-value" id="kpiPendingOnline">0</div></div>
-            <div class="kpi-icon g-coral">💻</div>
-          </div>
-          <div class="kpi-card" onclick="navigateTo('mgr-leaves')">
-            <div><div class="kpi-label">الطلبات المقبولة</div><div class="kpi-value" id="kpiApprovedTotal">0</div></div>
-            <div class="kpi-icon g-emerald">✓</div>
-          </div>
-          <div class="kpi-card" onclick="navigateTo('mgr-employees')">
-            <div><div class="kpi-label">إجمالي الموظفين</div><div class="kpi-value">24 موظف</div></div>
-            <div class="kpi-icon g-blue">👥</div>
-          </div>
+          <div class="kpi-card" onclick="navigateTo('mgr-leaves')"><div><div class="kpi-label">إجازات بانتظار الموافقة</div><div class="kpi-value" id="kpiPendingLeaves">0</div></div><div class="kpi-icon g-amber">⏳</div></div>
+          <div class="kpi-card" onclick="navigateTo('mgr-online')"><div><div class="kpi-label">طلبات أونلاين معلقة</div><div class="kpi-value" id="kpiPendingOnline">0</div></div><div class="kpi-icon g-coral">💻</div></div>
+          <div class="kpi-card" onclick="navigateTo('mgr-leaves')"><div><div class="kpi-label">الطلبات المقبولة</div><div class="kpi-value" id="kpiApprovedTotal">0</div></div><div class="kpi-icon g-emerald">✓</div></div>
+          <div class="kpi-card" onclick="navigateTo('mgr-employees')"><div><div class="kpi-label">الموظفون المسجلون</div><div class="kpi-value" id="kpiUsersCount">0</div></div><div class="kpi-icon g-blue">👥</div></div>
         </div>
 
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-            <h3 style="color:var(--navy-deep)">⚡ أحدث طلبات الإجازات المعلقة (موافقة سريعة)</h3>
+            <h3 style="color:var(--navy-deep)">⚡ أحدث طلبات الإجازات المعلقة</h3>
             <button class="btn-outline" onclick="navigateTo('mgr-leaves')">إدارة الكل ←</button>
           </div>
-          <div class="table-responsive">
-            <table>
-              <thead><tr><th>الموظف</th><th>القسم</th><th>نوع الإجازة</th><th>المدة</th><th>التاريخ</th><th>الإجراء</th></tr></thead>
-              <tbody id="mgrQuickLeavesBody"></tbody>
-            </table>
-          </div>
+          <div class="table-responsive"><table>
+            <thead><tr><th>الموظف</th><th>القسم</th><th>نوع الإجازة</th><th>المدة</th><th>التاريخ</th><th>الإجراء</th></tr></thead>
+            <tbody id="mgrQuickLeavesBody"></tbody>
+          </table></div>
         </div>
       </section>
 
@@ -765,88 +479,48 @@
         <div class="page-header-bar">
           <div class="page-header-title"><div class="title-icon">✅</div><span>إدارة وموافقات الإجازات</span></div>
           <div class="filters-bar" style="margin:0">
-            <select class="form-control" id="mgrLeaveStatusFilter" onchange="renderMgrLeaves()">
-              <option value="all">جميع الحالات</option>
-              <option value="معلقة" selected>المعلقة فقط</option>
-              <option value="مقبولة">المقبولة</option>
-              <option value="مرفوضة">المرفوضة</option>
-            </select>
-            <select class="form-control" id="mgrLeaveTypeFilter" onchange="renderMgrLeaves()">
-              <option value="all">جميع الأنواع</option>
-            </select>
+            <select class="form-control" id="mgrLeaveStatusFilter" onchange="renderMgrLeaves()"><option value="all">جميع الحالات</option><option value="معلقة" selected>المعلقة فقط</option><option value="مقبولة">المقبولة</option><option value="مرفوضة">المرفوضة</option></select>
+            <select class="form-control" id="mgrLeaveTypeFilter" onchange="renderMgrLeaves()"><option value="all">جميع الأنواع</option></select>
           </div>
-        </div>
-        <div class="card">
-          <div class="table-responsive">
-            <table>
-              <thead><tr><th>الموظف</th><th>القسم</th><th>نوع الإجازة</th><th>المدة</th><th>التاريخ</th><th>الحالة</th><th>إجراء المدير</th></tr></thead>
-              <tbody id="mgrLeavesBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <section class="page-view" id="page-mgr-online">
-        <div class="page-header-bar">
-          <div class="page-header-title"><div class="title-icon">🌐</div><span>موافقات الدوام الأونلاين</span></div>
-        </div>
-        <div class="card">
-          <div class="table-responsive">
-            <table>
-              <thead><tr><th>الموظف</th><th>من تاريخ</th><th>إلى تاريخ</th><th>السبب</th><th>الحالة</th><th>إجراء المدير</th></tr></thead>
-              <tbody id="mgrOnlineBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <section class="page-view" id="page-mgr-employees">
-        <div class="page-header-bar">
-          <div class="page-header-title"><div class="title-icon">👥</div><span>متابعة حضور الموظفين</span></div>
         </div>
         <div class="card"><div class="table-responsive"><table>
-          <thead><tr><th>الموظف</th><th>البريد الإلكتروني</th><th>القسم</th><th>تقييم الأداء</th><th>حالة اليوم</th></tr></thead>
-          <tbody>
-            <tr><td><strong>أنمار علي جبر</strong></td><td>anmar@halasat.iq</td><td>Technical Support FTTH</td><td><span class="badge b-info">84.29%</span></td><td><span class="badge b-success">حاضر (08:19 ص)</span></td></tr>
-            <tr><td><strong>سارة أحمد كريم</strong></td><td>sara@halasat.iq</td><td>NOC Engineering</td><td><span class="badge b-info">92.50%</span></td><td><span class="badge b-success">حاضر (08:05 ص)</span></td></tr>
-            <tr><td><strong>علي حسن محسن</strong></td><td>ali.h@halasat.iq</td><td>Technical Support FTTH</td><td><span class="badge b-info">88.00%</span></td><td><span class="badge b-warning">إجازة زمنية</span></td></tr>
-            <tr><td><strong>نور الهدى جاسم</strong></td><td>noor@halasat.iq</td><td>Customer Care</td><td><span class="badge b-info">95.10%</span></td><td><span class="badge b-info">دوام أونلاين</span></td></tr>
-          </tbody>
+          <thead><tr><th>الموظف</th><th>القسم</th><th>نوع الإجازة</th><th>المدة</th><th>التاريخ</th><th>الحالة</th><th>إجراء المدير</th></tr></thead>
+          <tbody id="mgrLeavesBody"></tbody>
         </table></div></div>
       </section>
 
-      <!-- ============ صفحة الإشعارات المشتركة ============ -->
+      <section class="page-view" id="page-mgr-online">
+        <div class="page-header-bar"><div class="page-header-title"><div class="title-icon">🌐</div><span>موافقات الدوام الأونلاين</span></div></div>
+        <div class="card"><div class="table-responsive"><table>
+          <thead><tr><th>الموظف</th><th>من تاريخ</th><th>إلى تاريخ</th><th>السبب</th><th>الحالة</th><th>إجراء المدير</th></tr></thead>
+          <tbody id="mgrOnlineBody"></tbody>
+        </table></div></div>
+      </section>
+
+      <section class="page-view" id="page-mgr-employees">
+        <div class="page-header-bar"><div class="page-header-title"><div class="title-icon">👥</div><span>المستخدمون في النظام (Firestore)</span></div></div>
+        <div class="card"><div class="table-responsive"><table>
+          <thead><tr><th>الاسم</th><th>البريد الإلكتروني</th><th>القسم</th><th>الصلاحية</th></tr></thead>
+          <tbody id="mgrUsersBody"></tbody>
+        </table></div></div>
+      </section>
+
       <section class="page-view" id="page-notifications">
-        <div class="page-header-bar">
-          <div class="page-header-title"><div class="title-icon">🔔</div><span>التبليغات والأشعارات</span></div>
-          <button class="btn-outline" onclick="showToast('تمت قراءة جميع الإشعارات ✓')">تحديد الكل كمقروء</button>
-        </div>
+        <div class="page-header-bar"><div class="page-header-title"><div class="title-icon">🔔</div><span>التبليغات والأشعارات</span></div></div>
         <div id="notificationsList"></div>
       </section>
 
     </main>
   </div>
 
-  <!-- MODAL: إضافة إجازة (للموظف) -->
+  <!-- MODALS -->
   <div class="modal-overlay" id="leaveModal">
     <div class="modal-box">
-      <div class="modal-header">
-        <h3 style="color:var(--primary)">تقديم طلب إجازة جديد</h3>
-        <button class="icon-btn del" onclick="closeModal('leaveModal')">✕</button>
-      </div>
+      <div class="modal-header"><h3 style="color:var(--primary)">تقديم طلب إجازة جديد</h3><button class="icon-btn del" onclick="closeModal('leaveModal')">✕</button></div>
       <form onsubmit="submitLeave(event)">
-        <div class="form-group">
-          <label>نوع الإجازة</label>
-          <select class="form-control" id="newLeaveType" required></select>
-        </div>
-        <div class="form-group">
-          <label>التاريخ</label>
-          <input type="date" class="form-control" id="newLeaveDate" required value="2026-12-17">
-        </div>
-        <div class="form-group">
-          <label>المدة</label>
-          <input type="text" class="form-control" id="newLeaveDuration" placeholder="مثال: 1 يوم أو 2 ساعة أو نصف يوم" required>
-        </div>
+        <div class="form-group"><label>نوع الإجازة</label><select class="form-control" id="newLeaveType" required></select></div>
+        <div class="form-group"><label>التاريخ</label><input type="date" class="form-control" id="newLeaveDate" required value="2026-12-17"></div>
+        <div class="form-group"><label>المدة</label><input type="text" class="form-control" id="newLeaveDuration" placeholder="مثال: 1 يوم أو 2 ساعة" required></div>
         <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:18px;">
           <button type="button" class="btn-outline" onclick="closeModal('leaveModal')">إلغاء</button>
           <button type="submit" class="btn-anim">إرسال للمدير ✓</button>
@@ -855,13 +529,9 @@
     </div>
   </div>
 
-  <!-- MODAL: طلب دوام أونلاين -->
   <div class="modal-overlay" id="onlineModal">
     <div class="modal-box">
-      <div class="modal-header">
-        <h3 style="color:var(--primary)">طلب دوام أونلاين جديد</h3>
-        <button class="icon-btn del" onclick="closeModal('onlineModal')">✕</button>
-      </div>
+      <div class="modal-header"><h3 style="color:var(--primary)">طلب دوام أونلاين جديد</h3><button class="icon-btn del" onclick="closeModal('onlineModal')">✕</button></div>
       <form onsubmit="submitOnline(event)">
         <div class="form-group"><label>من تاريخ</label><input type="date" class="form-control" id="newOnlineFrom" required value="2026-12-17"></div>
         <div class="form-group"><label>إلى تاريخ</label><input type="date" class="form-control" id="newOnlineTo" required value="2026-12-18"></div>
@@ -874,29 +544,12 @@
     </div>
   </div>
 
-  <!-- MODAL: منح مكافأة أو خصم (للمدير) -->
   <div class="modal-overlay" id="mgrBonusModal">
     <div class="modal-box">
-      <div class="modal-header">
-        <h3 style="color:var(--primary)">إصدار مكافأة أو خصم لموظف</h3>
-        <button class="icon-btn del" onclick="closeModal('mgrBonusModal')">✕</button>
-      </div>
+      <div class="modal-header"><h3 style="color:var(--primary)">إصدار مكافأة أو خصم</h3><button class="icon-btn del" onclick="closeModal('mgrBonusModal')">✕</button></div>
       <form onsubmit="submitMgrBonus(event)">
-        <div class="form-group">
-          <label>الموظف</label>
-          <select class="form-control" id="mgrTargetEmp">
-            <option value="أنمار علي جبر">أنمار علي جبر</option>
-            <option value="سارة أحمد كريم">سارة أحمد كريم</option>
-            <option value="علي حسن محسن">علي حسن محسن</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>الإجراء</label>
-          <select class="form-control" id="mgrActionType">
-            <option value="bonus">+ مكافأة مالية</option>
-            <option value="warning">- خصم / إنذار</option>
-          </select>
-        </div>
+        <div class="form-group"><label>الموظف</label><select class="form-control" id="mgrTargetEmp" required></select></div>
+        <div class="form-group"><label>الإجراء</label><select class="form-control" id="mgrActionType"><option value="bonus">+ مكافأة مالية</option><option value="warning">- خصم / إنذار</option></select></div>
         <div class="form-group"><label>المبلغ (د.ع)</label><input type="number" class="form-control" id="mgrAmount" required value="25000"></div>
         <div class="form-group"><label>الوصف / السبب</label><input type="text" class="form-control" id="mgrDesc" required placeholder="مثال: تميز في الأداء"></div>
         <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:18px;">
@@ -909,152 +562,154 @@
 
   <div class="toast" id="toast"></div>
 
-  <script>
-    // 1. جميع أنواع الإجازات المطلوبة
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+    import { getFirestore, collection, doc, getDoc, addDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDjM8g_rEL_qFxeaQED_WI0zrcA8MjxaD8",
+      authDomain: "hr01-418c5.firebaseapp.com",
+      projectId: "hr01-418c5",
+      storageBucket: "hr01-418c5.firebasestorage.app",
+      messagingSenderId: "826053020125",
+      appId: "1:826053020125:web:b266da56952aeb195bce34",
+      measurementId: "G-V8P4PPRM2Y"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
     const LEAVE_TYPES = [
-      "اعتيادية مدفوعة",
-      "نسيان بصمة الدخول",
-      "نسيان بصمة الخروج",
-      "زمنية عمل",
-      "زمنية",
-      "ساعات تعويضية",
-      "نصف يوم عمل",
-      "غير مدفوعة",
-      "مرضية",
-      "يوم عمل",
-      "يوم تعويضي",
-      "اخرى مدفوعة"
+      "اعتيادية مدفوعة", "نسيان بصمة الدخول", "نسيان بصمة الخروج",
+      "زمنية عمل", "زمنية", "ساعات تعويضية", "نصف يوم عمل",
+      "غير مدفوعة", "مرضية", "يوم عمل", "يوم تعويضي", "اخرى مدفوعة"
     ];
 
-    // تعبئة قوائم أنواع الإجازات تلقائياً
-    function populateLeaveTypes() {
-      const selectors = ['newLeaveType', 'empLeaveTypeFilter', 'mgrLeaveTypeFilter'];
-      selectors.forEach(id => {
-        const el = document.getElementById(id);
-        LEAVE_TYPES.forEach(t => {
-          const opt = document.createElement('option');
-          opt.value = t;
-          opt.textContent = t;
-          el.appendChild(opt);
-        });
+    ['newLeaveType', 'empLeaveTypeFilter', 'mgrLeaveTypeFilter'].forEach(id => {
+      const el = document.getElementById(id);
+      LEAVE_TYPES.forEach(t => {
+        const opt = document.createElement('option');
+        opt.value = t; opt.textContent = t;
+        el.appendChild(opt);
       });
-    }
+    });
 
-    // 2. البيانات المشتركة (تتحدث فورياً بين الموظف والمدير)
-    let currentUser = { role: 'employee', name: 'أنمار علي جبر', email: 'anmar@halasat.iq', initials: 'أع' };
+    let currentUser = null;
+    let leavesData = [], onlineData = [], bonusesData = [], warningsData = [], notificationsData = [], usersList = [];
+    let unsubs = [];
 
-    let leavesData = [
-      { id: 1, emp: 'أنمار علي جبر', dept: 'Technical Support FTTH', type: 'اعتيادية مدفوعة', duration: '1 يوم', date: '2026-12-13', status: 'معلقة', note: '-' },
-      { id: 2, emp: 'أنمار علي جبر', dept: 'Technical Support FTTH', type: 'زمنية', duration: '1 ساعة', date: '2026-12-09 - 15:00 م', status: 'معلقة', note: '-' },
-      { id: 3, emp: 'أنمار علي جبر', dept: 'Technical Support FTTH', type: 'نسيان بصمة الدخول', duration: 'بصمة صباحية', date: '2026-12-05', status: 'معلقة', note: '-' },
-      { id: 4, emp: 'سارة أحمد كريم', dept: 'NOC Engineering', type: 'مرضية', duration: '2 يوم', date: '2026-12-16', status: 'معلقة', note: '-' },
-      { id: 5, emp: 'علي حسن محسن', dept: 'Technical Support FTTH', type: 'ساعات تعويضية', duration: '3 ساعات', date: '2026-12-15', status: 'معلقة', note: '-' },
-      { id: 6, emp: 'أنمار علي جبر', dept: 'Technical Support FTTH', type: 'زمنية', duration: '1 ساعة', date: '2026-11-30 - 15:00 م', status: 'مقبولة', note: 'موافق - مروان' }
-    ];
-
-    let onlineData = [
-      { id: 1, emp: 'أنمار علي جبر', from: '2026-12-17', to: '2026-12-18', reason: 'أعمال صيانة في الشبكة الخارجية', note: 'بانتظار موافقة المدير', status: 'معلق', updated: '2026-12-16 10:00 ص' },
-      { id: 2, emp: 'نور الهدى جاسم', from: '2026-12-17', to: '2026-12-17', reason: 'ظرف طارئ والعمل من المنزل', note: 'بانتظار موافقة المدير', status: 'معلق', updated: '2026-12-16 09:15 ص' },
-      { id: 3, emp: 'أنمار علي جبر', from: '2026-07-09', to: '2026-07-10', reason: 'لوجود أعمال صيانة في مقر الشركة', note: 'تم الموافقة من قبل (مروان)', status: 'موافق', updated: '2026-07-08 08:59 م' },
-      { id: 4, emp: 'أنمار علي جبر', from: '2026-07-23', to: '2026-07-24', reason: 'ماكو كهرباء بالشركة', note: 'تم الموافقة من قبل (مروان)', status: 'موافق', updated: '2026-07-23 12:44 ص' }
-    ];
-
-    let bonusesData = [
-      { emp: 'أنمار علي جبر', dept: 'Technical Support FTTH', amount: 50000, desc: 'خلل بالسيستم الـ HR', by: 'مروان عماد (موافقة جعفر فاضل)' }
-    ];
-
-    let warningsData = [];
-
-    let notificationsData = [
-      { title: 'تغيير حالة الإجازة', time: 'منذ 15 أيام', msg: 'تم تغيير حالة الإجازة الزمنية إلى مقبولة التي تم إنشاؤها في 2026-11-30' },
-      { title: 'تغيير حالة الإجازة', time: 'منذ 22 أيام', msg: 'تم تغيير حالة الإجازة الزمنية إلى مقبولة التي تم إنشاؤها في 2026-11-23' },
-      { title: 'تغيير حالة الإجازة', time: 'منذ 24 أيام', msg: 'تم تغيير حالة الإجازة الاعتيادية مدفوعة إلى مقبولة التي تم إنشاؤها في 2026-11-19' }
-    ];
-
-    // 3. تسجيل الدخول عبر البريد الإلكتروني
-    function togglePass() {
-      const p = document.getElementById('loginPassword');
-      p.type = p.type === 'password' ? 'text' : 'password';
-    }
-
-    function quickLogin(role) {
-      if (role === 'manager') {
-        document.getElementById('loginEmail').value = 'manager@halasat.iq';
-        document.getElementById('loginPassword').value = '123456';
-      } else {
-        document.getElementById('loginEmail').value = 'anmar@halasat.iq';
-        document.getElementById('loginPassword').value = '123456';
-      }
-      enterApp(role, document.getElementById('loginEmail').value);
-    }
-
-    function handleLogin(e) {
+    // تسجيل الدخول
+    window.handleLogin = async function(e) {
       e.preventDefault();
-      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
-      const role = (email.includes('manager') || email.includes('admin') || email.includes('marwan')) ? 'manager' : 'employee';
-      enterApp(role, email);
-    }
-
-    function enterApp(role, email) {
-      if (role === 'manager') {
-        currentUser = { role: 'manager', name: 'مروان عماد (المدير)', email: email || 'manager@halasat.iq', initials: 'مع' };
-      } else {
-        currentUser = { role: 'employee', name: 'أنمار علي جبر', email: email || 'anmar@halasat.iq', initials: 'أع' };
+      const btn = document.getElementById('loginBtn');
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value;
+      btn.disabled = true;
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        showToast('تم تسجيل الدخول بنجاح ✓');
+      } catch (err) {
+        let msg = 'البريد الإلكتروني أو كلمة المرور غير صحيحة';
+        if (err.code === 'auth/too-many-requests') msg = 'محاولات كثيرة، انتظر قليلاً';
+        showToast(msg);
+      } finally {
+        btn.disabled = false;
       }
+    };
+
+    // مراقبة الجلسة
+    onAuthStateChanged(auth, async (user) => {
+      unsubs.forEach(u => u());
+      unsubs = [];
+
+      if (!user) {
+        currentUser = null;
+        document.getElementById('appView').style.display = 'none';
+        document.getElementById('loginView').style.display = 'flex';
+        return;
+      }
+
+      const snap = await getDoc(doc(db, "users", user.uid));
+      const info = snap.exists() ? snap.data() : { name: user.email, email: user.email, role: 'employee', dept: 'FTTH' };
+
+      currentUser = {
+        uid: user.uid,
+        name: info.name || user.email,
+        email: info.email || user.email,
+        role: info.role || 'employee',
+        dept: info.dept || 'Technical Support FTTH',
+        initials: (info.name || 'HR').trim().slice(0, 2)
+      };
+
       document.getElementById('loginView').style.display = 'none';
       document.getElementById('appView').style.display = 'block';
       syncHeaderAndSidebar();
-      renderAll();
-      navigateTo(role === 'manager' ? 'mgr-home' : 'emp-home');
-      showToast(`مرحباً بك، ${currentUser.name}`);
+      startRealtimeListeners();
+      navigateTo(currentUser.role === 'manager' ? 'mgr-home' : 'emp-home');
+    });
+
+    function startRealtimeListeners() {
+      const sortDesc = (arr) => arr.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+      unsubs.push(onSnapshot(collection(db, "leaves"), (s) => {
+        leavesData = sortDesc(s.docs.map(d => ({ id: d.id, ...d.data() })));
+        renderAll();
+      }));
+
+      unsubs.push(onSnapshot(collection(db, "online_requests"), (s) => {
+        onlineData = sortDesc(s.docs.map(d => ({ id: d.id, ...d.data() })));
+        renderAll();
+      }));
+
+      unsubs.push(onSnapshot(collection(db, "bonuses"), (s) => {
+        bonusesData = sortDesc(s.docs.map(d => ({ id: d.id, ...d.data() })));
+        renderAll();
+      }));
+
+      unsubs.push(onSnapshot(collection(db, "warnings"), (s) => {
+        warningsData = sortDesc(s.docs.map(d => ({ id: d.id, ...d.data() })));
+        renderAll();
+      }));
+
+      unsubs.push(onSnapshot(collection(db, "notifications"), (s) => {
+        notificationsData = sortDesc(s.docs.map(d => ({ id: d.id, ...d.data() })));
+        renderAll();
+      }));
+
+      unsubs.push(onSnapshot(collection(db, "users"), (s) => {
+        usersList = s.docs.map(d => ({ uid: d.id, ...d.data() }));
+        renderUsersTable();
+      }));
     }
 
-    function logout() {
-      document.getElementById('appView').style.display = 'none';
-      document.getElementById('loginView').style.display = 'flex';
-      showToast('تم تسجيل الخروج بنجاح');
-    }
-
-    function switchRole() {
-      const nextRole = currentUser.role === 'employee' ? 'manager' : 'employee';
-      enterApp(nextRole, nextRole === 'manager' ? 'manager@halasat.iq' : 'anmar@halasat.iq');
-    }
-
-    // 4. بناء القائمة الجانبية حسب الصلاحية
     function syncHeaderAndSidebar() {
-      const badge = document.getElementById('roleBadge');
-      const switchText = document.getElementById('switchRoleText');
       document.getElementById('topUserName').textContent = currentUser.name;
       document.getElementById('topUserEmail').textContent = currentUser.email;
       document.getElementById('topAvatar').textContent = currentUser.initials;
 
-      const pendingL = leavesData.filter(x => x.status === 'معلقة').length;
-      const pendingO = onlineData.filter(x => x.status === 'معلق').length;
-
+      const badge = document.getElementById('roleBadge');
       const sidebar = document.getElementById('sidebar');
+      const pL = leavesData.filter(x => x.status === 'معلقة').length;
+      const pO = onlineData.filter(x => x.status === 'معلق').length;
+      const activePage = document.querySelector('.page-view.active')?.id?.replace('page-', '');
+
       if (currentUser.role === 'manager') {
         badge.textContent = 'وضع المدير 🛡️';
         badge.classList.add('manager');
-        switchText.textContent = 'الموظف';
         sidebar.innerHTML = `
           <button class="nav-item" data-page="mgr-home" onclick="navigateTo('mgr-home')"><span>📊 الرئيسية (المدير)</span></button>
           <div class="nav-title">إدارة الموافقات</div>
-          <button class="nav-item" data-page="mgr-leaves" onclick="navigateTo('mgr-leaves')">
-            <span>✅ موافقات الإجازات</span>
-            ${pendingL ? `<span class="nav-badge">${pendingL}</span>` : ''}
-          </button>
-          <button class="nav-item" data-page="mgr-online" onclick="navigateTo('mgr-online')">
-            <span>💻 موافقات الأونلاين</span>
-            ${pendingO ? `<span class="nav-badge">${pendingO}</span>` : ''}
-          </button>
+          <button class="nav-item" data-page="mgr-leaves" onclick="navigateTo('mgr-leaves')"><span>✅ موافقات الإجازات</span>${pL ? `<span class="nav-badge">${pL}</span>` : ''}</button>
+          <button class="nav-item" data-page="mgr-online" onclick="navigateTo('mgr-online')"><span>💻 موافقات الأونلاين</span>${pO ? `<span class="nav-badge">${pO}</span>` : ''}</button>
           <div class="nav-title">الموارد البشرية</div>
-          <button class="nav-item" data-page="mgr-employees" onclick="navigateTo('mgr-employees')"><span>👥 متابعة الموظفين</span></button>
+          <button class="nav-item" data-page="mgr-employees" onclick="navigateTo('mgr-employees')"><span>👥 الموظفون</span></button>
           <button class="nav-item" data-page="notifications" onclick="navigateTo('notifications')"><span>🔔 الإشعارات</span></button>
         `;
       } else {
         badge.textContent = 'وضع الموظف 👤';
         badge.classList.remove('manager');
-        switchText.textContent = 'المدير';
         sidebar.innerHTML = `
           <button class="nav-item" data-page="emp-home" onclick="navigateTo('emp-home')"><span>🏠 الرئيسية</span></button>
           <div class="nav-title">الدوام والحضور</div>
@@ -1069,260 +724,247 @@
           <button class="nav-item" data-page="notifications" onclick="navigateTo('notifications')"><span>🔔 التبليغات والأشعارات</span></button>
         `;
       }
+      if (activePage) {
+        document.querySelectorAll('.nav-item').forEach(el => el.classList.toggle('active', el.dataset.page === activePage));
+      }
     }
 
-    function navigateTo(pageId) {
-      document.querySelectorAll('.nav-item').forEach(el => el.classList.toggle('active', el.dataset.page === pageId));
-      document.querySelectorAll('.page-view').forEach(p => p.classList.toggle('active', p.id === 'page-' + pageId));
-      if (window.innerWidth <= 992) document.getElementById('sidebar').classList.remove('mobile-open');
-    }
-
-    document.getElementById('toggleSidebarBtn').addEventListener('click', () => {
-      const sb = document.getElementById('sidebar');
-      const mc = document.getElementById('mainContent');
-      if (window.innerWidth <= 992) sb.classList.toggle('mobile-open');
-      else { sb.classList.toggle('collapsed'); mc.classList.toggle('expanded'); }
-    });
-
-    // 5. دوال العرض والتحديث الفوري
     function statusBadge(st) {
       if (st === 'مقبولة' || st === 'موافق') return `<span class="badge b-success">✓ ${st}</span>`;
       if (st === 'مرفوضة' || st === 'مرفوض') return `<span class="badge b-danger">✕ ${st}</span>`;
       return `<span class="badge b-warning">⏳ ${st}</span>`;
     }
 
-    function renderEmpLeaves() {
-      const stFilter = document.getElementById('empLeaveStatusFilter').value;
-      const tpFilter = document.getElementById('empLeaveTypeFilter').value;
-      const myLeaves = leavesData.filter(l => l.emp === 'أنمار علي جبر')
-        .filter(l => stFilter === 'all' || l.status === stFilter)
-        .filter(l => tpFilter === 'all' || l.type === tpFilter);
+    window.renderEmpLeaves = function() {
+      const st = document.getElementById('empLeaveStatusFilter').value;
+      const tp = document.getElementById('empLeaveTypeFilter').value;
+      const rows = leavesData
+        .filter(l => l.uid === currentUser?.uid)
+        .filter(l => st === 'all' || l.status === st)
+        .filter(l => tp === 'all' || l.type === tp);
 
-      document.getElementById('empLeavesBody').innerHTML = myLeaves.map(l => `
+      document.getElementById('empLeavesBody').innerHTML = rows.map(l => `
         <tr>
-          <td><strong>${l.emp}</strong></td>
-          <td>${l.dept}</td>
+          <td><strong>${l.emp}</strong></td><td>${l.dept}</td>
           <td><span class="badge b-info">${l.type}</span></td>
-          <td><strong>${l.duration}</strong></td>
-          <td>${l.date}</td>
-          <td>${statusBadge(l.status)}</td>
-          <td>${l.note}</td>
-          <td>${l.status === 'معلقة' ? `<button class="icon-btn del" title="إلغاء" onclick="deleteLeave(${l.id})">✕</button>` : '-'}</td>
+          <td><strong>${l.duration}</strong></td><td>${l.date}</td>
+          <td>${statusBadge(l.status)}</td><td>${l.note || '-'}</td>
+          <td>${l.status === 'معلقة' ? `<button class="icon-btn del" onclick="deleteLeave('${l.id}')">✕</button>` : '-'}</td>
         </tr>
-      `).join('') || `<tr><td colspan="8" style="text-align:center; padding:30px; color:var(--text-muted)">لا توجد إجازات مطابقة</td></tr>`;
-    }
+      `).join('') || `<tr><td colspan="8" style="text-align:center; padding:25px; color:var(--text-muted)">لا توجد إجازات مسجلة</td></tr>`;
+    };
 
-    function renderMgrLeaves() {
-      const stFilter = document.getElementById('mgrLeaveStatusFilter').value;
-      const tpFilter = document.getElementById('mgrLeaveTypeFilter').value;
-      const filtered = leavesData
-        .filter(l => stFilter === 'all' || l.status === stFilter)
-        .filter(l => tpFilter === 'all' || l.type === tpFilter);
+    window.renderMgrLeaves = function() {
+      const st = document.getElementById('mgrLeaveStatusFilter').value;
+      const tp = document.getElementById('mgrLeaveTypeFilter').value;
+      const rows = leavesData
+        .filter(l => st === 'all' || l.status === st)
+        .filter(l => tp === 'all' || l.type === tp);
 
-      document.getElementById('mgrLeavesBody').innerHTML = filtered.map(l => `
+      document.getElementById('mgrLeavesBody').innerHTML = rows.map(l => `
         <tr>
-          <td><strong>${l.emp}</strong></td>
-          <td>${l.dept}</td>
+          <td><strong>${l.emp}</strong></td><td>${l.dept}</td>
           <td><span class="badge b-info">${l.type}</span></td>
-          <td><strong>${l.duration}</strong></td>
-          <td>${l.date}</td>
+          <td><strong>${l.duration}</strong></td><td>${l.date}</td>
           <td>${statusBadge(l.status)}</td>
+          <td>${l.status === 'معلقة' ? `
+            <button class="btn-anim btn-approve" onclick="decideLeave('${l.id}','مقبولة')">✓ موافقة</button>
+            <button class="btn-anim btn-reject" onclick="decideLeave('${l.id}','مرفوضة')">✕ رفض</button>
+          ` : `<small style="color:var(--text-muted)">${l.note || ''}</small>`}</td>
+        </tr>
+      `).join('') || `<tr><td colspan="7" style="text-align:center; padding:25px; color:var(--text-muted)">لا توجد طلبات مطابقة</td></tr>`;
+
+      const quick = leavesData.filter(l => l.status === 'معلقة').slice(0, 5);
+      document.getElementById('mgrQuickLeavesBody').innerHTML = quick.map(l => `
+        <tr>
+          <td><strong>${l.emp}</strong></td><td>${l.dept}</td><td><span class="badge b-info">${l.type}</span></td>
+          <td>${l.duration}</td><td>${l.date}</td>
           <td>
-            ${l.status === 'معلقة' ? `
-              <button class="btn-anim btn-approve" onclick="decideLeave(${l.id}, 'مقبولة')">✓ موافقة</button>
-              <button class="btn-anim btn-reject" onclick="decideLeave(${l.id}, 'مرفوضة')">✕ رفض</button>
-            ` : `<small style="color:var(--text-muted)">${l.note}</small>`}
+            <button class="btn-anim btn-approve" onclick="decideLeave('${l.id}','مقبولة')">✓ موافقة</button>
+            <button class="btn-anim btn-reject" onclick="decideLeave('${l.id}','مرفوضة')">✕ رفض</button>
           </td>
         </tr>
-      `).join('') || `<tr><td colspan="7" style="text-align:center; padding:30px; color:var(--text-muted)">لا توجد طلبات</td></tr>`;
+      `).join('') || `<tr><td colspan="6" style="text-align:center; padding:22px; color:var(--emerald)">🎉 لا توجد طلبات معلقة حالياً</td></tr>`;
+    };
 
-      // قائمة الموافقة السريعة في رئيسية المدير
-      const pendingOnly = leavesData.filter(l => l.status === 'معلقة').slice(0, 4);
-      document.getElementById('mgrQuickLeavesBody').innerHTML = pendingOnly.map(l => `
+    function renderUsersTable() {
+      document.getElementById('kpiUsersCount').textContent = usersList.length + ' مستخدم';
+      document.getElementById('mgrUsersBody').innerHTML = usersList.map(u => `
         <tr>
-          <td><strong>${l.emp}</strong></td>
-          <td>${l.dept}</td>
-          <td><span class="badge b-info">${l.type}</span></td>
-          <td>${l.duration}</td>
-          <td>${l.date}</td>
-          <td>
-            <button class="btn-anim btn-approve" onclick="decideLeave(${l.id}, 'مقبولة')">✓ موافقة</button>
-            <button class="btn-anim btn-reject" onclick="decideLeave(${l.id}, 'مرفوضة')">✕ رفض</button>
-          </td>
-        </tr>
-      `).join('') || `<tr><td colspan="6" style="text-align:center; padding:24px; color:var(--emerald)">🎉 تم إنجاز جميع الطلبات المعلقة!</td></tr>`;
-    }
-
-    function renderOnline() {
-      const myOnline = onlineData.filter(o => o.emp === 'أنمار علي جبر');
-      document.getElementById('empOnlineBody').innerHTML = myOnline.map(o => `
-        <tr>
-          <td><strong>${o.emp}</strong></td><td>${o.from}</td><td>${o.to}</td>
-          <td>${o.reason}</td><td>${o.note}</td><td>${statusBadge(o.status)}</td><td>${o.updated}</td>
+          <td><strong>${u.name || '-'}</strong></td><td>${u.email || '-'}</td><td>${u.dept || '-'}</td>
+          <td><span class="badge ${u.role === 'manager' ? 'b-danger' : 'b-info'}">${u.role === 'manager' ? 'مدير' : 'موظف'}</span></td>
         </tr>
       `).join('');
+
+      const sel = document.getElementById('mgrTargetEmp');
+      sel.innerHTML = usersList.map(u => `<option value="${u.uid}" data-name="${u.name}" data-dept="${u.dept || 'FTTH'}">${u.name} (${u.email})</option>`).join('');
+    }
+
+    function renderAll() {
+      if (!currentUser) return;
+      syncHeaderAndSidebar();
+      renderEmpLeaves();
+      renderMgrLeaves();
+
+      document.getElementById('empOnlineBody').innerHTML = onlineData
+        .filter(o => o.uid === currentUser.uid)
+        .map(o => `<tr><td><strong>${o.emp}</strong></td><td>${o.from}</td><td>${o.to}</td><td>${o.reason}</td><td>${o.note || '-'}</td><td>${statusBadge(o.status)}</td><td>${o.updated || '-'}</td></tr>`)
+        .join('') || `<tr><td colspan="7" style="text-align:center; padding:25px; color:var(--text-muted)">لا توجد طلبات</td></tr>`;
 
       document.getElementById('mgrOnlineBody').innerHTML = onlineData.map(o => `
         <tr>
           <td><strong>${o.emp}</strong></td><td>${o.from}</td><td>${o.to}</td><td>${o.reason}</td>
           <td>${statusBadge(o.status)}</td>
-          <td>
-            ${o.status === 'معلق' ? `
-              <button class="btn-anim btn-approve" onclick="decideOnline(${o.id}, 'موافق')">✓ موافقة</button>
-              <button class="btn-anim btn-reject" onclick="decideOnline(${o.id}, 'مرفوض')">✕ رفض</button>
-            ` : `<small style="color:var(--text-muted)">${o.note}</small>`}
-          </td>
+          <td>${o.status === 'معلق' ? `
+            <button class="btn-anim btn-approve" onclick="decideOnline('${o.id}','موافق')">✓ موافقة</button>
+            <button class="btn-anim btn-reject" onclick="decideOnline('${o.id}','مرفوض')">✕ رفض</button>
+          ` : `<small>${o.note || ''}</small>`}</td>
         </tr>
-      `).join('');
-    }
+      `).join('') || `<tr><td colspan="6" style="text-align:center; padding:25px; color:var(--text-muted)">لا توجد طلبات</td></tr>`;
 
-    function renderFinanceAndNotifs() {
       let sum = 0;
-      document.getElementById('empBonusesBody').innerHTML = bonusesData.map(b => {
-        sum += Number(b.amount);
-        return `<tr><td><strong>${b.emp}</strong><br><small>${b.dept}</small></td><td><span class="badge b-success">+ مكافئة</span></td><td><span class="badge b-success">موافقة</span></td><td><strong>${Number(b.amount).toLocaleString()}</strong></td><td>${b.desc}</td><td>${b.by}</td></tr>`;
-      }).join('');
+      document.getElementById('empBonusesBody').innerHTML = bonusesData
+        .filter(b => b.uid === currentUser.uid || currentUser.role === 'manager')
+        .map(b => {
+          sum += Number(b.amount || 0);
+          return `<tr><td><strong>${b.emp}</strong><br><small>${b.dept}</small></td><td><span class="badge b-success">+ مكافئة</span></td><td><span class="badge b-success">موافقة</span></td><td><strong>${Number(b.amount).toLocaleString()}</strong></td><td>${b.desc}</td><td>${b.by}</td></tr>`;
+        }).join('') || `<tr><td colspan="6" style="text-align:center; padding:25px; color:var(--text-muted)">لا توجد مكافآت</td></tr>`;
       document.getElementById('empBonusTotal').textContent = `المجموع: ${sum.toLocaleString()} د.ع`;
 
-      document.getElementById('empWarningsBody').innerHTML = warningsData.map(w => `
-        <tr><td><strong>${w.emp}</strong></td><td><span class="badge b-danger">خصم / إنذار</span></td><td><strong>${Number(w.amount).toLocaleString()} د.ع</strong></td><td>${w.desc}</td><td>${w.date}</td></tr>
-      `).join('') || `<tr><td colspan="5" style="text-align:center; padding:30px; color:var(--text-muted)">لا توجد إنذارات أو خصومات</td></tr>`;
+      document.getElementById('empWarningsBody').innerHTML = warningsData
+        .filter(w => w.uid === currentUser.uid || currentUser.role === 'manager')
+        .map(w => `<tr><td><strong>${w.emp}</strong></td><td><span class="badge b-danger">خصم / إنذار</span></td><td><strong>${Number(w.amount).toLocaleString()} د.ع</strong></td><td>${w.desc}</td><td>${w.date}</td></tr>`)
+        .join('') || `<tr><td colspan="5" style="text-align:center; padding:25px; color:var(--text-muted)">لا توجد إنذارات أو خصومات</td></tr>`;
 
-      document.getElementById('notificationsList').innerHTML = notificationsData.map(n => `
-        <div class="notif-card">
-          <div class="notif-icon">🔔</div>
-          <div>
-            <div style="font-weight:800; color:var(--primary)">${n.title} <small style="color:var(--text-muted); font-weight:500">• ${n.time}</small></div>
-            <p style="font-size:0.9rem; margin-top:4px">${n.msg}</p>
+      document.getElementById('notificationsList').innerHTML = notificationsData
+        .filter(n => !n.targetUid || n.targetUid === currentUser.uid || currentUser.role === 'manager')
+        .map(n => `
+          <div class="notif-card">
+            <div class="notif-icon">🔔</div>
+            <div><div style="font-weight:800; color:var(--primary)">${n.title} <small style="color:var(--text-muted)">• ${n.time || 'الآن'}</small></div><p style="font-size:0.9rem; margin-top:4px">${n.msg}</p></div>
           </div>
-        </div>
-      `).join('');
+        `).join('') || `<div class="card" style="text-align:center; color:var(--text-muted)">لا توجد إشعارات بعد</div>`;
 
       document.getElementById('kpiPendingLeaves').textContent = leavesData.filter(x => x.status === 'معلقة').length;
       document.getElementById('kpiPendingOnline').textContent = onlineData.filter(x => x.status === 'معلق').length;
-      document.getElementById('kpiApprovedTotal').textContent =
-        leavesData.filter(x => x.status === 'مقبولة').length + onlineData.filter(x => x.status === 'موافق').length;
+      document.getElementById('kpiApprovedTotal').textContent = leavesData.filter(x => x.status === 'مقبولة').length + onlineData.filter(x => x.status === 'موافق').length;
     }
 
-    function renderAll() {
-      renderEmpLeaves();
-      renderMgrLeaves();
-      renderOnline();
-      renderFinanceAndNotifs();
-    }
-
-    // 6. إجراءات الموظف والمدير
-    function submitLeave(e) {
+    // عمليات Firestore
+    window.submitLeave = async function(e) {
       e.preventDefault();
-      const type = document.getElementById('newLeaveType').value;
-      const date = document.getElementById('newLeaveDate').value;
-      const duration = document.getElementById('newLeaveDuration').value;
-      leavesData.unshift({
-        id: Date.now(), emp: 'أنمار علي جبر', dept: 'Technical Support FTTH',
-        type, duration, date, status: 'معلقة', note: 'بانتظار مراجعة المدير'
+      await addDoc(collection(db, "leaves"), {
+        uid: currentUser.uid, emp: currentUser.name, dept: currentUser.dept,
+        type: document.getElementById('newLeaveType').value,
+        date: document.getElementById('newLeaveDate').value,
+        duration: document.getElementById('newLeaveDuration').value,
+        status: 'معلقة', note: 'بانتظار مراجعة المدير', createdAt: Date.now()
       });
       closeModal('leaveModal');
-      syncHeaderAndSidebar();
-      renderAll();
-      navigateTo('emp-leaves');
-      showToast('تم إرسال طلب الإجازة للمدير بنجاح ✓');
-    }
+      showToast('تم إرسال طلب الإجازة إلى قاعدة البيانات ✓');
+    };
 
-    function deleteLeave(id) {
-      leavesData = leavesData.filter(l => l.id !== id);
-      syncHeaderAndSidebar();
-      renderAll();
-      showToast('تم إلغاء الطلب');
-    }
+    window.deleteLeave = async function(id) {
+      await deleteDoc(doc(db, "leaves", id));
+      showToast('تم حذف الطلب');
+    };
 
-    function submitOnline(e) {
+    window.decideLeave = async function(id, decision) {
+      const item = leavesData.find(l => l.id === id);
+      await updateDoc(doc(db, "leaves", id), {
+        status: decision,
+        note: `${decision === 'مقبولة' ? 'تمت الموافقة' : 'تم الرفض'} بواسطة ${currentUser.name}`
+      });
+      if (item) {
+        await addDoc(collection(db, "notifications"), {
+          targetUid: item.uid, title: 'تغيير حالة الإجازة',
+          time: new Date().toLocaleDateString('ar-IQ'),
+          msg: `تم تغيير حالة طلب (${item.type}) بتاريخ ${item.date} إلى ${decision}`,
+          createdAt: Date.now()
+        });
+      }
+      showToast(`تم ${decision === 'مقبولة' ? 'قبول' : 'رفض'} الطلب ✓`);
+    };
+
+    window.submitOnline = async function(e) {
       e.preventDefault();
-      onlineData.unshift({
-        id: Date.now(), emp: 'أنمار علي جبر',
+      await addDoc(collection(db, "online_requests"), {
+        uid: currentUser.uid, emp: currentUser.name,
         from: document.getElementById('newOnlineFrom').value,
         to: document.getElementById('newOnlineTo').value,
         reason: document.getElementById('newOnlineReason').value,
-        note: 'بانتظار موافقة المدير', status: 'معلق', updated: 'الآن'
+        note: 'بانتظار موافقة المدير', status: 'معلق',
+        updated: new Date().toLocaleDateString('ar-IQ'), createdAt: Date.now()
       });
       closeModal('onlineModal');
-      syncHeaderAndSidebar();
-      renderAll();
-      navigateTo('emp-online');
-      showToast('تم تقديم طلب الدوام الأونلاين ✓');
-    }
+      showToast('تم إرسال طلب الدوام الأونلاين ✓');
+    };
 
-    function decideLeave(id, decision) {
-      const item = leavesData.find(l => l.id === id);
-      if (!item) return;
-      item.status = decision;
-      item.note = `${decision === 'مقبولة' ? 'تمت الموافقة' : 'تم الرفض'} من قبل المدير (مروان)`;
-      notificationsData.unshift({
-        title: 'تغيير حالة الإجازة',
-        time: 'الآن',
-        msg: `تم تغيير حالة طلب (${item.type}) للموظف ${item.emp} بتاريخ ${item.date} إلى ${decision}`
-      });
-      syncHeaderAndSidebar();
-      renderAll();
-      // الحفاظ على العنصر النشط في القائمة الجانبية
-      const activePage = document.querySelector('.page-view.active').id.replace('page-', '');
-      document.querySelectorAll('.nav-item').forEach(el => el.classList.toggle('active', el.dataset.page === activePage));
-      showToast(`تم ${decision === 'مقبولة' ? 'قبول' : 'رفض'} طلب ${item.emp}`);
-    }
-
-    function decideOnline(id, decision) {
+    window.decideOnline = async function(id, decision) {
       const item = onlineData.find(o => o.id === id);
-      if (!item) return;
-      item.status = decision;
-      item.note = `تم ${decision === 'موافق' ? 'الموافقة' : 'الرفض'} من قبل (مروان)`;
-      item.updated = 'الآن';
-      notificationsData.unshift({
-        title: 'قرار دوام أونلاين',
-        time: 'الآن',
-        msg: `طلب الدوام الأونلاين (${item.from}) أصبح: ${decision}`
+      await updateDoc(doc(db, "online_requests", id), {
+        status: decision,
+        note: `تم ${decision} بواسطة ${currentUser.name}`,
+        updated: new Date().toLocaleDateString('ar-IQ')
       });
-      syncHeaderAndSidebar();
-      renderAll();
-      document.querySelectorAll('.nav-item').forEach(el => el.classList.toggle('active', el.dataset.page === 'mgr-online'));
-      showToast(`تم تحديث حالة الطلب إلى ${decision}`);
-    }
+      if (item) {
+        await addDoc(collection(db, "notifications"), {
+          targetUid: item.uid, title: 'قرار دوام أونلاين',
+          time: new Date().toLocaleDateString('ar-IQ'),
+          msg: `طلب الدوام الأونلاين (${item.from}) أصبح: ${decision}`,
+          createdAt: Date.now()
+        });
+      }
+      showToast(`تم تحديث الطلب إلى ${decision}`);
+    };
 
-    function submitMgrBonus(e) {
+    window.submitMgrBonus = async function(e) {
       e.preventDefault();
-      const emp = document.getElementById('mgrTargetEmp').value;
-      const type = document.getElementById('mgrActionType').value;
-      const amount = document.getElementById('mgrAmount').value;
+      const sel = document.getElementById('mgrTargetEmp');
+      const opt = sel.options[sel.selectedIndex];
+      const uid = sel.value;
+      const emp = opt.dataset.name;
+      const dept = opt.dataset.dept;
+      const action = document.getElementById('mgrActionType').value;
+      const amount = Number(document.getElementById('mgrAmount').value);
       const desc = document.getElementById('mgrDesc').value;
-      if (type === 'bonus') {
-        bonusesData.unshift({ emp, dept: 'FTTH', amount, desc, by: 'مروان عماد (المدير)' });
-        notificationsData.unshift({ title: 'مكافأة جديدة 🎁', time: 'الآن', msg: `تم منح ${emp} مكافأة بمبلغ ${Number(amount).toLocaleString()} د.ع (${desc})` });
+
+      if (action === 'bonus') {
+        await addDoc(collection(db, "bonuses"), { uid, emp, dept, amount, desc, by: currentUser.name, createdAt: Date.now() });
+        await addDoc(collection(db, "notifications"), { targetUid: uid, title: 'مكافأة جديدة 🎁', time: 'الآن', msg: `تم منحك مكافأة بقيمة ${amount.toLocaleString()} د.ع (${desc})`, createdAt: Date.now() });
       } else {
-        warningsData.unshift({ emp, amount, desc, date: '2026-12-16' });
-        notificationsData.unshift({ title: 'تنبيه إداري ⚠️', time: 'الآن', msg: `تم تسجيل خصم على ${emp} بمبلغ ${Number(amount).toLocaleString()} د.ع (${desc})` });
+        await addDoc(collection(db, "warnings"), { uid, emp, amount, desc, date: new Date().toLocaleDateString('ar-IQ'), createdAt: Date.now() });
+        await addDoc(collection(db, "notifications"), { targetUid: uid, title: 'تنبيه إداري ⚠️', time: 'الآن', msg: `تم تسجيل خصم بقيمة ${amount.toLocaleString()} د.ع (${desc})`, createdAt: Date.now() });
       }
       closeModal('mgrBonusModal');
-      renderAll();
-      showToast('تم اعتماد الإجراء المالي وإشعار الموظف ✓');
-    }
+      showToast('تم حفظ الإجراء المالي وإرسال الإشعار ✓');
+    };
 
-    // 7. النوافذ والتنبيهات وتأثير Ripple
-    function openModal(id) { document.getElementById(id).classList.add('open'); }
-    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-
+    window.logout = async () => { await signOut(auth); showToast('تم تسجيل الخروج'); };
+    window.navigateTo = function(pageId) {
+      document.querySelectorAll('.nav-item').forEach(el => el.classList.toggle('active', el.dataset.page === pageId));
+      document.querySelectorAll('.page-view').forEach(p => p.classList.toggle('active', p.id === 'page-' + pageId));
+      if (window.innerWidth <= 992) document.getElementById('sidebar').classList.remove('mobile-open');
+    };
+    document.getElementById('toggleSidebarBtn').addEventListener('click', () => {
+      const sb = document.getElementById('sidebar'), mc = document.getElementById('mainContent');
+      if (window.innerWidth <= 992) sb.classList.toggle('mobile-open');
+      else { sb.classList.toggle('collapsed'); mc.classList.toggle('expanded'); }
+    });
+    window.openModal = (id) => document.getElementById(id).classList.add('open');
+    window.closeModal = (id) => document.getElementById(id).classList.remove('open');
+    window.togglePass = () => { const p = document.getElementById('loginPassword'); p.type = p.type === 'password' ? 'text' : 'password'; };
     let toastTimer;
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
-    }
+    window.showToast = (msg) => {
+      const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+    };
 
-    document.addEventListener('click', function(e) {
+    document.addEventListener('click', (e) => {
       const btn = e.target.closest('.btn-anim, .nav-item');
       if (!btn) return;
       const circle = document.createElement('span');
-      const d = Math.max(btn.clientWidth, btn.clientHeight);
-      const rect = btn.getBoundingClientRect();
+      const d = Math.max(btn.clientWidth, btn.clientHeight), rect = btn.getBoundingClientRect();
       circle.style.width = circle.style.height = `${d}px`;
       circle.style.left = `${e.clientX - rect.left - d/2}px`;
       circle.style.top = `${e.clientY - rect.top - d/2}px`;
@@ -1330,8 +972,6 @@
       btn.querySelectorAll('.ripple').forEach(r => r.remove());
       btn.appendChild(circle);
     });
-
-    populateLeaveTypes();
   </script>
 </body>
 </html>
