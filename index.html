@@ -120,6 +120,11 @@
     .input-icon-r { position: absolute; right: 13px; color: var(--text-muted); pointer-events: none; }
     .toggle-pass { position: absolute; left: 12px; background: none; border: none; cursor: pointer; color: var(--text-muted); font-size: 1rem; }
 
+    .forgot-link {
+      display: inline-block; margin-top: 12px; font-size: 0.83rem; font-weight: 700;
+      color: var(--primary); background: none; border: none; cursor: pointer; text-decoration: underline;
+    }
+
     /* ================= APP SHELL ================= */
     #appView { display: none; }
     .topbar {
@@ -233,6 +238,11 @@
     .form-group label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 6px; }
     .form-group .form-control { width: 100%; }
 
+    .info-hint {
+      background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af;
+      padding: 10px 14px; border-radius: 10px; font-size: 0.82rem; margin-bottom: 14px; line-height: 1.5;
+    }
+
     .notif-card { background: #fff; border: 1px solid var(--border); border-radius: 15px; padding: 16px 20px; margin-bottom: 12px; display: flex; align-items: flex-start; gap: 14px; transition: var(--transition); }
     .notif-card:hover { border-color: var(--cyan); transform: translateX(-4px); box-shadow: var(--shadow-md); }
     .notif-icon { width: 42px; height: 42px; border-radius: 12px; background: #eff6ff; color: var(--primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
@@ -293,6 +303,12 @@
           <span>تسجيل الدخول</span>
           <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
         </button>
+
+        <div style="text-align:center;">
+          <button type="button" class="forgot-link" onclick="forgotPassword()">
+            نسيت كلمة المرور أو تريد تعيينها لأول مرة؟
+          </button>
+        </div>
       </form>
     </div>
   </section>
@@ -450,10 +466,15 @@
             <h2 style="font-size:1.25rem; font-weight:900;">لوحة تحكم المدير التنفيذية 🛡️</h2>
             <p style="font-size:0.85rem; opacity:0.85;">مربوطة لحظياً مع قاعدة بيانات Firebase Firestore</p>
           </div>
-          <button class="btn-anim" onclick="openModal('mgrBonusModal')">
-            <svg class="spin-hover" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-            <span>منح مكافأة / خصم</span>
-          </button>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn-anim" onclick="openModal('addEmployeeModal')">
+              <svg class="spin-hover" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              <span>إضافة موظف</span>
+            </button>
+            <button class="btn-anim" style="background:linear-gradient(135deg,#059669,#10b981)" onclick="openModal('mgrBonusModal')">
+              <span>🎁 مكافأة / خصم</span>
+            </button>
+          </div>
         </div>
 
         <div class="kpi-grid">
@@ -497,10 +518,17 @@
         </table></div></div>
       </section>
 
+      <!-- صفحة الموظفين لدى المدير مع زر إضافة موظف -->
       <section class="page-view" id="page-mgr-employees">
-        <div class="page-header-bar"><div class="page-header-title"><div class="title-icon">👥</div><span>المستخدمون في النظام (Firestore)</span></div></div>
+        <div class="page-header-bar">
+          <div class="page-header-title"><div class="title-icon">👥</div><span>الموظفون المسجلون في النظام</span></div>
+          <button class="btn-anim" onclick="openModal('addEmployeeModal')">
+            <svg class="spin-hover" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            <span>إضافة موظف</span>
+          </button>
+        </div>
         <div class="card"><div class="table-responsive"><table>
-          <thead><tr><th>الاسم</th><th>البريد الإلكتروني</th><th>القسم</th><th>الصلاحية</th></tr></thead>
+          <thead><tr><th>الاسم</th><th>البريد الإلكتروني</th><th>القسم</th><th>الصلاحية</th><th>إعادة إرسال رابط كلمة المرور</th></tr></thead>
           <tbody id="mgrUsersBody"></tbody>
         </table></div></div>
       </section>
@@ -513,7 +541,36 @@
     </main>
   </div>
 
-  <!-- MODALS -->
+  <!-- MODAL: إضافة موظف جديد (للمدير) -->
+  <div class="modal-overlay" id="addEmployeeModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 style="color:var(--primary)">إضافة موظف جديد للنظام</h3>
+        <button class="icon-btn del" onclick="closeModal('addEmployeeModal')">✕</button>
+      </div>
+      <div class="info-hint">
+        سيتم إنشاء حساب للموظف تلقائياً، وإرسال <strong>رابط إلى بريده الإلكتروني</strong> ليضع كلمة مروره بنفسه بسرية تامة دون أن يعرفها المدير.
+      </div>
+      <form onsubmit="addNewEmployee(event)">
+        <div class="form-group"><label>اسم الموظف الكامل</label><input type="text" class="form-control" id="newEmpName" required placeholder="مثال: علي حسن محسن"></div>
+        <div class="form-group"><label>البريد الإلكتروني الحقيقي للموظف</label><input type="email" class="form-control" id="newEmpEmail" required placeholder="employee@gmail.com"></div>
+        <div class="form-group"><label>القسم</label><input type="text" class="form-control" id="newEmpDept" required value="Technical Support FTTH"></div>
+        <div class="form-group">
+          <label>الصلاحية</label>
+          <select class="form-control" id="newEmpRole">
+            <option value="employee">موظف (Employee)</option>
+            <option value="manager">مدير (Manager)</option>
+          </select>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:18px;">
+          <button type="button" class="btn-outline" onclick="closeModal('addEmployeeModal')">إلغاء</button>
+          <button type="submit" id="addEmpSubmitBtn" class="btn-anim">إضافة وإرسال الدعوة ✉️</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: إضافة إجازة -->
   <div class="modal-overlay" id="leaveModal">
     <div class="modal-box">
       <div class="modal-header"><h3 style="color:var(--primary)">تقديم طلب إجازة جديد</h3><button class="icon-btn del" onclick="closeModal('leaveModal')">✕</button></div>
@@ -529,6 +586,7 @@
     </div>
   </div>
 
+  <!-- MODAL: طلب دوام أونلاين -->
   <div class="modal-overlay" id="onlineModal">
     <div class="modal-box">
       <div class="modal-header"><h3 style="color:var(--primary)">طلب دوام أونلاين جديد</h3><button class="icon-btn del" onclick="closeModal('onlineModal')">✕</button></div>
@@ -544,6 +602,7 @@
     </div>
   </div>
 
+  <!-- MODAL: منح مكافأة أو خصم -->
   <div class="modal-overlay" id="mgrBonusModal">
     <div class="modal-box">
       <div class="modal-header"><h3 style="color:var(--primary)">إصدار مكافأة أو خصم</h3><button class="icon-btn del" onclick="closeModal('mgrBonusModal')">✕</button></div>
@@ -564,8 +623,8 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-    import { getFirestore, collection, doc, getDoc, addDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+    import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+    import { getFirestore, collection, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDjM8g_rEL_qFxeaQED_WI0zrcA8MjxaD8",
@@ -580,6 +639,10 @@
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
+
+    // تطبيق ثانوي لإضافة الموظفين دون إخراج المدير من جلسته
+    const secondaryApp = initializeApp(firebaseConfig, "Secondary");
+    const secondaryAuth = getAuth(secondaryApp);
 
     const LEAVE_TYPES = [
       "اعتيادية مدفوعة", "نسيان بصمة الدخول", "نسيان بصمة الخروج",
@@ -600,7 +663,7 @@
     let leavesData = [], onlineData = [], bonusesData = [], warningsData = [], notificationsData = [], usersList = [];
     let unsubs = [];
 
-    // تسجيل الدخول
+    // 1. تسجيل الدخول
     window.handleLogin = async function(e) {
       e.preventDefault();
       const btn = document.getElementById('loginBtn');
@@ -619,7 +682,63 @@
       }
     };
 
-    // مراقبة الجلسة
+    // نسيت كلمة المرور / تعيينها أول مرة
+    window.forgotPassword = async function() {
+      const email = document.getElementById('loginEmail').value.trim();
+      if (!email) return showToast('اكتب بريدك الإلكتروني أولاً في الخانة أعلاه');
+      try {
+        await sendPasswordResetEmail(auth, email);
+        showToast('تم إرسال رابط تعيين كلمة المرور إلى بريدك (تحقق من البريد والـ Spam)');
+      } catch {
+        showToast('تأكد من كتابة البريد الإلكتروني بشكل صحيح');
+      }
+    };
+
+    // 2. إضافة موظف جديد من لوحة المدير (بدون معرفة كلمة مروره)
+    window.addNewEmployee = async function(e) {
+      e.preventDefault();
+      if (currentUser?.role !== 'manager') return showToast('هذه الصلاحية للمدير فقط');
+
+      const btn = document.getElementById('addEmpSubmitBtn');
+      const name = document.getElementById('newEmpName').value.trim();
+      const email = document.getElementById('newEmpEmail').value.trim();
+      const dept = document.getElementById('newEmpDept').value.trim();
+      const role = document.getElementById('newEmpRole').value;
+      const randomPass = Math.random().toString(36).slice(-10) + "A1!z9";
+
+      btn.disabled = true;
+      try {
+        const cred = await createUserWithEmailAndPassword(secondaryAuth, email, randomPass);
+        const newUid = cred.user.uid;
+
+        await setDoc(doc(db, "users", newUid), { name, email, role, dept });
+        await sendPasswordResetEmail(secondaryAuth, email);
+        await signOut(secondaryAuth);
+
+        e.target.reset();
+        document.getElementById('newEmpDept').value = 'Technical Support FTTH';
+        closeModal('addEmployeeModal');
+        showToast(`تمت إضافة ${name} وإرسال رابط تعيين كلمة المرور لبريده ✓`);
+      } catch (err) {
+        console.error(err);
+        if (err.code === 'auth/email-already-in-use') showToast('هذا البريد الإلكتروني مسجل مسبقاً!');
+        else if (err.code === 'auth/invalid-email') showToast('صيغة البريد الإلكتروني غير صحيحة');
+        else showToast('تعذر الإضافة: تأكد من الصلاحيات');
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    window.resendResetLink = async function(email) {
+      try {
+        await sendPasswordResetEmail(auth, email);
+        showToast(`تم إرسال رابط تعيين كلمة المرور إلى ${email} ✓`);
+      } catch {
+        showToast('تعذر إرسال الرابط حالياً');
+      }
+    };
+
+    // 3. مراقبة الجلسة
     onAuthStateChanged(auth, async (user) => {
       unsubs.forEach(u => u());
       unsubs = [];
@@ -657,27 +776,22 @@
         leavesData = sortDesc(s.docs.map(d => ({ id: d.id, ...d.data() })));
         renderAll();
       }));
-
       unsubs.push(onSnapshot(collection(db, "online_requests"), (s) => {
         onlineData = sortDesc(s.docs.map(d => ({ id: d.id, ...d.data() })));
         renderAll();
       }));
-
       unsubs.push(onSnapshot(collection(db, "bonuses"), (s) => {
         bonusesData = sortDesc(s.docs.map(d => ({ id: d.id, ...d.data() })));
         renderAll();
       }));
-
       unsubs.push(onSnapshot(collection(db, "warnings"), (s) => {
         warningsData = sortDesc(s.docs.map(d => ({ id: d.id, ...d.data() })));
         renderAll();
       }));
-
       unsubs.push(onSnapshot(collection(db, "notifications"), (s) => {
         notificationsData = sortDesc(s.docs.map(d => ({ id: d.id, ...d.data() })));
         renderAll();
       }));
-
       unsubs.push(onSnapshot(collection(db, "users"), (s) => {
         usersList = s.docs.map(d => ({ uid: d.id, ...d.data() }));
         renderUsersTable();
@@ -793,6 +907,7 @@
         <tr>
           <td><strong>${u.name || '-'}</strong></td><td>${u.email || '-'}</td><td>${u.dept || '-'}</td>
           <td><span class="badge ${u.role === 'manager' ? 'b-danger' : 'b-info'}">${u.role === 'manager' ? 'مدير' : 'موظف'}</span></td>
+          <td><button class="btn-outline" onclick="resendResetLink('${u.email}')">✉️ إرسال رابط كلمة المرور</button></td>
         </tr>
       `).join('');
 
@@ -957,7 +1072,7 @@
     let toastTimer;
     window.showToast = (msg) => {
       const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
-      clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
     };
 
     document.addEventListener('click', (e) => {
