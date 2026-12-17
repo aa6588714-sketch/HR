@@ -24,6 +24,9 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
+      - name: Setup Gradle Cache
+        uses: gradle/actions/setup-gradle@v4
+
       - name: Build Auto-Updating Android Project
         run: |
           mkdir -p www
@@ -48,6 +51,11 @@ jobs:
           const perms = '<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    ';
           s = s.replace('<application', perms + '<application');
           fs.writeFileSync(p, s);
+
+          const bg = 'android/build.gradle';
+          let g = fs.readFileSync(bg, 'utf8');
+          g = g.replace(/mavenCentral\(\)/g, 'maven { url "https://maven-central.storage-download.googleapis.com/maven2" }\n        mavenCentral()');
+          fs.writeFileSync(bg, g);
           EOF
           npx cap sync android
 
@@ -55,7 +63,7 @@ jobs:
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleDebug || ./gradlew assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
