@@ -28,7 +28,7 @@
 
     .btn-anim {
       position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 10px 22px; border: none; border-radius: 12px; font-size: .92rem; font-weight: 700; color: #fff;
+      padding: 10px 20px; border: none; border-radius: 12px; font-size: .9rem; font-weight: 700; color: #fff;
       background: linear-gradient(135deg,#2563eb 0%,#06b6d4 50%,#7c3aed 100%); background-size: 220% auto;
       cursor: pointer; overflow: hidden; box-shadow: 0 8px 20px rgba(37,99,235,.3); transition: var(--transition);
     }
@@ -45,14 +45,16 @@
     .btn-excel { background: linear-gradient(135deg,#0d9488,#059669); box-shadow: 0 6px 16px rgba(13,148,136,.32); }
 
     .btn-outline {
-      display: inline-flex; align-items: center; gap: 6px; padding: 8px 15px; border-radius: 11px;
-      border: 1.5px solid var(--border); background: var(--bg-card); color: var(--text-main); font-weight: 700; font-size: .85rem; cursor: pointer; transition: var(--transition);
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 11px;
+      border: 1.5px solid var(--border); background: var(--bg-card); color: var(--text-main); font-weight: 700; font-size: .83rem; cursor: pointer; transition: var(--transition);
     }
     .btn-outline:hover { border-color: var(--primary); color: var(--primary); background: var(--bg-soft); transform: translateY(-2px); }
 
     .icon-btn { width: 34px; height: 34px; border-radius: 10px; border: none; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: var(--transition); }
     .icon-btn.del { background: #ffe4e6; color: #e11d48; }
     .icon-btn.del:hover { background: #e11d48; color: #fff; transform: scale(1.1) rotate(8deg); }
+    .icon-btn.edit { background: #e0f2fe; color: #0284c7; }
+    .icon-btn.edit:hover { background: #0284c7; color: #fff; transform: scale(1.1); }
 
     .ripple { position: absolute; border-radius: 50%; background: rgba(255,255,255,.48); transform: scale(0); animation: rippleAnim .6s linear; pointer-events: none; }
     @keyframes rippleAnim { to { transform: scale(4); opacity: 0; } }
@@ -168,18 +170,19 @@
     .b-info { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; }
     .b-neutral { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
 
-    .filters-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 18px; }
+    .filters-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 18px; }
     .form-control { padding: 9px 14px; border-radius: 11px; border: 1.5px solid var(--border); background: var(--bg-card); font-size: .88rem; color: var(--text-main); outline: none; transition: var(--transition); }
     .form-control:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,.14); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
     .modal-overlay { position: fixed; inset: 0; background: rgba(11,19,43,.65); backdrop-filter: blur(5px); display: none; align-items: center; justify-content: center; z-index: 3000; padding: 20px; }
     .modal-overlay.open { display: flex; }
-    .modal-box { background: var(--bg-card); color: var(--text-main); width: 100%; max-width: 500px; border-radius: 22px; padding: 26px; box-shadow: 0 30px 60px rgba(0,0,0,.35); animation: popIn .3s ease; border: 1px solid var(--border); }
+    .modal-box { background: var(--bg-card); color: var(--text-main); width: 100%; max-width: 520px; border-radius: 22px; padding: 26px; box-shadow: 0 30px 60px rgba(0,0,0,.35); animation: popIn .3s ease; border: 1px solid var(--border); max-height: 90vh; overflow-y: auto; }
     .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
     .form-group { margin-bottom: 14px; }
     .form-group label { display: block; font-size: .85rem; font-weight: 700; margin-bottom: 6px; }
     .form-group .form-control { width: 100%; }
-    .info-hint { background: rgba(37,99,235,.1); border: 1px solid rgba(37,99,235,.25); color: var(--primary); padding: 10px 14px; border-radius: 10px; font-size: .82rem; margin-bottom: 14px; line-height: 1.5; }
+    .info-hint { background: rgba(37,99,235,.1); border: 1px solid rgba(37,99,235,.25); color: var(--primary); padding: 10px 14px; border-radius: 10px; font-size: .82rem; margin-bottom: 14px; line-height: 1.6; }
 
     .notif-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 15px; padding: 16px 20px; margin-bottom: 12px; display: flex; align-items: flex-start; gap: 14px; transition: var(--transition); }
     .notif-card:hover { border-color: var(--cyan); transform: translateX(-4px); box-shadow: var(--shadow-md); }
@@ -189,7 +192,7 @@
     .toast.show { transform: translateY(0); opacity: 1; }
 
     @media (max-width: 992px) {
-      .dashboard-split { grid-template-columns: 1fr; }
+      .dashboard-split, .grid-2 { grid-template-columns: 1fr; }
       .sidebar { transform: translateX(100%); }
       .sidebar.mobile-open { transform: translateX(0); }
       .main-content { margin-right: 0; }
@@ -284,7 +287,7 @@
             </div>
           </div>
           <div class="perf-banner">
-            <div style="font-weight:700; color:var(--primary)">✨ تقييم الأداء التلقائي لهذا الشهر:</div>
+            <div style="font-weight:700; color:var(--primary)">✨ تقييم الأداء التلقائي لهذا الشهر (بداية الشفت: <strong id="empShiftLabel">08:30</strong>):</div>
             <div class="perf-badge" id="empPerfValue">100 %</div>
           </div>
         </div>
@@ -310,7 +313,7 @@
           </div>
           <div class="card">
             <h3 style="color:var(--primary)">الدقائق المتاحة المتبقية</h3>
-            <small style="color:var(--text-muted)">100 دقيقة مسموحة للشهر</small>
+            <small style="color:var(--text-muted)" id="empAllowedMinsLabel">100 دقيقة مسموحة للشهر</small>
             <div class="donut-wrapper"><div class="donut-container">
               <svg class="donut-svg" viewBox="0 0 180 180">
                 <defs><linearGradient id="donutGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs>
@@ -325,7 +328,9 @@
       <section class="page-view" id="page-emp-fingerprints">
         <div class="page-header-bar">
           <div class="page-header-title"><div class="title-icon">👆</div><span>سجل بصماتي (الحي)</span></div>
-          <div style="display:flex; gap:10px;">
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <input type="month" class="form-control" id="empAttMonthFilter" onchange="renderAll()" title="تصفية بالشهر">
+            <button class="btn-outline" onclick="document.getElementById('empAttMonthFilter').value=''; renderAll()">كل الأشهر</button>
             <button class="btn-anim btn-approve" onclick="recordFingerprint('in')">📍 دخول</button>
             <button class="btn-anim btn-reject" onclick="recordFingerprint('out')">👋 خروج</button>
           </div>
@@ -349,7 +354,7 @@
             <select class="form-control" id="empLeaveTypeFilter" onchange="renderEmpLeaves()"><option value="all">نوع الإجازة: الكل</option></select>
           </div>
           <div class="table-responsive"><table>
-            <thead><tr><th>الموظف</th><th>القسم</th><th>نوع الإجازة</th><th>المدة</th><th>التاريخ</th><th>الحالة</th><th>ملاحظة المدير</th><th>الفعاليات</th></tr></thead>
+            <thead><tr><th>الموظف</th><th>القسم</th><th>نوع الإجازة</th><th>المدة</th><th>التاريخ</th><th>الحالة</th><th>ملاحظة المدير</th><th>إلغاء</th></tr></thead>
             <tbody id="empLeavesBody"></tbody>
           </table></div>
         </div>
@@ -391,9 +396,11 @@
       <section class="page-view" id="page-mgr-home">
         <div class="page-header-bar" style="background: linear-gradient(135deg,#0b132b,#1e3a8a); color:#fff; border:none;">
           <div><h2 style="font-size:1.25rem; font-weight:900;">لوحة تحكم المدير التنفيذية 🛡️</h2></div>
-          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
             <button class="btn-anim" onclick="openModal('addEmployeeModal')"><span>+ إضافة موظف</span></button>
             <button class="btn-anim" style="background:linear-gradient(135deg,#059669,#10b981)" onclick="openModal('mgrBonusModal')"><span>🎁 مكافأة / خصم</span></button>
+            <button class="btn-anim" style="background:linear-gradient(135deg,#4f46e5,#7c3aed)" onclick="openModal('workPolicyModal')"><span>⚙️ سياسة الدوام</span></button>
+            <input type="month" class="form-control" id="reportMonth" style="padding:7px 10px; font-size:.82rem;" title="اختر شهر التقرير">
             <button class="btn-anim btn-excel" onclick="exportExcelReport()"><span>📊 تصدير Excel</span></button>
           </div>
         </div>
@@ -416,7 +423,14 @@
       </section>
 
       <section class="page-view" id="page-mgr-attendance">
-        <div class="page-header-bar"><div class="page-header-title"><div class="title-icon">👆</div><span>سجل بصمات الموظفين ومواقعهم (GPS)</span></div></div>
+        <div class="page-header-bar">
+          <div class="page-header-title"><div class="title-icon">👆</div><span>سجل بصمات الموظفين ومواقعهم (GPS)</span></div>
+          <div class="filters-bar" style="margin:0">
+            <input type="text" class="form-control" id="mgrAttSearch" placeholder="🔍 ابحث باسم الموظف..." oninput="renderAll()">
+            <input type="month" class="form-control" id="mgrAttMonthFilter" onchange="renderAll()" title="تصفية بالشهر">
+            <button class="btn-outline" onclick="document.getElementById('mgrAttMonthFilter').value=''; document.getElementById('mgrAttSearch').value=''; renderAll()">الكل</button>
+          </div>
+        </div>
         <div class="card"><div class="table-responsive"><table>
           <thead><tr><th>الموظف</th><th>التاريخ</th><th>الدخول</th><th>موقع الدخول</th><th>الخروج</th><th>التأخير</th></tr></thead>
           <tbody id="mgrAttBody"></tbody>
@@ -425,7 +439,7 @@
 
       <section class="page-view" id="page-mgr-leaves">
         <div class="page-header-bar">
-          <div class="page-header-title"><div class="title-icon">✅</div><span>إدارة وموافقات الإجازات (مع الخصم التلقائي)</span></div>
+          <div class="page-header-title"><div class="title-icon">✅</div><span>إدارة وموافقات الإجازات</span></div>
           <div class="filters-bar" style="margin:0">
             <input type="text" class="form-control" id="mgrLeaveSearch" placeholder="🔍 ابحث باسم الموظف..." oninput="renderMgrLeaves()">
             <select class="form-control" id="mgrLeaveStatusFilter" onchange="renderMgrLeaves()"><option value="all">جميع الحالات</option><option value="معلقة" selected>المعلقة فقط</option><option value="مقبولة">المقبولة</option><option value="مرفوضة">المرفوضة</option></select>
@@ -457,13 +471,14 @@
       <section class="page-view" id="page-mgr-employees">
         <div class="page-header-bar">
           <div class="page-header-title"><div class="title-icon">👥</div><span>الموظفون المسجلون في النظام</span></div>
-          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <input type="text" class="form-control" id="mgrEmpSearch" placeholder="🔍 بحث بالاسم أو القسم..." oninput="renderUsersTable()">
             <button class="btn-anim btn-excel" onclick="exportExcelReport()"><span>📊 تصدير Excel</span></button>
             <button class="btn-anim" onclick="openModal('addEmployeeModal')"><span>+ إضافة موظف</span></button>
           </div>
         </div>
         <div class="card"><div class="table-responsive"><table>
-          <thead><tr><th>الاسم</th><th>البريد الإلكتروني</th><th>القسم</th><th>الأرصدة (إجازة / زمنية / تعويض)</th><th>الصلاحية</th><th>الإجراءات</th></tr></thead>
+          <thead><tr><th>الاسم</th><th>البريد الإلكتروني</th><th>القسم</th><th>الشفت والأرصدة</th><th>الصلاحية</th><th>الإجراءات</th></tr></thead>
           <tbody id="mgrUsersBody"></tbody>
         </table></div></div>
       </section>
@@ -483,11 +498,56 @@
       <form onsubmit="addNewEmployee(event)">
         <div class="form-group"><label>اسم الموظف الكامل</label><input type="text" class="form-control" id="newEmpName" required placeholder="مثال: علي حسن محسن"></div>
         <div class="form-group"><label>البريد الإلكتروني</label><input type="email" class="form-control" id="newEmpEmail" required placeholder="employee@gmail.com"></div>
-        <div class="form-group"><label>القسم</label><input type="text" class="form-control" id="newEmpDept" required value="Technical Support FTTH"></div>
+        <div class="grid-2">
+          <div class="form-group"><label>القسم</label><input type="text" class="form-control" id="newEmpDept" required value="Technical Support FTTH"></div>
+          <div class="form-group"><label>بداية الشفت</label><input type="time" class="form-control" id="newEmpShift" required value="08:30"></div>
+        </div>
         <div class="form-group"><label>الصلاحية</label><select class="form-control" id="newEmpRole"><option value="employee">موظف (Employee)</option><option value="manager">مدير (Manager)</option></select></div>
         <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:18px;">
           <button type="button" class="btn-outline" onclick="closeModal('addEmployeeModal')">إلغاء</button>
           <button type="submit" id="addEmpSubmitBtn" class="btn-anim">إضافة وإرسال الدعوة ✉️</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: تعديل بيانات وأرصدة الموظف -->
+  <div class="modal-overlay" id="editEmployeeModal">
+    <div class="modal-box">
+      <div class="modal-header"><h3 style="color:var(--primary)">✏️ تعديل بيانات وأرصدة الموظف</h3><button class="icon-btn del" onclick="closeModal('editEmployeeModal')">✕</button></div>
+      <form onsubmit="saveEditEmployee(event)">
+        <input type="hidden" id="editEmpUid">
+        <div class="grid-2">
+          <div class="form-group"><label>الاسم</label><input type="text" class="form-control" id="editEmpName" required></div>
+          <div class="form-group"><label>القسم</label><input type="text" class="form-control" id="editEmpDept" required></div>
+        </div>
+        <div class="grid-2">
+          <div class="form-group"><label>الصلاحية</label><select class="form-control" id="editEmpRole"><option value="employee">موظف</option><option value="manager">مدير</option></select></div>
+          <div class="form-group"><label>بداية الشفت (لحساب التأخير)</label><input type="time" class="form-control" id="editEmpShift" required></div>
+        </div>
+        <div class="grid-2">
+          <div class="form-group"><label>رصيد الإجازات (يوم)</label><input type="number" step="0.5" min="0" class="form-control" id="editEmpLeaveBal" required></div>
+          <div class="form-group"><label>الزمنيات المتبقية (ساعة)</label><input type="number" step="0.5" min="0" class="form-control" id="editEmpTimeBal" required></div>
+        </div>
+        <div class="form-group"><label>الساعات التعويضية (ساعة)</label><input type="number" step="0.5" min="0" class="form-control" id="editEmpCompHours" required></div>
+        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:18px;">
+          <button type="button" class="btn-outline" onclick="closeModal('editEmployeeModal')">إلغاء</button>
+          <button type="submit" class="btn-anim">حفظ التعديلات ✓</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: سياسة الدوام العامة -->
+  <div class="modal-overlay" id="workPolicyModal">
+    <div class="modal-box">
+      <div class="modal-header"><h3 style="color:var(--primary)">⚙️ سياسة الدوام العامة للشركة</h3><button class="icon-btn del" onclick="closeModal('workPolicyModal')">✕</button></div>
+      <form onsubmit="saveWorkPolicy(event)">
+        <div class="form-group"><label>وقت بدء الدوام الافتراضي</label><input type="time" class="form-control" id="policyStartTime" value="08:30" required></div>
+        <div class="form-group"><label>الدقائق المسموحة للتأخير شهرياً</label><input type="number" min="0" class="form-control" id="policyMonthlyMins" value="100" required></div>
+        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:18px;">
+          <button type="button" class="btn-outline" onclick="closeModal('workPolicyModal')">إلغاء</button>
+          <button type="submit" class="btn-anim">حفظ السياسة ✓</button>
         </div>
       </form>
     </div>
@@ -599,6 +659,11 @@
       document.getElementById('themeToggleBtn').textContent = isDark ? '☀️' : '🌙';
     };
 
+    const curMonth = new Date().toLocaleDateString('en-CA').slice(0, 7);
+    document.getElementById('reportMonth').value = curMonth;
+    document.getElementById('mgrAttMonthFilter').value = curMonth;
+    document.getElementById('empAttMonthFilter').value = curMonth;
+
     const LEAVE_TYPES = [
       "اعتيادية مدفوعة", "نسيان بصمة الدخول", "نسيان بصمة الخروج",
       "زمنية عمل", "زمنية", "ساعات تعويضية", "نصف يوم عمل",
@@ -610,6 +675,7 @@
     });
 
     let currentUser = null, pendingRemoveUid = null;
+    let workPolicy = { startTime: '08:30', monthlyMins: 100 };
     let leavesData = [], onlineData = [], overtimeData = [], attendanceData = [], bonusesData = [], warningsData = [], notificationsData = [], usersList = [], unsubs = [];
 
     window.handleLogin = async function(e) {
@@ -639,21 +705,69 @@
       const name = document.getElementById('newEmpName').value.trim();
       const email = document.getElementById('newEmpEmail').value.trim();
       const dept = document.getElementById('newEmpDept').value.trim();
+      const shiftStart = document.getElementById('newEmpShift').value || workPolicy.startTime;
       const role = document.getElementById('newEmpRole').value;
       const randomPass = Math.random().toString(36).slice(-10) + "A1!z9";
       btn.disabled = true;
       try {
         const cred = await createUserWithEmailAndPassword(secondaryAuth, email, randomPass);
-        await setDoc(doc(db, "users", cred.user.uid), { name, email, role, dept, leaveBalance: 10, timeBalance: 4, compHours: 0 });
+        await setDoc(doc(db, "users", cred.user.uid), { name, email, role, dept, shiftStart, leaveBalance: 10, timeBalance: 4, compHours: 0 });
         await sendPasswordResetEmail(secondaryAuth, email);
         await signOut(secondaryAuth);
         e.target.reset();
         document.getElementById('newEmpDept').value = 'Technical Support FTTH';
+        document.getElementById('newEmpShift').value = workPolicy.startTime;
         closeModal('addEmployeeModal');
         showToast(`تمت إضافة ${name} وإرسال رابط تعيين كلمة المرور لبريده ✓`);
       } catch (err) {
         showToast(err.code === 'auth/email-already-in-use' ? 'هذا البريد مسجل مسبقاً!' : 'تعذر الإضافة: تأكد من البيانات');
       } finally { btn.disabled = false; }
+    };
+
+    window.openEditEmpModal = function(uid) {
+      const u = usersList.find(x => x.uid === uid);
+      if (!u) return;
+      document.getElementById('editEmpUid').value = u.uid;
+      document.getElementById('editEmpName').value = u.name || '';
+      document.getElementById('editEmpDept').value = u.dept || '';
+      document.getElementById('editEmpRole').value = u.role || 'employee';
+      document.getElementById('editEmpShift').value = u.shiftStart || workPolicy.startTime;
+      document.getElementById('editEmpLeaveBal').value = u.leaveBalance ?? 10;
+      document.getElementById('editEmpTimeBal').value = u.timeBalance ?? 4;
+      document.getElementById('editEmpCompHours').value = u.compHours ?? 0;
+      openModal('editEmployeeModal');
+    };
+
+    window.saveEditEmployee = async function(e) {
+      e.preventDefault();
+      if (currentUser?.role !== 'manager') return;
+      const uid = document.getElementById('editEmpUid').value;
+      await updateDoc(doc(db, "users", uid), {
+        name: document.getElementById('editEmpName').value.trim(),
+        dept: document.getElementById('editEmpDept').value.trim(),
+        role: document.getElementById('editEmpRole').value,
+        shiftStart: document.getElementById('editEmpShift').value,
+        leaveBalance: Number(document.getElementById('editEmpLeaveBal').value),
+        timeBalance: Number(document.getElementById('editEmpTimeBal').value),
+        compHours: Number(document.getElementById('editEmpCompHours').value)
+      });
+      closeModal('editEmployeeModal');
+      showToast('تم تحديث بيانات وأرصدة الموظف بنجاح ✓');
+    };
+
+    window.saveWorkPolicy = async function(e) {
+      e.preventDefault();
+      if (currentUser?.role !== 'manager') return;
+      try {
+        await setDoc(doc(db, "settings", "work_policy"), {
+          startTime: document.getElementById('policyStartTime').value,
+          monthlyMins: Number(document.getElementById('policyMonthlyMins').value)
+        });
+        closeModal('workPolicyModal');
+        showToast('تم تحديث سياسة الدوام للشركة ✓');
+      } catch {
+        showToast('تأكد من إضافة قاعدة settings في Firestore Rules');
+      }
     };
 
     window.resendResetLink = async function(email) {
@@ -695,6 +809,7 @@
       currentUser = {
         uid: user.uid, name: info.name || user.email, email: info.email || user.email,
         role: info.role || 'employee', dept: info.dept || 'Technical Support FTTH',
+        shiftStart: info.shiftStart || '08:30',
         leaveBalance: info.leaveBalance ?? 10, timeBalance: info.timeBalance ?? 4, compHours: info.compHours ?? 0,
         initials: (info.name || 'HR').trim().slice(0, 2)
       };
@@ -710,10 +825,22 @@
       const sortDesc = (arr) => arr.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
       const isMgr = currentUser.role === 'manager';
 
-      // الاستماع الفوري لرصيد المستخدم نفسه
+      // قراءة سياسة الدوام (إن وجدت)
+      unsubs.push(onSnapshot(doc(db, "settings", "work_policy"), (d) => {
+        if (d.exists()) {
+          workPolicy = d.data();
+          document.getElementById('policyStartTime').value = workPolicy.startTime || '08:30';
+          document.getElementById('policyMonthlyMins').value = workPolicy.monthlyMins ?? 100;
+          renderBalancesAndPerformance();
+        }
+      }, () => {}));
+
       unsubs.push(onSnapshot(doc(db, "users", currentUser.uid), (d) => {
         if (d.exists() && currentUser) {
           const data = d.data();
+          currentUser.name = data.name || currentUser.name;
+          currentUser.dept = data.dept || currentUser.dept;
+          currentUser.shiftStart = data.shiftStart || workPolicy.startTime || '08:30';
           currentUser.leaveBalance = data.leaveBalance ?? 10;
           currentUser.timeBalance = data.timeBalance ?? 4;
           currentUser.compHours = data.compHours ?? 0;
@@ -741,7 +868,6 @@
       }
     }
 
-    // البصمة الحية بالـ GPS
     function getGPS() {
       return new Promise((resolve) => {
         if (!navigator.geolocation) return resolve('GPS غير مدعوم');
@@ -755,8 +881,7 @@
 
     window.recordFingerprint = async function(kind) {
       if (!currentUser) return;
-      const now = new Date();
-      const today = now.toLocaleDateString('en-CA');
+      const now = new Date(), today = now.toLocaleDateString('en-CA');
       const timeStr = now.toLocaleTimeString('ar-IQ', { hour: '2-digit', minute: '2-digit' });
       const docId = `${currentUser.uid}_${today}`;
       const existing = attendanceData.find(a => a.id === docId);
@@ -766,8 +891,9 @@
 
       if (kind === 'in') {
         if (existing) return showToast('تم تسجيل بصمة الدخول لهذا اليوم مسبقاً!');
+        const [sh, sm] = (currentUser.shiftStart || workPolicy.startTime || '08:30').split(':').map(Number);
         const minsNow = now.getHours() * 60 + now.getMinutes();
-        const workStart = 8 * 60 + 30; // 08:30 صباحاً
+        const workStart = sh * 60 + sm;
         const lateMins = minsNow > workStart ? (minsNow - workStart) : 0;
         await setDoc(doc(db, "attendance", docId), {
           uid: currentUser.uid, emp: currentUser.name, dept: currentUser.dept,
@@ -784,6 +910,9 @@
 
     function renderBalancesAndPerformance() {
       if (!currentUser) return;
+      const allowed = Number(workPolicy.monthlyMins ?? 100);
+      document.getElementById('empShiftLabel').textContent = currentUser.shiftStart || workPolicy.startTime || '08:30';
+      document.getElementById('empAllowedMinsLabel').textContent = `${allowed} دقيقة مسموحة للشهر`;
       document.getElementById('empLeaveBal').textContent = `${currentUser.leaveBalance} يوم`;
       document.getElementById('empTimeBal').textContent = `${currentUser.timeBalance} ساعات`;
       document.getElementById('empCompHours').textContent = `${currentUser.compHours} ساعة`;
@@ -791,17 +920,16 @@
       const monthPrefix = new Date().toLocaleDateString('en-CA').slice(0, 7);
       const myAttMonth = attendanceData.filter(a => a.uid === currentUser.uid && (a.date || '').startsWith(monthPrefix));
       const totalLate = myAttMonth.reduce((s, a) => s + Number(a.lateMins || 0), 0);
-      const remMins = Math.max(0, 100 - totalLate);
+      const remMins = Math.max(0, allowed - totalLate);
 
       document.getElementById('empLateTotal').textContent = `${totalLate} دقيقة`;
       document.getElementById('empRemainMins').textContent = remMins;
-      const offset = 502.65 * (1 - remMins / 100);
-      document.getElementById('donutCircle').style.strokeDashoffset = offset.toFixed(2);
+      const ratio = allowed > 0 ? (remMins / allowed) : 0;
+      document.getElementById('donutCircle').style.strokeDashoffset = (502.65 * (1 - ratio)).toFixed(2);
 
       const myWarnCount = warningsData.filter(w => w.uid === currentUser.uid).length;
       document.getElementById('empWarnCount').textContent = myWarnCount;
-      const perf = Math.max(50, 100 - totalLate * 0.25 - myWarnCount * 5).toFixed(2);
-      document.getElementById('empPerfValue').textContent = `${perf} %`;
+      document.getElementById('empPerfValue').textContent = `${Math.max(50, 100 - totalLate * 0.25 - myWarnCount * 5).toFixed(2)} %`;
     }
 
     function syncHeaderAndSidebar() {
@@ -885,46 +1013,50 @@
       `).join('') || `<tr><td colspan="6" style="text-align:center;padding:22px;color:var(--emerald)">🎉 لا توجد طلبات معلقة حالياً</td></tr>`;
     };
 
-    function renderUsersTable() {
-      document.getElementById('mgrUsersBody').innerHTML = usersList.map(u => `
+    window.renderUsersTable = function() {
+      const search = (document.getElementById('mgrEmpSearch')?.value || '').trim().toLowerCase();
+      const filtered = usersList.filter(u => !search || (u.name || '').toLowerCase().includes(search) || (u.dept || '').toLowerCase().includes(search));
+      document.getElementById('mgrUsersBody').innerHTML = filtered.map(u => `
         <tr>
           <td><strong>${u.name || '-'}</strong></td><td>${u.email || '-'}</td><td>${u.dept || '-'}</td>
-          <td><small>إجازة: <strong>${u.leaveBalance ?? 10}ي</strong> | زمنية: <strong>${u.timeBalance ?? 4}س</strong> | تعويض: <strong>${u.compHours ?? 0}س</strong></small></td>
+          <td><small>شفت: <strong>${u.shiftStart || workPolicy.startTime}</strong> | إجازة: <strong>${u.leaveBalance ?? 10}ي</strong> | زمنية: <strong>${u.timeBalance ?? 4}س</strong> | تعويض: <strong>${u.compHours ?? 0}س</strong></small></td>
           <td><span class="badge ${u.role === 'manager' ? 'b-danger' : 'b-info'}">${u.role === 'manager' ? 'مدير' : 'موظف'}</span></td>
-          <td style="display:flex; gap:8px; align-items:center;">
-            <button class="btn-outline" onclick="resendResetLink('${u.email}')">✉️ رابط</button>
+          <td style="display:flex; gap:6px; align-items:center;">
+            <button class="icon-btn edit" title="تعديل البيانات والأرصدة" onclick="openEditEmpModal('${u.uid}')">✏️</button>
+            <button class="btn-outline" onclick="resendResetLink('${u.email}')">✉️</button>
             ${u.uid !== currentUser?.uid ? `<button class="icon-btn del" title="إزالة الموظف" onclick="openRemoveEmpModal('${u.uid}')">🗑️</button>` : `<span class="badge b-neutral">حسابك</span>`}
           </td>
         </tr>
-      `).join('');
+      `).join('') || `<tr><td colspan="6" style="text-align:center;padding:20px;color:var(--text-muted)">لا يوجد موظفون مطابقون</td></tr>`;
       document.getElementById('mgrTargetEmp').innerHTML = usersList.map(u => `<option value="${u.uid}" data-name="${u.name}" data-dept="${u.dept || 'FTTH'}">${u.name} (${u.email})</option>`).join('');
-    }
+    };
 
-    function renderAll() {
+    window.renderAll = function() {
       if (!currentUser) return;
       syncHeaderAndSidebar(); renderBalancesAndPerformance(); renderEmpLeaves(); renderMgrLeaves();
 
-      // البصمات
       const today = new Date().toLocaleDateString('en-CA');
-      const myAtt = attendanceData.filter(a => a.uid === currentUser.uid);
-      const todayRec = myAtt.find(a => a.date === today);
-      document.getElementById('todayAttendanceStatus').textContent = todayRec
-        ? `دخول اليوم: ${todayRec.checkIn} | خروج: ${todayRec.checkOut}`
-        : 'لم تسجل بصمة دخول اليوم بعد';
+      const myAttAll = attendanceData.filter(a => a.uid === currentUser.uid);
+      const todayRec = myAttAll.find(a => a.date === today);
+      document.getElementById('todayAttendanceStatus').textContent = todayRec ? `دخول اليوم: ${todayRec.checkIn} | خروج: ${todayRec.checkOut}` : 'لم تسجل بصمة دخول اليوم بعد';
 
-      document.getElementById('empHomeAttBody').innerHTML = myAtt.slice(0, 4).map(a => `
+      document.getElementById('empHomeAttBody').innerHTML = myAttAll.slice(0, 4).map(a => `
         <tr><td><strong>${a.date}</strong></td><td><span class="badge b-success">${a.checkIn}</span></td><td>${a.checkOut}</td><td>${a.lateMins > 0 ? `<span class="badge b-warning">${a.lateMins} د</span>` : '0'}</td></tr>
       `).join('') || `<tr><td colspan="4" style="text-align:center;color:var(--text-muted)">اضغط "بصمة الدخول" لتسجيل أول بصمة</td></tr>`;
 
-      document.getElementById('empAttBody').innerHTML = myAtt.map(a => `
+      const empMonth = document.getElementById('empAttMonthFilter')?.value || '';
+      const myAttFiltered = myAttAll.filter(a => !empMonth || (a.date || '').startsWith(empMonth));
+      document.getElementById('empAttBody').innerHTML = myAttFiltered.map(a => `
         <tr><td><strong>${a.date}</strong></td><td><span class="badge b-success">${a.checkIn}</span></td><td><small>${a.locationIn || '-'}</small></td><td>${a.checkOut}</td><td><small>${a.locationOut || '-'}</small></td><td>${a.lateMins > 0 ? `<span class="badge b-warning">${a.lateMins} دقيقة</span>` : '0'}</td></tr>
-      `).join('') || `<tr><td colspan="6" style="text-align:center;padding:25px;color:var(--text-muted)">لا توجد بصمات مسجلة</td></tr>`;
+      `).join('') || `<tr><td colspan="6" style="text-align:center;padding:25px;color:var(--text-muted)">لا توجد بصمات لهذا الشهر</td></tr>`;
 
-      document.getElementById('mgrAttBody').innerHTML = attendanceData.map(a => `
+      const mgrMonth = document.getElementById('mgrAttMonthFilter')?.value || '';
+      const mgrAttSearch = (document.getElementById('mgrAttSearch')?.value || '').trim().toLowerCase();
+      const mgrAttFiltered = attendanceData.filter(a => (!mgrMonth || (a.date || '').startsWith(mgrMonth)) && (!mgrAttSearch || (a.emp || '').toLowerCase().includes(mgrAttSearch)));
+      document.getElementById('mgrAttBody').innerHTML = mgrAttFiltered.map(a => `
         <tr><td><strong>${a.emp}</strong></td><td>${a.date}</td><td><span class="badge b-success">${a.checkIn}</span></td><td><small>${a.locationIn || '-'}</small></td><td>${a.checkOut}</td><td>${a.lateMins > 0 ? `<span class="badge b-warning">${a.lateMins} د</span>` : '0'}</td></tr>
-      `).join('') || `<tr><td colspan="6" style="text-align:center;padding:25px;color:var(--text-muted)">لا توجد بصمات مسجلة</td></tr>`;
+      `).join('') || `<tr><td colspan="6" style="text-align:center;padding:25px;color:var(--text-muted)">لا توجد بصمات مطابقة</td></tr>`;
 
-      // الأونلاين
       document.getElementById('empOnlineBody').innerHTML = onlineData.filter(o => o.uid === currentUser.uid).map(o => `
         <tr><td><strong>${o.emp}</strong></td><td>${o.from}</td><td>${o.to}</td><td>${o.reason}</td><td>${o.note || '-'}</td><td>${statusBadge(o.status)}</td><td>${o.updated || '-'}</td></tr>
       `).join('') || `<tr><td colspan="7" style="text-align:center;padding:25px;color:var(--text-muted)">لا توجد طلبات</td></tr>`;
@@ -934,7 +1066,6 @@
         <td>${o.status === 'معلق' ? `<button class="btn-anim btn-approve" onclick="decideOnline('${o.id}','موافق')">✓ موافقة</button> <button class="btn-anim btn-reject" onclick="decideOnline('${o.id}','مرفوض')">✕ رفض</button>` : `<small>${o.note || ''}</small>`}</td></tr>
       `).join('') || `<tr><td colspan="6" style="text-align:center;padding:25px;color:var(--text-muted)">لا توجد طلبات</td></tr>`;
 
-      // الساعات الإضافية
       document.getElementById('empOvertimeBody').innerHTML = overtimeData.filter(o => o.uid === currentUser.uid).map(o => `
         <tr><td><strong>${o.emp}</strong></td><td>${o.date}</td><td><strong>${o.hours} ساعة</strong></td><td>${o.reason}</td><td>${statusBadge(o.status)}</td><td>${o.note || '-'}</td>
         <td>${o.status === 'معلقة' ? `<button class="icon-btn del" onclick="deleteDocByCol('overtime_requests','${o.id}')">✕</button>` : '-'}</td></tr>
@@ -945,7 +1076,6 @@
         <td>${o.status === 'معلقة' ? `<button class="btn-anim btn-approve" onclick="decideOvertime('${o.id}','مقبولة')">✓ موافقة</button> <button class="btn-anim btn-reject" onclick="decideOvertime('${o.id}','مرفوضة')">✕ رفض</button>` : `<small>${o.note || ''}</small>`}</td></tr>
       `).join('') || `<tr><td colspan="6" style="text-align:center;padding:25px;color:var(--text-muted)">لا توجد طلبات</td></tr>`;
 
-      // المكافآت والإنذارات والإشعارات
       let sum = 0;
       document.getElementById('empBonusesBody').innerHTML = bonusesData.filter(b => b.uid === currentUser.uid || currentUser.role === 'manager').map(b => {
         sum += Number(b.amount || 0);
@@ -965,24 +1095,28 @@
       document.getElementById('kpiPendingOnline').textContent = onlineData.filter(x => x.status === 'معلق').length;
       document.getElementById('kpiPendingOvertime').textContent = overtimeData.filter(x => x.status === 'معلقة').length;
       document.getElementById('kpiPresentToday').textContent = attendanceData.filter(a => a.date === today).length;
-    }
+    };
 
     window.exportExcelReport = function() {
       if (currentUser?.role !== 'manager') return;
-      const headers = ['الاسم', 'البريد', 'القسم', 'رصيد الإجازات', 'ساعات التعويض', 'الإجازات المقبولة', 'تأخيرات البصمة (دقيقة)', 'المكافآت (د.ع)', 'الخصومات (د.ع)'];
+      const m = document.getElementById('reportMonth')?.value || '';
+      const matchMonth = (d) => !m || (d || '').startsWith(m);
+      const headers = ['الاسم', 'البريد', 'القسم', 'بداية الشفت', 'أيام الحضور', 'دقائق التأخير', 'الإجازات المقبولة', 'ساعات إضافية معتمدة', 'رصيد الإجازات المتبقي', 'المكافآت (د.ع)', 'الخصومات (د.ع)'];
       const rows = usersList.map(u => {
-        const accL = leavesData.filter(l => l.uid === u.uid && l.status === 'مقبولة').length;
-        const lateM = attendanceData.filter(a => a.uid === u.uid).reduce((s, a) => s + Number(a.lateMins || 0), 0);
+        const attDays = attendanceData.filter(a => a.uid === u.uid && matchMonth(a.date)).length;
+        const lateM = attendanceData.filter(a => a.uid === u.uid && matchMonth(a.date)).reduce((s, a) => s + Number(a.lateMins || 0), 0);
+        const accL = leavesData.filter(l => l.uid === u.uid && l.status === 'مقبولة' && matchMonth(l.date)).length;
+        const otH = overtimeData.filter(o => o.uid === u.uid && o.status === 'مقبولة' && matchMonth(o.date)).reduce((s, o) => s + Number(o.hours || 0), 0);
         const totB = bonusesData.filter(b => b.uid === u.uid).reduce((s, b) => s + Number(b.amount || 0), 0);
         const totW = warningsData.filter(w => w.uid === u.uid).reduce((s, w) => s + Number(w.amount || 0), 0);
-        return [u.name, u.email, u.dept, u.leaveBalance ?? 10, u.compHours ?? 0, accL, lateM, totB, totW];
+        return [u.name, u.email, u.dept, u.shiftStart || workPolicy.startTime, attDays, lateM, accL, otH, u.leaveBalance ?? 10, totB, totW];
       });
       const csv = '\uFEFF' + [headers, ...rows].map(r => r.map(v => `"${String(v ?? '').replace(/"/g,'""')}"`).join(',')).join('\n');
       const link = document.createElement('a');
       link.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
-      link.download = `HalaSat-HR-Report-${new Date().toISOString().slice(0,10)}.csv`;
+      link.download = `HalaSat-HR-${m || 'All'}.csv`;
       link.click();
-      showToast('تم تحميل تقرير Excel بنجاح 📊');
+      showToast(`تم تحميل تقرير Excel (${m || 'جميع الأشهر'}) 📊`);
     };
 
     window.submitLeave = async function(e) {
@@ -992,18 +1126,17 @@
         type: document.getElementById('newLeaveType').value, date: document.getElementById('newLeaveDate').value,
         duration: document.getElementById('newLeaveDuration').value, status: 'معلقة', note: 'بانتظار مراجعة المدير', createdAt: Date.now()
       });
+      e.target.reset();
       closeModal('leaveModal'); showToast('تم إرسال طلب الإجازة ✓');
     };
 
     window.deleteDocByCol = async function(col, id) { await deleteDoc(doc(db, col, id)); showToast('تم حذف الطلب'); };
 
-    // موافقة الإجازة + خصم تلقائي من رصيد الموظف
     window.decideLeave = async function(id, decision) {
       const item = leavesData.find(l => l.id === id);
       await updateDoc(doc(db, "leaves", id), { status: decision, note: `${decision === 'مقبولة' ? 'تمت الموافقة' : 'تم الرفض'} بواسطة ${currentUser.name}` });
       if (item && decision === 'مقبولة') {
-        const uRef = doc(db, "users", item.uid);
-        const uSnap = await getDoc(uRef);
+        const uRef = doc(db, "users", item.uid), uSnap = await getDoc(uRef);
         if (uSnap.exists()) {
           const ud = uSnap.data();
           let lb = ud.leaveBalance ?? 10, tb = ud.timeBalance ?? 4;
@@ -1044,17 +1177,12 @@
       closeModal('overtimeModal'); showToast('تم إرسال طلب الساعات الإضافية ✓');
     };
 
-    // موافقة الساعات الإضافية + إضافتها للساعات التعويضية تلقائياً
     window.decideOvertime = async function(id, decision) {
       const item = overtimeData.find(o => o.id === id);
       await updateDoc(doc(db, "overtime_requests", id), { status: decision, note: `${decision} بواسطة ${currentUser.name}` });
       if (item && decision === 'مقبولة') {
-        const uRef = doc(db, "users", item.uid);
-        const uSnap = await getDoc(uRef);
-        if (uSnap.exists()) {
-          const ch = (uSnap.data().compHours ?? 0) + Number(item.hours || 0);
-          await updateDoc(uRef, { compHours: ch });
-        }
+        const uRef = doc(db, "users", item.uid), uSnap = await getDoc(uRef);
+        if (uSnap.exists()) await updateDoc(uRef, { compHours: (uSnap.data().compHours ?? 0) + Number(item.hours || 0) });
       }
       if (item) await addDoc(collection(db, "notifications"), { targetUid: item.uid, title: 'قرار الساعات الإضافية ⏱️', time: 'الآن', msg: `طلب ${item.hours} ساعة إضافية بتاريخ ${item.date} أصبح: ${decision}`, createdAt: Date.now() });
       showToast(`تم ${decision === 'مقبولة' ? 'اعتماد الساعات وإضافتها للرصيد' : 'رفض الطلب'} ✓`);
