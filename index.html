@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b132b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>HalaSat HR | نظام إدارة الموارد البشرية</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,24 +13,28 @@
     :root {
       --navy-deep: #0b132b; --navy-mid: #1c2541; --primary: #2563eb;
       --cyan: #06b6d4; --emerald: #10b981; --coral: #f43f5e; --amber: #f59e0b; --violet: #7c3aed;
-      --bg-body: #eef3f9; --bg-card: #ffffff; --text-main: #0f172a; --text-muted: #64748b; --border: #e2e8f0;
+      --bg-body: #eef3f9; --bg-card: #ffffff; --bg-soft: #f8fafc; --text-main: #0f172a; --text-muted: #64748b; --border: #e2e8f0;
       --shadow-sm: 0 4px 12px rgba(11,19,43,.05);
       --shadow-md: 0 14px 30px -6px rgba(37,99,235,.16), 0 6px 14px -4px rgba(11,19,43,.06);
       --radius: 18px; --transition: all .32s cubic-bezier(.4,0,.2,1);
     }
+    body.dark {
+      --bg-body: #090f1d; --bg-card: #121b2f; --bg-soft: #1a2540;
+      --text-main: #f1f5f9; --text-muted: #94a3b8; --border: #253352;
+      --navy-deep: #f8fafc; --shadow-sm: 0 4px 14px rgba(0,0,0,.35);
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
-    body { background: var(--bg-body); color: var(--text-main); min-height: 100vh; overflow-x: hidden; }
+    body { background: var(--bg-body); color: var(--text-main); min-height: 100vh; overflow-x: hidden; transition: background .3s, color .3s; }
 
-    /* Animated Buttons */
     .btn-anim {
       position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       padding: 10px 22px; border: none; border-radius: 12px; font-size: .92rem; font-weight: 700; color: #fff;
-      background: linear-gradient(135deg, #2563eb 0%, #06b6d4 50%, #7c3aed 100%); background-size: 220% auto;
+      background: linear-gradient(135deg,#2563eb 0%,#06b6d4 50%,#7c3aed 100%); background-size: 220% auto;
       cursor: pointer; overflow: hidden; box-shadow: 0 8px 20px rgba(37,99,235,.3); transition: var(--transition);
     }
     .btn-anim::before {
       content: ''; position: absolute; top: 0; left: -100%; width: 55%; height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,.42), transparent); transform: skewX(-25deg); transition: .65s;
+      background: linear-gradient(90deg,transparent,rgba(255,255,255,.42),transparent); transform: skewX(-25deg); transition: .65s;
     }
     .btn-anim:hover::before { left: 150%; }
     .btn-anim:hover { background-position: right center; transform: translateY(-3px) scale(1.02); box-shadow: 0 14px 28px rgba(6,182,212,.38); }
@@ -38,12 +44,13 @@
     .btn-anim:hover svg.spin-hover { transform: rotate(90deg); }
     .btn-approve { background: linear-gradient(135deg,#059669,#10b981); box-shadow: 0 4px 12px rgba(16,185,129,.3); padding: 6px 14px; font-size: .82rem; border-radius: 10px; }
     .btn-reject { background: linear-gradient(135deg,#e11d48,#f43f5e); box-shadow: 0 4px 12px rgba(244,63,94,.3); padding: 6px 14px; font-size: .82rem; border-radius: 10px; }
+    .btn-excel { background: linear-gradient(135deg,#0d9488,#059669); box-shadow: 0 6px 16px rgba(13,148,136,.32); }
 
     .btn-outline {
       display: inline-flex; align-items: center; gap: 6px; padding: 8px 15px; border-radius: 11px;
-      border: 1.5px solid var(--border); background: #fff; color: var(--text-main); font-weight: 700; font-size: .85rem; cursor: pointer; transition: var(--transition);
+      border: 1.5px solid var(--border); background: var(--bg-card); color: var(--text-main); font-weight: 700; font-size: .85rem; cursor: pointer; transition: var(--transition);
     }
-    .btn-outline:hover { border-color: var(--primary); color: var(--primary); background: #eff6ff; transform: translateY(-2px); }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); background: var(--bg-soft); transform: translateY(-2px); }
 
     .icon-btn { width: 34px; height: 34px; border-radius: 10px; border: none; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: var(--transition); }
     .icon-btn.del { background: #ffe4e6; color: #e11d48; }
@@ -52,10 +59,9 @@
     .ripple { position: absolute; border-radius: 50%; background: rgba(255,255,255,.48); transform: scale(0); animation: rippleAnim .6s linear; pointer-events: none; }
     @keyframes rippleAnim { to { transform: scale(4); opacity: 0; } }
 
-    /* Login */
     #loginView {
       position: fixed; inset: 0; z-index: 5000; display: flex; align-items: center; justify-content: center; padding: 20px;
-      background: radial-gradient(circle at top right, #1e1b4b, #0b132b 55%, #0f172a 100%); overflow-y: auto;
+      background: radial-gradient(circle at top right,#1e1b4b,#0b132b 55%,#0f172a 100%); overflow-y: auto;
     }
     .aurora-orb { position: absolute; border-radius: 50%; filter: blur(80px); opacity: .45; animation: floatOrb 9s ease-in-out infinite alternate; pointer-events: none; }
     .orb-1 { width: 380px; height: 380px; background: #2563eb; top: -80px; right: -80px; }
@@ -64,7 +70,7 @@
     @keyframes floatOrb { from { transform: translate(0,0) scale(1); } to { transform: translate(30px,-25px) scale(1.12); } }
 
     .login-card {
-      position: relative; z-index: 2; width: 100%; max-width: 440px; background: rgba(255,255,255,.96);
+      position: relative; z-index: 2; width: 100%; max-width: 440px; background: rgba(255,255,255,.96); color: #0f172a;
       backdrop-filter: blur(20px); border-radius: 26px; padding: 34px 30px; box-shadow: 0 30px 60px rgba(0,0,0,.4);
       animation: popIn .5s cubic-bezier(.34,1.56,.64,1);
     }
@@ -74,21 +80,20 @@
       width: 62px; height: 62px; border-radius: 18px; background: linear-gradient(135deg,#2563eb,#06b6d4);
       display: flex; align-items: center; justify-content: center; color: #fff; margin-bottom: 12px; box-shadow: 0 12px 24px rgba(37,99,235,.35);
     }
-    .login-brand h1 { font-size: 1.45rem; font-weight: 900; color: var(--navy-deep); }
-    .login-brand p { font-size: .88rem; color: var(--text-muted); }
+    .login-brand h1 { font-size: 1.45rem; font-weight: 900; color: #0b132b; }
+    .login-brand p { font-size: .88rem; color: #64748b; }
     .input-group { margin-bottom: 16px; }
-    .input-group label { display: block; font-size: .85rem; font-weight: 700; margin-bottom: 6px; color: var(--navy-mid); }
+    .input-group label { display: block; font-size: .85rem; font-weight: 700; margin-bottom: 6px; color: #1c2541; }
     .input-wrap { position: relative; display: flex; align-items: center; }
     .input-wrap input {
-      width: 100%; padding: 11px 42px 11px 14px; border-radius: 12px; border: 1.5px solid var(--border);
-      font-size: .92rem; outline: none; transition: var(--transition); background: #f8fafc;
+      width: 100%; padding: 11px 42px 11px 14px; border-radius: 12px; border: 1.5px solid #e2e8f0;
+      font-size: .92rem; outline: none; transition: var(--transition); background: #f8fafc; color: #0f172a;
     }
     .input-wrap input:focus { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 4px rgba(37,99,235,.14); }
-    .input-icon-r { position: absolute; right: 13px; color: var(--text-muted); pointer-events: none; }
-    .toggle-pass { position: absolute; left: 12px; background: none; border: none; cursor: pointer; color: var(--text-muted); font-size: 1rem; }
+    .input-icon-r { position: absolute; right: 13px; color: #64748b; pointer-events: none; }
+    .toggle-pass { position: absolute; left: 12px; background: none; border: none; cursor: pointer; color: #64748b; font-size: 1rem; }
     .forgot-link { display: inline-block; margin-top: 12px; font-size: .83rem; font-weight: 700; color: var(--primary); background: none; border: none; cursor: pointer; text-decoration: underline; }
 
-    /* App Shell */
     #appView { display: none; }
     .topbar {
       position: fixed; top: 0; left: 0; right: 0; height: 70px;
@@ -96,20 +101,19 @@
       color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 22px; z-index: 1000;
       box-shadow: 0 6px 24px rgba(11,19,43,.25);
     }
-    .topbar-right, .topbar-left { display: flex; align-items: center; gap: 12px; }
+    .topbar-right, .topbar-left { display: flex; align-items: center; gap: 10px; }
     .brand-pill { background: rgba(255,255,255,.96); padding: 6px 14px; border-radius: 12px; display: flex; align-items: center; gap: 7px; font-weight: 900; font-size: 1.08rem; }
     .brand-pill span { background: linear-gradient(135deg,#2563eb,#06b6d4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .menu-btn { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22); color: #fff; width: 40px; height: 40px; border-radius: 11px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: var(--transition); }
-    .menu-btn:hover { background: rgba(255,255,255,.26); transform: rotate(90deg); }
+    .menu-btn { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22); color: #fff; width: 40px; height: 40px; border-radius: 11px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: var(--transition); font-size: 1.05rem; }
+    .menu-btn:hover { background: rgba(255,255,255,.26); transform: scale(1.08); }
     .role-pill { padding: 5px 12px; border-radius: 50px; font-size: .78rem; font-weight: 800; background: rgba(6,182,212,.25); border: 1px solid rgba(6,182,212,.5); color: #cffafe; }
     .role-pill.manager { background: rgba(244,63,94,.25); border-color: rgba(244,63,94,.6); color: #ffe4e6; }
     .user-chip { display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,.12); padding: 5px 12px; border-radius: 50px; border: 1px solid rgba(255,255,255,.2); }
     .user-avatar { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg,#06b6d4,#3b82f6); display: flex; align-items: center; justify-content: center; font-weight: 800; border: 2px solid #fff; }
-    .logout-btn { background: rgba(244,63,94,.88); color: #fff; border: none; padding: 8px 14px; border-radius: 10px; font-weight: 700; font-size: .82rem; cursor: pointer; display: flex; align-items: center; gap: 6px; transition: var(--transition); }
+    .logout-btn { background: rgba(244,63,94,.88); color: #fff; border: none; padding: 8px 14px; border-radius: 10px; font-weight: 700; font-size: .82rem; cursor: pointer; transition: var(--transition); }
     .logout-btn:hover { background: #e11d48; transform: translateY(-2px); }
 
-    /* Sidebar & Content */
-    .sidebar { width: 270px; background: #fff; border-left: 1px solid var(--border); padding: 20px 14px; position: fixed; top: 70px; bottom: 0; right: 0; overflow-y: auto; transition: var(--transition); z-index: 900; }
+    .sidebar { width: 270px; background: var(--bg-card); border-left: 1px solid var(--border); padding: 20px 14px; position: fixed; top: 70px; bottom: 0; right: 0; overflow-y: auto; transition: var(--transition); z-index: 900; }
     .sidebar.collapsed { transform: translateX(100%); }
     .nav-title { font-size: .76rem; font-weight: 800; color: var(--text-muted); padding: 14px 12px 6px; }
     .nav-item {
@@ -117,7 +121,7 @@
       border: none; background: transparent; color: var(--text-main); font-size: .92rem; font-weight: 700;
       border-radius: 13px; cursor: pointer; text-align: right; transition: var(--transition); overflow: hidden;
     }
-    .nav-item:hover { background: #eff6ff; color: var(--primary); transform: translateX(-5px); }
+    .nav-item:hover { background: var(--bg-soft); color: var(--primary); transform: translateX(-5px); }
     .nav-item.active { background: linear-gradient(135deg,#2563eb 0%,#06b6d4 100%); color: #fff; box-shadow: 0 8px 18px rgba(37,99,235,.28); }
     .nav-badge { margin-right: auto; background: var(--coral); color: #fff; font-size: .72rem; font-weight: 800; padding: 2px 8px; border-radius: 20px; animation: pulseBadge 1.8s infinite; }
     @keyframes pulseBadge { 0%,100%{transform:scale(1)} 50%{transform:scale(1.12)} }
@@ -130,15 +134,15 @@
 
     .card { background: var(--bg-card); border-radius: var(--radius); padding: 20px; border: 1px solid var(--border); box-shadow: var(--shadow-sm); transition: var(--transition); margin-bottom: 20px; }
     .card:hover { box-shadow: var(--shadow-md); }
-    .page-header-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; background: #fff; padding: 16px 22px; border-radius: var(--radius); border: 1px solid var(--border); margin-bottom: 20px; box-shadow: var(--shadow-sm); }
+    .page-header-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; background: var(--bg-card); padding: 16px 22px; border-radius: var(--radius); border: 1px solid var(--border); margin-bottom: 20px; box-shadow: var(--shadow-sm); }
     .page-header-title { display: flex; align-items: center; gap: 12px; font-size: 1.12rem; font-weight: 800; color: var(--navy-deep); }
-    .title-icon { width: 42px; height: 42px; border-radius: 13px; background: linear-gradient(135deg,rgba(37,99,235,.12),rgba(6,182,212,.15)); color: var(--primary); display: flex; align-items: center; justify-content: center; }
+    .title-icon { width: 42px; height: 42px; border-radius: 13px; background: linear-gradient(135deg,rgba(37,99,235,.15),rgba(6,182,212,.18)); color: var(--primary); display: flex; align-items: center; justify-content: center; }
 
-    .perf-banner { background: linear-gradient(135deg,#eff6ff 0%,#ecfeff 100%); border: 1px solid #bae6fd; border-radius: 14px; padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .perf-banner { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 14px; padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
     .perf-badge { background: linear-gradient(135deg,#2563eb,#06b6d4); color: #fff; padding: 6px 16px; border-radius: 50px; font-weight: 800; font-size: .95rem; }
 
     .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(210px,1fr)); gap: 16px; margin-bottom: 22px; }
-    .kpi-card { background: #fff; border-radius: var(--radius); padding: 18px 20px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; box-shadow: var(--shadow-sm); transition: var(--transition); cursor: pointer; }
+    .kpi-card { background: var(--bg-card); border-radius: var(--radius); padding: 18px 20px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; box-shadow: var(--shadow-sm); transition: var(--transition); cursor: pointer; }
     .kpi-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
     .kpi-label { font-size: .86rem; color: var(--text-muted); font-weight: 700; margin-bottom: 4px; }
     .kpi-value { font-size: 1.4rem; font-weight: 900; color: var(--navy-deep); }
@@ -154,7 +158,7 @@
     .donut-wrapper { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 18px 0; }
     .donut-container { position: relative; width: 200px; height: 200px; }
     .donut-svg { transform: rotate(-90deg); width: 100%; height: 100%; }
-    .donut-bg { fill: none; stroke: #e2e8f0; stroke-width: 17; }
+    .donut-bg { fill: none; stroke: var(--border); stroke-width: 17; }
     .donut-progress { fill: none; stroke: url(#donutGrad); stroke-width: 17; stroke-linecap: round; stroke-dasharray: 502.65; stroke-dashoffset: 110.58; }
     .donut-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
     .donut-center strong { font-size: 1.75rem; font-weight: 900; color: var(--primary); }
@@ -162,9 +166,9 @@
 
     .table-responsive { overflow-x: auto; border-radius: 12px; }
     table { width: 100%; border-collapse: collapse; min-width: 680px; }
-    th { background: #f8fafc; color: var(--text-muted); font-weight: 800; font-size: .83rem; padding: 14px 16px; text-align: right; border-bottom: 2px solid var(--border); white-space: nowrap; }
-    td { padding: 14px 16px; border-bottom: 1px solid #f1f5f9; font-size: .89rem; vertical-align: middle; }
-    tbody tr:hover { background: #f8fafc; }
+    th { background: var(--bg-soft); color: var(--text-muted); font-weight: 800; font-size: .83rem; padding: 14px 16px; text-align: right; border-bottom: 2px solid var(--border); white-space: nowrap; }
+    td { padding: 14px 16px; border-bottom: 1px solid var(--border); font-size: .89rem; vertical-align: middle; }
+    tbody tr:hover { background: var(--bg-soft); }
 
     .badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 12px; border-radius: 50px; font-size: .77rem; font-weight: 800; white-space: nowrap; }
     .b-success { background: #d1fae5; color: #047857; border: 1px solid #6ee7b7; }
@@ -174,21 +178,21 @@
     .b-neutral { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
 
     .filters-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 18px; }
-    .form-control { padding: 9px 14px; border-radius: 11px; border: 1.5px solid var(--border); background: #fff; font-size: .88rem; color: var(--text-main); outline: none; transition: var(--transition); }
+    .form-control { padding: 9px 14px; border-radius: 11px; border: 1.5px solid var(--border); background: var(--bg-card); font-size: .88rem; color: var(--text-main); outline: none; transition: var(--transition); }
     .form-control:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,.14); }
 
-    .modal-overlay { position: fixed; inset: 0; background: rgba(11,19,43,.6); backdrop-filter: blur(5px); display: none; align-items: center; justify-content: center; z-index: 3000; padding: 20px; }
+    .modal-overlay { position: fixed; inset: 0; background: rgba(11,19,43,.65); backdrop-filter: blur(5px); display: none; align-items: center; justify-content: center; z-index: 3000; padding: 20px; }
     .modal-overlay.open { display: flex; }
-    .modal-box { background: #fff; width: 100%; max-width: 500px; border-radius: 22px; padding: 26px; box-shadow: 0 30px 60px rgba(0,0,0,.3); animation: popIn .3s ease; }
+    .modal-box { background: var(--bg-card); color: var(--text-main); width: 100%; max-width: 500px; border-radius: 22px; padding: 26px; box-shadow: 0 30px 60px rgba(0,0,0,.35); animation: popIn .3s ease; border: 1px solid var(--border); }
     .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
     .form-group { margin-bottom: 14px; }
     .form-group label { display: block; font-size: .85rem; font-weight: 700; margin-bottom: 6px; }
     .form-group .form-control { width: 100%; }
-    .info-hint { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; padding: 10px 14px; border-radius: 10px; font-size: .82rem; margin-bottom: 14px; line-height: 1.5; }
+    .info-hint { background: rgba(37,99,235,.1); border: 1px solid rgba(37,99,235,.25); color: var(--primary); padding: 10px 14px; border-radius: 10px; font-size: .82rem; margin-bottom: 14px; line-height: 1.5; }
 
-    .notif-card { background: #fff; border: 1px solid var(--border); border-radius: 15px; padding: 16px 20px; margin-bottom: 12px; display: flex; align-items: flex-start; gap: 14px; transition: var(--transition); }
+    .notif-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 15px; padding: 16px 20px; margin-bottom: 12px; display: flex; align-items: flex-start; gap: 14px; transition: var(--transition); }
     .notif-card:hover { border-color: var(--cyan); transform: translateX(-4px); box-shadow: var(--shadow-md); }
-    .notif-icon { width: 42px; height: 42px; border-radius: 12px; background: #eff6ff; color: var(--primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .notif-icon { width: 42px; height: 42px; border-radius: 12px; background: var(--bg-soft); color: var(--primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 
     .toast { position: fixed; bottom: 24px; left: 24px; z-index: 6000; background: linear-gradient(135deg,#0b132b,#2563eb); color: #fff; padding: 12px 22px; border-radius: 14px; font-weight: 700; box-shadow: 0 12px 28px rgba(11,19,43,.35); transform: translateY(120px); opacity: 0; transition: var(--transition); }
     .toast.show { transform: translateY(0); opacity: 1; }
@@ -255,12 +259,11 @@
           <svg width="20" height="20" fill="none" stroke="#2563eb" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0"></path><path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path><line x1="12" y1="20" x2="12.01" y2="20"></line></svg>
           <span>HalaSat</span>
         </div>
-        <button class="menu-btn" id="toggleSidebarBtn">
-          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
-        </button>
+        <button class="menu-btn" id="toggleSidebarBtn">☰</button>
         <div style="font-weight:800; font-size:1.05rem;">نظام إدارة الموارد البشرية</div>
       </div>
       <div class="topbar-left">
+        <button class="menu-btn" id="themeToggleBtn" onclick="toggleTheme()" title="الوضع الليلي / النهاري">🌙</button>
         <span class="role-pill" id="roleBadge">حساب الموظف</span>
         <div class="user-chip">
           <div class="user-info-text" style="text-align:left; line-height:1.2">
@@ -281,7 +284,7 @@
         <div class="card">
           <div style="font-weight:800; font-size:1.05rem; margin-bottom:12px;">✨ تقييم الأداء الشهري</div>
           <div class="perf-banner">
-            <div style="font-weight:700; color:#1e3a8a">تقييم الأداء لشهر : <strong>3</strong> هو :</div>
+            <div style="font-weight:700; color:var(--primary)">تقييم الأداء لشهر : <strong>3</strong> هو :</div>
             <div class="perf-badge">84.29 %</div>
           </div>
         </div>
@@ -389,15 +392,14 @@
       <!-- صفحات المدير -->
       <section class="page-view" id="page-mgr-home">
         <div class="page-header-bar" style="background: linear-gradient(135deg,#0b132b,#1e3a8a); color:#fff; border:none;">
-          <div>
-            <h2 style="font-size:1.25rem; font-weight:900;">لوحة تحكم المدير التنفيذية 🛡️</h2>
-          </div>
+          <div><h2 style="font-size:1.25rem; font-weight:900;">لوحة تحكم المدير التنفيذية 🛡️</h2></div>
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
             <button class="btn-anim" onclick="openModal('addEmployeeModal')">
               <svg class="spin-hover" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
               <span>إضافة موظف</span>
             </button>
             <button class="btn-anim" style="background:linear-gradient(135deg,#059669,#10b981)" onclick="openModal('mgrBonusModal')"><span>🎁 مكافأة / خصم</span></button>
+            <button class="btn-anim btn-excel" onclick="exportExcelReport()"><span>📊 تصدير تقرير Excel</span></button>
           </div>
         </div>
         <div class="kpi-grid">
@@ -422,12 +424,13 @@
         <div class="page-header-bar">
           <div class="page-header-title"><div class="title-icon">✅</div><span>إدارة وموافقات الإجازات</span></div>
           <div class="filters-bar" style="margin:0">
+            <input type="text" class="form-control" id="mgrLeaveSearch" placeholder="🔍 ابحث باسم الموظف..." oninput="renderMgrLeaves()">
             <select class="form-control" id="mgrLeaveStatusFilter" onchange="renderMgrLeaves()"><option value="all">جميع الحالات</option><option value="معلقة" selected>المعلقة فقط</option><option value="مقبولة">المقبولة</option><option value="مرفوضة">المرفوضة</option></select>
             <select class="form-control" id="mgrLeaveTypeFilter" onchange="renderMgrLeaves()"><option value="all">جميع الأنواع</option></select>
           </div>
         </div>
         <div class="card"><div class="table-responsive"><table>
-          <thead><tr><th>الموظف</th><th>القسم</th><th>نوع الإجازة</th><th>المدة</th><th>التاريخ</th><th>الحالة</th><th>إجراء المدير</th></tr></thead>
+          <thead><tr><th>الموظف</th><th>القسم</th><th>نوع الإجازة</th><th>المدة</th><th>التاريخ والتداخل</th><th>الحالة</th><th>إجراء المدير</th></tr></thead>
           <tbody id="mgrLeavesBody"></tbody>
         </table></div></div>
       </section>
@@ -443,13 +446,16 @@
       <section class="page-view" id="page-mgr-employees">
         <div class="page-header-bar">
           <div class="page-header-title"><div class="title-icon">👥</div><span>الموظفون المسجلون في النظام</span></div>
-          <button class="btn-anim" onclick="openModal('addEmployeeModal')">
-            <svg class="spin-hover" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-            <span>إضافة موظف</span>
-          </button>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn-anim btn-excel" onclick="exportExcelReport()"><span>📊 تصدير Excel</span></button>
+            <button class="btn-anim" onclick="openModal('addEmployeeModal')">
+              <svg class="spin-hover" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              <span>إضافة موظف</span>
+            </button>
+          </div>
         </div>
         <div class="card"><div class="table-responsive"><table>
-          <thead><tr><th>الاسم</th><th>البريد الإلكتروني</th><th>القسم</th><th>الصلاحية</th><th>إعادة إرسال رابط كلمة المرور</th></tr></thead>
+          <thead><tr><th>الاسم</th><th>البريد الإلكتروني</th><th>القسم</th><th>الصلاحية</th><th>الإجراءات</th></tr></thead>
           <tbody id="mgrUsersBody"></tbody>
         </table></div></div>
       </section>
@@ -476,6 +482,19 @@
           <button type="submit" id="addEmpSubmitBtn" class="btn-anim">إضافة وإرسال الدعوة ✉️</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- MODAL: تأكيد إزالة الموظف -->
+  <div class="modal-overlay" id="confirmRemoveModal">
+    <div class="modal-box" style="max-width:420px; text-align:center;">
+      <div style="font-size:2.6rem; margin-bottom:10px;">🗑️</div>
+      <h3 style="color:var(--coral); margin-bottom:8px;">تأكيد إزالة الموظف</h3>
+      <p style="font-size:.92rem; color:var(--text-muted); margin-bottom:20px;" id="confirmRemoveText"></p>
+      <div style="display:flex; justify-content:center; gap:12px;">
+        <button type="button" class="btn-outline" onclick="closeModal('confirmRemoveModal')">إلغاء</button>
+        <button type="button" class="btn-anim btn-reject" style="padding:10px 22px; font-size:.92rem;" onclick="confirmRemoveEmployee()">نعم، إزالة الموظف</button>
+      </div>
     </div>
   </div>
 
@@ -548,6 +567,16 @@
     const secondaryApp = initializeApp(firebaseConfig, "Secondary");
     const secondaryAuth = getAuth(secondaryApp);
 
+    if (localStorage.getItem('hr_theme') === 'dark') {
+      document.body.classList.add('dark');
+      document.getElementById('themeToggleBtn').textContent = '☀️';
+    }
+    window.toggleTheme = function() {
+      const isDark = document.body.classList.toggle('dark');
+      localStorage.setItem('hr_theme', isDark ? 'dark' : 'light');
+      document.getElementById('themeToggleBtn').textContent = isDark ? '☀️' : '🌙';
+    };
+
     const LEAVE_TYPES = [
       "اعتيادية مدفوعة", "نسيان بصمة الدخول", "نسيان بصمة الخروج",
       "زمنية عمل", "زمنية", "ساعات تعويضية", "نصف يوم عمل",
@@ -558,7 +587,8 @@
       LEAVE_TYPES.forEach(t => { const o = document.createElement('option'); o.value = t; o.textContent = t; el.appendChild(o); });
     });
 
-    let currentUser = null, leavesData = [], onlineData = [], bonusesData = [], warningsData = [], notificationsData = [], usersList = [], unsubs = [];
+    let currentUser = null, pendingRemoveUid = null;
+    let leavesData = [], onlineData = [], bonusesData = [], warningsData = [], notificationsData = [], usersList = [], unsubs = [];
 
     window.handleLogin = async function(e) {
       e.preventDefault();
@@ -566,7 +596,6 @@
       btn.disabled = true;
       try {
         await signInWithEmailAndPassword(auth, document.getElementById('loginEmail').value.trim(), document.getElementById('loginPassword').value);
-        showToast('تم تسجيل الدخول بنجاح ✓');
       } catch (err) {
         showToast(err.code === 'auth/too-many-requests' ? 'محاولات كثيرة، انتظر قليلاً' : 'البريد الإلكتروني أو كلمة المرور غير صحيحة');
       } finally { btn.disabled = false; }
@@ -610,6 +639,30 @@
       catch { showToast('تعذر إرسال الرابط حالياً'); }
     };
 
+    // فتح نافذة تأكيد إزالة الموظف
+    window.openRemoveEmpModal = function(uid) {
+      if (uid === currentUser.uid) return showToast('لا يمكنك إزالة حسابك الحالي!');
+      const u = usersList.find(x => x.uid === uid);
+      if (!u) return;
+      pendingRemoveUid = uid;
+      document.getElementById('confirmRemoveText').innerHTML = `هل أنت متأكد من إزالة <strong>${u.name}</strong> (${u.email}) من النظام؟<br>لن يتمكن بعد الآن من الدخول إلى لوحة الموظف.`;
+      openModal('confirmRemoveModal');
+    };
+
+    // تنفيذ إزالة الموظف من Firestore
+    window.confirmRemoveEmployee = async function() {
+      if (!pendingRemoveUid || currentUser?.role !== 'manager') return;
+      try {
+        await deleteDoc(doc(db, "users", pendingRemoveUid));
+        closeModal('confirmRemoveModal');
+        pendingRemoveUid = null;
+        showToast('تمت إزالة الموظف من النظام بنجاح ✓');
+      } catch (err) {
+        console.error(err);
+        showToast('تأكد من تحديث قواعد Firestore (allow delete) والسماح للمدير');
+      }
+    };
+
     onAuthStateChanged(auth, async (user) => {
       unsubs.forEach(u => u()); unsubs = [];
       if (!user) {
@@ -619,7 +672,13 @@
         return;
       }
       const snap = await getDoc(doc(db, "users", user.uid));
-      const info = snap.exists() ? snap.data() : { name: user.email, email: user.email, role: 'employee', dept: 'FTTH' };
+      // منع دخول أي موظف تم حذفه من قائمة users
+      if (!snap.exists()) {
+        await signOut(auth);
+        showToast('تم إيقاف أو إزالة حسابك من النظام، تواصل مع الإدارة');
+        return;
+      }
+      const info = snap.data();
       currentUser = {
         uid: user.uid, name: info.name || user.email, email: info.email || user.email,
         role: info.role || 'employee', dept: info.dept || 'Technical Support FTTH',
@@ -630,6 +689,7 @@
       syncHeaderAndSidebar();
       startRealtimeListeners();
       navigateTo(currentUser.role === 'manager' ? 'mgr-home' : 'emp-home');
+      showToast(`مرحباً بك، ${currentUser.name} ✓`);
     });
 
     function startRealtimeListeners() {
@@ -696,6 +756,11 @@
       return `<span class="badge b-warning">⏳ ${st}</span>`;
     }
 
+    function hasDeptConflict(leave) {
+      if (leave.status === 'مرفوضة') return false;
+      return leavesData.some(other => other.id !== leave.id && other.status !== 'مرفوضة' && other.dept === leave.dept && other.date === leave.date);
+    }
+
     window.renderEmpLeaves = function() {
       const st = document.getElementById('empLeaveStatusFilter').value, tp = document.getElementById('empLeaveTypeFilter').value;
       const rows = leavesData.filter(l => l.uid === currentUser?.uid).filter(l => st === 'all' || l.status === st).filter(l => tp === 'all' || l.type === tp);
@@ -707,11 +772,19 @@
     };
 
     window.renderMgrLeaves = function() {
-      const st = document.getElementById('mgrLeaveStatusFilter').value, tp = document.getElementById('mgrLeaveTypeFilter').value;
-      const rows = leavesData.filter(l => st === 'all' || l.status === st).filter(l => tp === 'all' || l.type === tp);
+      const st = document.getElementById('mgrLeaveStatusFilter').value;
+      const tp = document.getElementById('mgrLeaveTypeFilter').value;
+      const search = (document.getElementById('mgrLeaveSearch')?.value || '').trim().toLowerCase();
+      const rows = leavesData
+        .filter(l => st === 'all' || l.status === st)
+        .filter(l => tp === 'all' || l.type === tp)
+        .filter(l => !search || (l.emp || '').toLowerCase().includes(search));
+
       document.getElementById('mgrLeavesBody').innerHTML = rows.map(l => `
         <tr><td><strong>${l.emp}</strong></td><td>${l.dept}</td><td><span class="badge b-info">${l.type}</span></td>
-        <td><strong>${l.duration}</strong></td><td>${l.date}</td><td>${statusBadge(l.status)}</td>
+        <td><strong>${l.duration}</strong></td>
+        <td>${l.date} ${hasDeptConflict(l) ? `<br><span class="badge b-danger" style="margin-top:4px">⚠️ تداخل بالقسم</span>` : ''}</td>
+        <td>${statusBadge(l.status)}</td>
         <td>${l.status === 'معلقة' ? `<button class="btn-anim btn-approve" onclick="decideLeave('${l.id}','مقبولة')">✓ موافقة</button> <button class="btn-anim btn-reject" onclick="decideLeave('${l.id}','مرفوضة')">✕ رفض</button>` : `<small style="color:var(--text-muted)">${l.note || ''}</small>`}</td></tr>
       `).join('') || `<tr><td colspan="7" style="text-align:center;padding:25px;color:var(--text-muted)">لا توجد طلبات مطابقة</td></tr>`;
 
@@ -725,9 +798,14 @@
     function renderUsersTable() {
       document.getElementById('kpiUsersCount').textContent = usersList.length + ' مستخدم';
       document.getElementById('mgrUsersBody').innerHTML = usersList.map(u => `
-        <tr><td><strong>${u.name || '-'}</strong></td><td>${u.email || '-'}</td><td>${u.dept || '-'}</td>
-        <td><span class="badge ${u.role === 'manager' ? 'b-danger' : 'b-info'}">${u.role === 'manager' ? 'مدير' : 'موظف'}</span></td>
-        <td><button class="btn-outline" onclick="resendResetLink('${u.email}')">✉️ إرسال رابط كلمة المرور</button></td></tr>
+        <tr>
+          <td><strong>${u.name || '-'}</strong></td><td>${u.email || '-'}</td><td>${u.dept || '-'}</td>
+          <td><span class="badge ${u.role === 'manager' ? 'b-danger' : 'b-info'}">${u.role === 'manager' ? 'مدير' : 'موظف'}</span></td>
+          <td style="display:flex; gap:8px; align-items:center;">
+            <button class="btn-outline" onclick="resendResetLink('${u.email}')">✉️ رابط كلمة المرور</button>
+            ${u.uid !== currentUser?.uid ? `<button class="icon-btn del" title="إزالة الموظف" onclick="openRemoveEmpModal('${u.uid}')">🗑️</button>` : `<span class="badge b-neutral">حسابك</span>`}
+          </td>
+        </tr>
       `).join('');
       document.getElementById('mgrTargetEmp').innerHTML = usersList.map(u => `<option value="${u.uid}" data-name="${u.name}" data-dept="${u.dept || 'FTTH'}">${u.name} (${u.email})</option>`).join('');
     }
@@ -764,6 +842,26 @@
       document.getElementById('kpiPendingOnline').textContent = onlineData.filter(x => x.status === 'معلق').length;
       document.getElementById('kpiApprovedTotal').textContent = leavesData.filter(x => x.status === 'مقبولة').length + onlineData.filter(x => x.status === 'موافق').length;
     }
+
+    window.exportExcelReport = function() {
+      if (currentUser?.role !== 'manager') return;
+      const headers = ['الاسم', 'البريد الإلكتروني', 'القسم', 'الصلاحية', 'الإجازات المقبولة', 'الإجازات المعلقة', 'الأونلاين الموافق عليه', 'إجمالي المكافآت (د.ع)', 'إجمالي الخصومات (د.ع)'];
+      const rows = usersList.map(u => {
+        const accL = leavesData.filter(l => l.uid === u.uid && l.status === 'مقبولة').length;
+        const penL = leavesData.filter(l => l.uid === u.uid && l.status === 'معلقة').length;
+        const accO = onlineData.filter(o => o.uid === u.uid && o.status === 'موافق').length;
+        const totB = bonusesData.filter(b => b.uid === u.uid).reduce((s, b) => s + Number(b.amount || 0), 0);
+        const totW = warningsData.filter(w => w.uid === u.uid).reduce((s, w) => s + Number(w.amount || 0), 0);
+        return [u.name, u.email, u.dept, u.role === 'manager' ? 'مدير' : 'موظف', accL, penL, accO, totB, totW];
+      });
+      const csv = '\uFEFF' + [headers, ...rows].map(r => r.map(v => `"${String(v ?? '').replace(/"/g,'""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `HalaSat-HR-Report-${new Date().toISOString().slice(0,10)}.csv`;
+      link.click();
+      showToast('تم تحميل تقرير Excel بنجاح 📊');
+    };
 
     window.submitLeave = async function(e) {
       e.preventDefault();
