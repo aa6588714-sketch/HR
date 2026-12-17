@@ -40,8 +40,6 @@
     .btn-anim:hover { background-position: right center; transform: translateY(-3px) scale(1.02); box-shadow: 0 14px 28px rgba(6,182,212,.38); }
     .btn-anim:active { transform: translateY(1px) scale(.97); }
     .btn-anim:disabled { opacity: .65; cursor: not-allowed; transform: none; }
-    .btn-anim svg { transition: transform .35s ease; }
-    .btn-anim:hover svg.spin-hover { transform: rotate(90deg); }
     .btn-approve { background: linear-gradient(135deg,#059669,#10b981); box-shadow: 0 4px 12px rgba(16,185,129,.3); padding: 6px 14px; font-size: .82rem; border-radius: 10px; }
     .btn-reject { background: linear-gradient(135deg,#e11d48,#f43f5e); box-shadow: 0 4px 12px rgba(244,63,94,.3); padding: 6px 14px; font-size: .82rem; border-radius: 10px; }
     .btn-excel { background: linear-gradient(135deg,#0d9488,#059669); box-shadow: 0 6px 16px rgba(13,148,136,.32); }
@@ -76,19 +74,13 @@
     }
     @keyframes popIn { from { opacity: 0; transform: scale(.92) translateY(20px); } to { opacity: 1; transform: scale(1) translateY(0); } }
     .login-brand { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 24px; }
-    .login-brand-icon {
-      width: 62px; height: 62px; border-radius: 18px; background: linear-gradient(135deg,#2563eb,#06b6d4);
-      display: flex; align-items: center; justify-content: center; color: #fff; margin-bottom: 12px; box-shadow: 0 12px 24px rgba(37,99,235,.35);
-    }
+    .login-brand-icon { width: 62px; height: 62px; border-radius: 18px; background: linear-gradient(135deg,#2563eb,#06b6d4); display: flex; align-items: center; justify-content: center; color: #fff; margin-bottom: 12px; box-shadow: 0 12px 24px rgba(37,99,235,.35); }
     .login-brand h1 { font-size: 1.45rem; font-weight: 900; color: #0b132b; }
     .login-brand p { font-size: .88rem; color: #64748b; }
     .input-group { margin-bottom: 16px; }
     .input-group label { display: block; font-size: .85rem; font-weight: 700; margin-bottom: 6px; color: #1c2541; }
     .input-wrap { position: relative; display: flex; align-items: center; }
-    .input-wrap input {
-      width: 100%; padding: 11px 42px 11px 14px; border-radius: 12px; border: 1.5px solid #e2e8f0;
-      font-size: .92rem; outline: none; transition: var(--transition); background: #f8fafc; color: #0f172a;
-    }
+    .input-wrap input { width: 100%; padding: 11px 42px 11px 14px; border-radius: 12px; border: 1.5px solid #e2e8f0; font-size: .92rem; outline: none; transition: var(--transition); background: #f8fafc; color: #0f172a; }
     .input-wrap input:focus { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 4px rgba(37,99,235,.14); }
     .input-icon-r { position: absolute; right: 13px; color: #64748b; pointer-events: none; }
     .toggle-pass { position: absolute; left: 12px; background: none; border: none; cursor: pointer; color: #64748b; font-size: 1rem; }
@@ -98,8 +90,7 @@
     .topbar {
       position: fixed; top: 0; left: 0; right: 0; height: 70px;
       background: linear-gradient(135deg,#0b132b 0%,#1e3a8a 55%,#0891b2 100%);
-      color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 22px; z-index: 1000;
-      box-shadow: 0 6px 24px rgba(11,19,43,.25);
+      color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 22px; z-index: 1000; box-shadow: 0 6px 24px rgba(11,19,43,.25);
     }
     .topbar-right, .topbar-left { display: flex; align-items: center; gap: 10px; }
     .brand-pill { background: rgba(255,255,255,.96); padding: 6px 14px; border-radius: 12px; display: flex; align-items: center; gap: 7px; font-weight: 900; font-size: 1.08rem; }
@@ -159,7 +150,7 @@
     .donut-container { position: relative; width: 200px; height: 200px; }
     .donut-svg { transform: rotate(-90deg); width: 100%; height: 100%; }
     .donut-bg { fill: none; stroke: var(--border); stroke-width: 17; }
-    .donut-progress { fill: none; stroke: url(#donutGrad); stroke-width: 17; stroke-linecap: round; stroke-dasharray: 502.65; stroke-dashoffset: 110.58; }
+    .donut-progress { fill: none; stroke: url(#donutGrad); stroke-width: 17; stroke-linecap: round; stroke-dasharray: 502.65; stroke-dashoffset: 0; transition: stroke-dashoffset 1s ease; }
     .donut-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
     .donut-center strong { font-size: 1.75rem; font-weight: 900; color: var(--primary); }
     .donut-center span { font-size: .85rem; color: var(--text-muted); font-weight: 600; }
@@ -237,7 +228,7 @@
           <div class="input-wrap">
             <svg class="input-icon-r" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
             <input type="password" id="loginPassword" placeholder="••••••••" required />
-            <button type="button" class="toggle-pass" onclick="togglePass()" title="إظهار/إخفاء">👁</button>
+            <button type="button" class="toggle-pass" onclick="togglePass()">👁</button>
           </div>
         </div>
         <button type="submit" id="loginBtn" class="btn-anim" style="width:100%; padding:13px; font-size:1rem; margin-top:6px;">
@@ -282,69 +273,73 @@
       <!-- صفحات الموظف -->
       <section class="page-view" id="page-emp-home">
         <div class="card">
-          <div style="font-weight:800; font-size:1.05rem; margin-bottom:12px;">✨ تقييم الأداء الشهري</div>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
+            <div>
+              <div style="font-weight:800; font-size:1.05rem;">👆 البصمة اليومية المباشرة (GPS)</div>
+              <small style="color:var(--text-muted)" id="todayAttendanceStatus">لم تسجل بصمة اليوم بعد</small>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="btn-anim btn-approve" style="padding:10px 18px; font-size:.9rem;" onclick="recordFingerprint('in')">📍 بصمة الدخول</button>
+              <button class="btn-anim btn-reject" style="padding:10px 18px; font-size:.9rem;" onclick="recordFingerprint('out')">👋 بصمة الخروج</button>
+            </div>
+          </div>
           <div class="perf-banner">
-            <div style="font-weight:700; color:var(--primary)">تقييم الأداء لشهر : <strong>3</strong> هو :</div>
-            <div class="perf-badge">84.29 %</div>
+            <div style="font-weight:700; color:var(--primary)">✨ تقييم الأداء التلقائي لهذا الشهر:</div>
+            <div class="perf-badge" id="empPerfValue">100 %</div>
           </div>
         </div>
+
         <div class="kpi-grid">
-          <div class="kpi-card" onclick="navigateTo('emp-leaves')"><div><div class="kpi-label">رصيد الإجازات</div><div class="kpi-value">1 يوم</div></div><div class="kpi-icon g-blue">📅</div></div>
-          <div class="kpi-card" onclick="navigateTo('emp-leaves')"><div><div class="kpi-label">الزمنيات المتبقية</div><div class="kpi-value">4 ساعات</div></div><div class="kpi-icon g-cyan">⏰</div></div>
-          <div class="kpi-card" onclick="navigateTo('emp-fingerprints')"><div><div class="kpi-label">دقائق التأخير</div><div class="kpi-value">0 دقيقة</div></div><div class="kpi-icon g-amber">⏱️</div></div>
-          <div class="kpi-card" onclick="navigateTo('emp-warnings')"><div><div class="kpi-label">أيام الخصم</div><div class="kpi-value">0 يوم</div></div><div class="kpi-icon g-coral">✂️</div></div>
-          <div class="kpi-card" onclick="navigateTo('emp-overtime')"><div><div class="kpi-label">الساعات التعويضية</div><div class="kpi-value">0 ساعة</div></div><div class="kpi-icon g-violet">⚡</div></div>
+          <div class="kpi-card" onclick="navigateTo('emp-leaves')"><div><div class="kpi-label">رصيد الإجازات المتبقي</div><div class="kpi-value" id="empLeaveBal">10 يوم</div></div><div class="kpi-icon g-blue">📅</div></div>
+          <div class="kpi-card" onclick="navigateTo('emp-leaves')"><div><div class="kpi-label">الزمنيات المتبقية</div><div class="kpi-value" id="empTimeBal">4 ساعات</div></div><div class="kpi-icon g-cyan">⏰</div></div>
+          <div class="kpi-card" onclick="navigateTo('emp-fingerprints')"><div><div class="kpi-label">دقائق التأخير (الشهر)</div><div class="kpi-value" id="empLateTotal">0 دقيقة</div></div><div class="kpi-icon g-amber">⏱️</div></div>
+          <div class="kpi-card" onclick="navigateTo('emp-warnings')"><div><div class="kpi-label">أيام / مبالغ الخصم</div><div class="kpi-value" id="empWarnCount">0</div></div><div class="kpi-icon g-coral">✂️</div></div>
+          <div class="kpi-card" onclick="navigateTo('emp-overtime')"><div><div class="kpi-label">الساعات التعويضية</div><div class="kpi-value" id="empCompHours">0 ساعة</div></div><div class="kpi-icon g-violet">⚡</div></div>
         </div>
+
         <div class="dashboard-split">
           <div class="card">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-              <div><h3 style="color:var(--primary)">البصمات</h3><small style="color:var(--text-muted)">بصمات الحضور والخروج لآخر 6 أيام</small></div>
+              <div><h3 style="color:var(--primary)">أحدث البصمات</h3><small style="color:var(--text-muted)">سجل الحضور والخروج الحي</small></div>
               <button class="btn-outline" onclick="navigateTo('emp-fingerprints')">عرض السجل ←</button>
             </div>
             <div class="table-responsive"><table style="min-width:100%">
-              <thead><tr><th>التاريخ</th><th>بصمة الدخول</th><th>بصمة الخروج</th></tr></thead>
-              <tbody>
-                <tr><td><strong>2026-12-16</strong></td><td><span class="badge b-success">08:19 ص</span></td><td>--:--</td></tr>
-                <tr><td><strong>2026-12-15</strong></td><td><span class="badge b-success">08:36 ص</span></td><td>15:57 م</td></tr>
-                <tr><td><strong>2026-12-14</strong></td><td><span class="badge b-success">08:30 ص</span></td><td>15:58 م</td></tr>
-                <tr><td><strong>2026-12-13</strong></td><td>--:--</td><td>--:--</td></tr>
-              </tbody>
+              <thead><tr><th>التاريخ</th><th>بصمة الدخول</th><th>بصمة الخروج</th><th>التأخير</th></tr></thead>
+              <tbody id="empHomeAttBody"></tbody>
             </table></div>
           </div>
           <div class="card">
             <h3 style="color:var(--primary)">الدقائق المتاحة المتبقية</h3>
-            <small style="color:var(--text-muted)">100 دقيقة للشهر</small>
+            <small style="color:var(--text-muted)">100 دقيقة مسموحة للشهر</small>
             <div class="donut-wrapper"><div class="donut-container">
               <svg class="donut-svg" viewBox="0 0 180 180">
                 <defs><linearGradient id="donutGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs>
-                <circle class="donut-bg" cx="90" cy="90" r="80" /><circle class="donut-progress" cx="90" cy="90" r="80" />
+                <circle class="donut-bg" cx="90" cy="90" r="80" /><circle class="donut-progress" id="donutCircle" cx="90" cy="90" r="80" />
               </svg>
-              <div class="donut-center"><strong>78</strong><span>دقيقة متبقية</span></div>
+              <div class="donut-center"><strong id="empRemainMins">100</strong><span>دقيقة متبقية</span></div>
             </div></div>
           </div>
         </div>
       </section>
 
       <section class="page-view" id="page-emp-fingerprints">
-        <div class="page-header-bar"><div class="page-header-title"><div class="title-icon">👆</div><span>بصماتي</span></div></div>
+        <div class="page-header-bar">
+          <div class="page-header-title"><div class="title-icon">👆</div><span>سجل بصماتي (الحي)</span></div>
+          <div style="display:flex; gap:10px;">
+            <button class="btn-anim btn-approve" onclick="recordFingerprint('in')">📍 دخول</button>
+            <button class="btn-anim btn-reject" onclick="recordFingerprint('out')">👋 خروج</button>
+          </div>
+        </div>
         <div class="card"><div class="table-responsive"><table>
-          <thead><tr><th>تاريخ البصمة</th><th>بصمة الدخول</th><th>بصمة الخروج</th><th>أيام الخصم</th><th>دقائق الخصم</th><th>ملاحظات</th></tr></thead>
-          <tbody>
-            <tr><td><strong>2026-12-16 (أربعاء)</strong></td><td>08:19 ص <small>Dev Office</small></td><td>--:--</td><td>0</td><td>0</td><td>-</td></tr>
-            <tr><td><strong>2026-12-15 (ثلاثاء)</strong></td><td>08:36 ص <small>Dev Office</small></td><td>15:57 م</td><td>0</td><td><span class="badge b-warning">2</span></td><td>-</td></tr>
-            <tr><td><strong>2026-12-14 (إثنين)</strong></td><td>08:30 ص <small>Dev Office</small></td><td>15:58 م</td><td>0</td><td><span class="badge b-warning">1</span></td><td>-</td></tr>
-            <tr><td><strong>2026-12-11 (جمعة)</strong></td><td>--:--</td><td>--:--</td><td>0</td><td>0</td><td><span class="badge b-neutral">• عطلة الموظف</span></td></tr>
-          </tbody>
+          <thead><tr><th>التاريخ</th><th>بصمة الدخول</th><th>موقع الدخول (GPS)</th><th>بصمة الخروج</th><th>موقع الخروج</th><th>دقائق التأخير</th></tr></thead>
+          <tbody id="empAttBody"></tbody>
         </table></div></div>
       </section>
 
       <section class="page-view" id="page-emp-leaves">
         <div class="page-header-bar">
           <div class="page-header-title"><div class="title-icon">📅</div><span>الأجازات</span></div>
-          <button class="btn-anim" onclick="openModal('leaveModal')">
-            <svg class="spin-hover" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-            <span>إضافة إجازة</span>
-          </button>
+          <button class="btn-anim" onclick="openModal('leaveModal')"><span>+ إضافة إجازة</span></button>
         </div>
         <div class="card">
           <div class="filters-bar">
@@ -363,10 +358,7 @@
       <section class="page-view" id="page-emp-online">
         <div class="page-header-bar">
           <div class="page-header-title"><div class="title-icon">💻</div><span>طلبات الدوام الأونلاين</span></div>
-          <button class="btn-anim" onclick="openModal('onlineModal')">
-            <svg class="spin-hover" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-            <span>طلب جديد</span>
-          </button>
+          <button class="btn-anim" onclick="openModal('onlineModal')"><span>+ طلب جديد</span></button>
         </div>
         <div class="card"><div class="table-responsive"><table>
           <thead><tr><th>الموظف</th><th>من تاريخ</th><th>إلى تاريخ</th><th>سبب الطلب</th><th>ملاحظة</th><th>الحالة</th><th>تاريخ التحديث</th></tr></thead>
@@ -385,8 +377,14 @@
       </section>
 
       <section class="page-view" id="page-emp-overtime">
-        <div class="page-header-bar"><div class="page-header-title"><div class="title-icon">⏱️</div><span>مكافئات الساعات الإضافية</span></div></div>
-        <div class="card" style="text-align:center; padding:50px; color:var(--text-muted)">لا توجد بيانات مسجلة حالياً</div>
+        <div class="page-header-bar">
+          <div class="page-header-title"><div class="title-icon">⏱️</div><span>الساعات الإضافية</span></div>
+          <button class="btn-anim" onclick="openModal('overtimeModal')"><span>+ طلب ساعات إضافية</span></button>
+        </div>
+        <div class="card"><div class="table-responsive"><table>
+          <thead><tr><th>الموظف</th><th>التاريخ</th><th>عدد الساعات</th><th>السبب</th><th>الحالة</th><th>ملاحظة المدير</th><th>إلغاء</th></tr></thead>
+          <tbody id="empOvertimeBody"></tbody>
+        </table></div></div>
       </section>
 
       <!-- صفحات المدير -->
@@ -394,19 +392,16 @@
         <div class="page-header-bar" style="background: linear-gradient(135deg,#0b132b,#1e3a8a); color:#fff; border:none;">
           <div><h2 style="font-size:1.25rem; font-weight:900;">لوحة تحكم المدير التنفيذية 🛡️</h2></div>
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <button class="btn-anim" onclick="openModal('addEmployeeModal')">
-              <svg class="spin-hover" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-              <span>إضافة موظف</span>
-            </button>
+            <button class="btn-anim" onclick="openModal('addEmployeeModal')"><span>+ إضافة موظف</span></button>
             <button class="btn-anim" style="background:linear-gradient(135deg,#059669,#10b981)" onclick="openModal('mgrBonusModal')"><span>🎁 مكافأة / خصم</span></button>
-            <button class="btn-anim btn-excel" onclick="exportExcelReport()"><span>📊 تصدير تقرير Excel</span></button>
+            <button class="btn-anim btn-excel" onclick="exportExcelReport()"><span>📊 تصدير Excel</span></button>
           </div>
         </div>
         <div class="kpi-grid">
-          <div class="kpi-card" onclick="navigateTo('mgr-leaves')"><div><div class="kpi-label">إجازات بانتظار الموافقة</div><div class="kpi-value" id="kpiPendingLeaves">0</div></div><div class="kpi-icon g-amber">⏳</div></div>
-          <div class="kpi-card" onclick="navigateTo('mgr-online')"><div><div class="kpi-label">طلبات أونلاين معلقة</div><div class="kpi-value" id="kpiPendingOnline">0</div></div><div class="kpi-icon g-coral">💻</div></div>
-          <div class="kpi-card" onclick="navigateTo('mgr-leaves')"><div><div class="kpi-label">الطلبات المقبولة</div><div class="kpi-value" id="kpiApprovedTotal">0</div></div><div class="kpi-icon g-emerald">✓</div></div>
-          <div class="kpi-card" onclick="navigateTo('mgr-employees')"><div><div class="kpi-label">الموظفون المسجلون</div><div class="kpi-value" id="kpiUsersCount">0</div></div><div class="kpi-icon g-blue">👥</div></div>
+          <div class="kpi-card" onclick="navigateTo('mgr-leaves')"><div><div class="kpi-label">إجازات معلقة</div><div class="kpi-value" id="kpiPendingLeaves">0</div></div><div class="kpi-icon g-amber">⏳</div></div>
+          <div class="kpi-card" onclick="navigateTo('mgr-online')"><div><div class="kpi-label">أونلاين معلق</div><div class="kpi-value" id="kpiPendingOnline">0</div></div><div class="kpi-icon g-coral">💻</div></div>
+          <div class="kpi-card" onclick="navigateTo('mgr-overtime')"><div><div class="kpi-label">ساعات إضافية معلقة</div><div class="kpi-value" id="kpiPendingOvertime">0</div></div><div class="kpi-icon g-violet">⏱️</div></div>
+          <div class="kpi-card" onclick="navigateTo('mgr-attendance')"><div><div class="kpi-label">حاضرون اليوم</div><div class="kpi-value" id="kpiPresentToday">0</div></div><div class="kpi-icon g-emerald">👆</div></div>
         </div>
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
@@ -420,9 +415,17 @@
         </div>
       </section>
 
+      <section class="page-view" id="page-mgr-attendance">
+        <div class="page-header-bar"><div class="page-header-title"><div class="title-icon">👆</div><span>سجل بصمات الموظفين ومواقعهم (GPS)</span></div></div>
+        <div class="card"><div class="table-responsive"><table>
+          <thead><tr><th>الموظف</th><th>التاريخ</th><th>الدخول</th><th>موقع الدخول</th><th>الخروج</th><th>التأخير</th></tr></thead>
+          <tbody id="mgrAttBody"></tbody>
+        </table></div></div>
+      </section>
+
       <section class="page-view" id="page-mgr-leaves">
         <div class="page-header-bar">
-          <div class="page-header-title"><div class="title-icon">✅</div><span>إدارة وموافقات الإجازات</span></div>
+          <div class="page-header-title"><div class="title-icon">✅</div><span>إدارة وموافقات الإجازات (مع الخصم التلقائي)</span></div>
           <div class="filters-bar" style="margin:0">
             <input type="text" class="form-control" id="mgrLeaveSearch" placeholder="🔍 ابحث باسم الموظف..." oninput="renderMgrLeaves()">
             <select class="form-control" id="mgrLeaveStatusFilter" onchange="renderMgrLeaves()"><option value="all">جميع الحالات</option><option value="معلقة" selected>المعلقة فقط</option><option value="مقبولة">المقبولة</option><option value="مرفوضة">المرفوضة</option></select>
@@ -443,19 +446,24 @@
         </table></div></div>
       </section>
 
+      <section class="page-view" id="page-mgr-overtime">
+        <div class="page-header-bar"><div class="page-header-title"><div class="title-icon">⏱️</div><span>موافقات الساعات الإضافية</span></div></div>
+        <div class="card"><div class="table-responsive"><table>
+          <thead><tr><th>الموظف</th><th>التاريخ</th><th>الساعات</th><th>السبب</th><th>الحالة</th><th>إجراء المدير</th></tr></thead>
+          <tbody id="mgrOvertimeBody"></tbody>
+        </table></div></div>
+      </section>
+
       <section class="page-view" id="page-mgr-employees">
         <div class="page-header-bar">
           <div class="page-header-title"><div class="title-icon">👥</div><span>الموظفون المسجلون في النظام</span></div>
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
             <button class="btn-anim btn-excel" onclick="exportExcelReport()"><span>📊 تصدير Excel</span></button>
-            <button class="btn-anim" onclick="openModal('addEmployeeModal')">
-              <svg class="spin-hover" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-              <span>إضافة موظف</span>
-            </button>
+            <button class="btn-anim" onclick="openModal('addEmployeeModal')"><span>+ إضافة موظف</span></button>
           </div>
         </div>
         <div class="card"><div class="table-responsive"><table>
-          <thead><tr><th>الاسم</th><th>البريد الإلكتروني</th><th>القسم</th><th>الصلاحية</th><th>الإجراءات</th></tr></thead>
+          <thead><tr><th>الاسم</th><th>البريد الإلكتروني</th><th>القسم</th><th>الأرصدة (إجازة / زمنية / تعويض)</th><th>الصلاحية</th><th>الإجراءات</th></tr></thead>
           <tbody id="mgrUsersBody"></tbody>
         </table></div></div>
       </section>
@@ -471,10 +479,10 @@
   <div class="modal-overlay" id="addEmployeeModal">
     <div class="modal-box">
       <div class="modal-header"><h3 style="color:var(--primary)">إضافة موظف جديد للنظام</h3><button class="icon-btn del" onclick="closeModal('addEmployeeModal')">✕</button></div>
-      <div class="info-hint">سيتم إنشاء حساب للموظف تلقائياً، وإرسال <strong>رابط إلى بريده الإلكتروني</strong> ليضع كلمة مروره بنفسه بسرية تامة دون أن يعرفها المدير.</div>
+      <div class="info-hint">سيتم إنشاء حساب للموظف تلقائياً، وإرسال <strong>رابط إلى بريده الإلكتروني</strong> ليضع كلمة مروره بنفسه بسرية تامة.</div>
       <form onsubmit="addNewEmployee(event)">
         <div class="form-group"><label>اسم الموظف الكامل</label><input type="text" class="form-control" id="newEmpName" required placeholder="مثال: علي حسن محسن"></div>
-        <div class="form-group"><label>البريد الإلكتروني الحقيقي للموظف</label><input type="email" class="form-control" id="newEmpEmail" required placeholder="employee@gmail.com"></div>
+        <div class="form-group"><label>البريد الإلكتروني</label><input type="email" class="form-control" id="newEmpEmail" required placeholder="employee@gmail.com"></div>
         <div class="form-group"><label>القسم</label><input type="text" class="form-control" id="newEmpDept" required value="Technical Support FTTH"></div>
         <div class="form-group"><label>الصلاحية</label><select class="form-control" id="newEmpRole"><option value="employee">موظف (Employee)</option><option value="manager">مدير (Manager)</option></select></div>
         <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:18px;">
@@ -485,7 +493,6 @@
     </div>
   </div>
 
-  <!-- MODAL: تأكيد إزالة الموظف -->
   <div class="modal-overlay" id="confirmRemoveModal">
     <div class="modal-box" style="max-width:420px; text-align:center;">
       <div style="font-size:2.6rem; margin-bottom:10px;">🗑️</div>
@@ -522,6 +529,21 @@
         <div class="form-group"><label>سبب الطلب</label><input type="text" class="form-control" id="newOnlineReason" placeholder="اكتب السبب..." required></div>
         <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:18px;">
           <button type="button" class="btn-outline" onclick="closeModal('onlineModal')">إلغاء</button>
+          <button type="submit" class="btn-anim">إرسال للمدير ✓</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="overtimeModal">
+    <div class="modal-box">
+      <div class="modal-header"><h3 style="color:var(--primary)">طلب احتساب ساعات إضافية</h3><button class="icon-btn del" onclick="closeModal('overtimeModal')">✕</button></div>
+      <form onsubmit="submitOvertime(event)">
+        <div class="form-group"><label>التاريخ</label><input type="date" class="form-control" id="newOtDate" required value="2026-12-17"></div>
+        <div class="form-group"><label>عدد الساعات</label><input type="number" step="0.5" min="0.5" class="form-control" id="newOtHours" required value="2"></div>
+        <div class="form-group"><label>تفاصيل العمل الإضافي</label><input type="text" class="form-control" id="newOtReason" placeholder="مثال: صيانة طارئة لكيبل FTTH" required></div>
+        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:18px;">
+          <button type="button" class="btn-outline" onclick="closeModal('overtimeModal')">إلغاء</button>
           <button type="submit" class="btn-anim">إرسال للمدير ✓</button>
         </div>
       </form>
@@ -588,7 +610,7 @@
     });
 
     let currentUser = null, pendingRemoveUid = null;
-    let leavesData = [], onlineData = [], bonusesData = [], warningsData = [], notificationsData = [], usersList = [], unsubs = [];
+    let leavesData = [], onlineData = [], overtimeData = [], attendanceData = [], bonusesData = [], warningsData = [], notificationsData = [], usersList = [], unsubs = [];
 
     window.handleLogin = async function(e) {
       e.preventDefault();
@@ -622,7 +644,7 @@
       btn.disabled = true;
       try {
         const cred = await createUserWithEmailAndPassword(secondaryAuth, email, randomPass);
-        await setDoc(doc(db, "users", cred.user.uid), { name, email, role, dept });
+        await setDoc(doc(db, "users", cred.user.uid), { name, email, role, dept, leaveBalance: 10, timeBalance: 4, compHours: 0 });
         await sendPasswordResetEmail(secondaryAuth, email);
         await signOut(secondaryAuth);
         e.target.reset();
@@ -639,28 +661,20 @@
       catch { showToast('تعذر إرسال الرابط حالياً'); }
     };
 
-    // فتح نافذة تأكيد إزالة الموظف
     window.openRemoveEmpModal = function(uid) {
       if (uid === currentUser.uid) return showToast('لا يمكنك إزالة حسابك الحالي!');
       const u = usersList.find(x => x.uid === uid);
       if (!u) return;
       pendingRemoveUid = uid;
-      document.getElementById('confirmRemoveText').innerHTML = `هل أنت متأكد من إزالة <strong>${u.name}</strong> (${u.email}) من النظام؟<br>لن يتمكن بعد الآن من الدخول إلى لوحة الموظف.`;
+      document.getElementById('confirmRemoveText').innerHTML = `هل أنت متأكد من إزالة <strong>${u.name}</strong> (${u.email}) من النظام؟`;
       openModal('confirmRemoveModal');
     };
 
-    // تنفيذ إزالة الموظف من Firestore
     window.confirmRemoveEmployee = async function() {
       if (!pendingRemoveUid || currentUser?.role !== 'manager') return;
-      try {
-        await deleteDoc(doc(db, "users", pendingRemoveUid));
-        closeModal('confirmRemoveModal');
-        pendingRemoveUid = null;
-        showToast('تمت إزالة الموظف من النظام بنجاح ✓');
-      } catch (err) {
-        console.error(err);
-        showToast('تأكد من تحديث قواعد Firestore (allow delete) والسماح للمدير');
-      }
+      await deleteDoc(doc(db, "users", pendingRemoveUid));
+      closeModal('confirmRemoveModal'); pendingRemoveUid = null;
+      showToast('تمت إزالة الموظف من النظام بنجاح ✓');
     };
 
     onAuthStateChanged(auth, async (user) => {
@@ -672,7 +686,6 @@
         return;
       }
       const snap = await getDoc(doc(db, "users", user.uid));
-      // منع دخول أي موظف تم حذفه من قائمة users
       if (!snap.exists()) {
         await signOut(auth);
         showToast('تم إيقاف أو إزالة حسابك من النظام، تواصل مع الإدارة');
@@ -682,6 +695,7 @@
       currentUser = {
         uid: user.uid, name: info.name || user.email, email: info.email || user.email,
         role: info.role || 'employee', dept: info.dept || 'Technical Support FTTH',
+        leaveBalance: info.leaveBalance ?? 10, timeBalance: info.timeBalance ?? 4, compHours: info.compHours ?? 0,
         initials: (info.name || 'HR').trim().slice(0, 2)
       };
       document.getElementById('loginView').style.display = 'none';
@@ -696,14 +710,29 @@
       const sortDesc = (arr) => arr.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
       const isMgr = currentUser.role === 'manager';
 
+      // الاستماع الفوري لرصيد المستخدم نفسه
+      unsubs.push(onSnapshot(doc(db, "users", currentUser.uid), (d) => {
+        if (d.exists() && currentUser) {
+          const data = d.data();
+          currentUser.leaveBalance = data.leaveBalance ?? 10;
+          currentUser.timeBalance = data.timeBalance ?? 4;
+          currentUser.compHours = data.compHours ?? 0;
+          renderBalancesAndPerformance();
+        }
+      }));
+
       const qLeaves = isMgr ? collection(db, "leaves") : query(collection(db, "leaves"), where("uid", "==", currentUser.uid));
       const qOnline = isMgr ? collection(db, "online_requests") : query(collection(db, "online_requests"), where("uid", "==", currentUser.uid));
+      const qOt = isMgr ? collection(db, "overtime_requests") : query(collection(db, "overtime_requests"), where("uid", "==", currentUser.uid));
+      const qAtt = isMgr ? collection(db, "attendance") : query(collection(db, "attendance"), where("uid", "==", currentUser.uid));
       const qBonuses = isMgr ? collection(db, "bonuses") : query(collection(db, "bonuses"), where("uid", "==", currentUser.uid));
       const qWarnings = isMgr ? collection(db, "warnings") : query(collection(db, "warnings"), where("uid", "==", currentUser.uid));
       const qNotifs = isMgr ? collection(db, "notifications") : query(collection(db, "notifications"), where("targetUid", "==", currentUser.uid));
 
       unsubs.push(onSnapshot(qLeaves, s => { leavesData = sortDesc(s.docs.map(d => ({ id: d.id, ...d.data() }))); renderAll(); }));
       unsubs.push(onSnapshot(qOnline, s => { onlineData = sortDesc(s.docs.map(d => ({ id: d.id, ...d.data() }))); renderAll(); }));
+      unsubs.push(onSnapshot(qOt, s => { overtimeData = sortDesc(s.docs.map(d => ({ id: d.id, ...d.data() }))); renderAll(); }));
+      unsubs.push(onSnapshot(qAtt, s => { attendanceData = sortDesc(s.docs.map(d => ({ id: d.id, ...d.data() }))); renderAll(); }));
       unsubs.push(onSnapshot(qBonuses, s => { bonusesData = sortDesc(s.docs.map(d => ({ id: d.id, ...d.data() }))); renderAll(); }));
       unsubs.push(onSnapshot(qWarnings, s => { warningsData = sortDesc(s.docs.map(d => ({ id: d.id, ...d.data() }))); renderAll(); }));
       unsubs.push(onSnapshot(qNotifs, s => { notificationsData = sortDesc(s.docs.map(d => ({ id: d.id, ...d.data() }))); renderAll(); }));
@@ -712,12 +741,77 @@
       }
     }
 
+    // البصمة الحية بالـ GPS
+    function getGPS() {
+      return new Promise((resolve) => {
+        if (!navigator.geolocation) return resolve('GPS غير مدعوم');
+        navigator.geolocation.getCurrentPosition(
+          (pos) => resolve(`${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)}`),
+          () => resolve('الموقع غير مفعل'),
+          { enableHighAccuracy: true, timeout: 4500 }
+        );
+      });
+    }
+
+    window.recordFingerprint = async function(kind) {
+      if (!currentUser) return;
+      const now = new Date();
+      const today = now.toLocaleDateString('en-CA');
+      const timeStr = now.toLocaleTimeString('ar-IQ', { hour: '2-digit', minute: '2-digit' });
+      const docId = `${currentUser.uid}_${today}`;
+      const existing = attendanceData.find(a => a.id === docId);
+
+      showToast('جاري تحديد الموقع وتسجيل البصمة...');
+      const loc = await getGPS();
+
+      if (kind === 'in') {
+        if (existing) return showToast('تم تسجيل بصمة الدخول لهذا اليوم مسبقاً!');
+        const minsNow = now.getHours() * 60 + now.getMinutes();
+        const workStart = 8 * 60 + 30; // 08:30 صباحاً
+        const lateMins = minsNow > workStart ? (minsNow - workStart) : 0;
+        await setDoc(doc(db, "attendance", docId), {
+          uid: currentUser.uid, emp: currentUser.name, dept: currentUser.dept,
+          date: today, checkIn: timeStr, checkOut: '--:--', lateMins,
+          locationIn: loc, locationOut: '-', createdAt: Date.now()
+        });
+        showToast(lateMins > 0 ? `تم تسجيل الدخول (تأخير ${lateMins} دقيقة) 📍` : 'تم تسجيل بصمة الدخول في الموعد ✓');
+      } else {
+        if (!existing) return showToast('سجّل بصمة الدخول أولاً!');
+        await updateDoc(doc(db, "attendance", docId), { checkOut: timeStr, locationOut: loc });
+        showToast('تم تسجيل بصمة الخروج بنجاح 👋');
+      }
+    };
+
+    function renderBalancesAndPerformance() {
+      if (!currentUser) return;
+      document.getElementById('empLeaveBal').textContent = `${currentUser.leaveBalance} يوم`;
+      document.getElementById('empTimeBal').textContent = `${currentUser.timeBalance} ساعات`;
+      document.getElementById('empCompHours').textContent = `${currentUser.compHours} ساعة`;
+
+      const monthPrefix = new Date().toLocaleDateString('en-CA').slice(0, 7);
+      const myAttMonth = attendanceData.filter(a => a.uid === currentUser.uid && (a.date || '').startsWith(monthPrefix));
+      const totalLate = myAttMonth.reduce((s, a) => s + Number(a.lateMins || 0), 0);
+      const remMins = Math.max(0, 100 - totalLate);
+
+      document.getElementById('empLateTotal').textContent = `${totalLate} دقيقة`;
+      document.getElementById('empRemainMins').textContent = remMins;
+      const offset = 502.65 * (1 - remMins / 100);
+      document.getElementById('donutCircle').style.strokeDashoffset = offset.toFixed(2);
+
+      const myWarnCount = warningsData.filter(w => w.uid === currentUser.uid).length;
+      document.getElementById('empWarnCount').textContent = myWarnCount;
+      const perf = Math.max(50, 100 - totalLate * 0.25 - myWarnCount * 5).toFixed(2);
+      document.getElementById('empPerfValue').textContent = `${perf} %`;
+    }
+
     function syncHeaderAndSidebar() {
       document.getElementById('topUserName').textContent = currentUser.name;
       document.getElementById('topUserEmail').textContent = currentUser.email;
       document.getElementById('topAvatar').textContent = currentUser.initials;
       const badge = document.getElementById('roleBadge'), sidebar = document.getElementById('sidebar');
-      const pL = leavesData.filter(x => x.status === 'معلقة').length, pO = onlineData.filter(x => x.status === 'معلق').length;
+      const pL = leavesData.filter(x => x.status === 'معلقة').length;
+      const pO = onlineData.filter(x => x.status === 'معلق').length;
+      const pOt = overtimeData.filter(x => x.status === 'معلقة').length;
       const activePage = document.querySelector('.page-view.active')?.id?.replace('page-', '');
 
       if (currentUser.role === 'manager') {
@@ -727,7 +821,9 @@
           <div class="nav-title">إدارة الموافقات</div>
           <button class="nav-item" data-page="mgr-leaves" onclick="navigateTo('mgr-leaves')"><span>✅ موافقات الإجازات</span>${pL ? `<span class="nav-badge">${pL}</span>` : ''}</button>
           <button class="nav-item" data-page="mgr-online" onclick="navigateTo('mgr-online')"><span>💻 موافقات الأونلاين</span>${pO ? `<span class="nav-badge">${pO}</span>` : ''}</button>
+          <button class="nav-item" data-page="mgr-overtime" onclick="navigateTo('mgr-overtime')"><span>⏱️ موافقات الإضافي</span>${pOt ? `<span class="nav-badge">${pOt}</span>` : ''}</button>
           <div class="nav-title">الموارد البشرية</div>
+          <button class="nav-item" data-page="mgr-attendance" onclick="navigateTo('mgr-attendance')"><span>👆 البصمات المباشرة</span></button>
           <button class="nav-item" data-page="mgr-employees" onclick="navigateTo('mgr-employees')"><span>👥 الموظفون</span></button>
           <button class="nav-item" data-page="notifications" onclick="navigateTo('notifications')"><span>🔔 الإشعارات</span></button>
         `;
@@ -767,23 +863,17 @@
       document.getElementById('empLeavesBody').innerHTML = rows.map(l => `
         <tr><td><strong>${l.emp}</strong></td><td>${l.dept}</td><td><span class="badge b-info">${l.type}</span></td>
         <td><strong>${l.duration}</strong></td><td>${l.date}</td><td>${statusBadge(l.status)}</td><td>${l.note || '-'}</td>
-        <td>${l.status === 'معلقة' ? `<button class="icon-btn del" onclick="deleteLeave('${l.id}')">✕</button>` : '-'}</td></tr>
+        <td>${l.status === 'معلقة' ? `<button class="icon-btn del" onclick="deleteDocByCol('leaves','${l.id}')">✕</button>` : '-'}</td></tr>
       `).join('') || `<tr><td colspan="8" style="text-align:center;padding:25px;color:var(--text-muted)">لا توجد إجازات مسجلة</td></tr>`;
     };
 
     window.renderMgrLeaves = function() {
-      const st = document.getElementById('mgrLeaveStatusFilter').value;
-      const tp = document.getElementById('mgrLeaveTypeFilter').value;
+      const st = document.getElementById('mgrLeaveStatusFilter').value, tp = document.getElementById('mgrLeaveTypeFilter').value;
       const search = (document.getElementById('mgrLeaveSearch')?.value || '').trim().toLowerCase();
-      const rows = leavesData
-        .filter(l => st === 'all' || l.status === st)
-        .filter(l => tp === 'all' || l.type === tp)
-        .filter(l => !search || (l.emp || '').toLowerCase().includes(search));
-
+      const rows = leavesData.filter(l => st === 'all' || l.status === st).filter(l => tp === 'all' || l.type === tp).filter(l => !search || (l.emp || '').toLowerCase().includes(search));
       document.getElementById('mgrLeavesBody').innerHTML = rows.map(l => `
         <tr><td><strong>${l.emp}</strong></td><td>${l.dept}</td><td><span class="badge b-info">${l.type}</span></td>
-        <td><strong>${l.duration}</strong></td>
-        <td>${l.date} ${hasDeptConflict(l) ? `<br><span class="badge b-danger" style="margin-top:4px">⚠️ تداخل بالقسم</span>` : ''}</td>
+        <td><strong>${l.duration}</strong></td><td>${l.date} ${hasDeptConflict(l) ? `<br><span class="badge b-danger" style="margin-top:4px">⚠️ تداخل بالقسم</span>` : ''}</td>
         <td>${statusBadge(l.status)}</td>
         <td>${l.status === 'معلقة' ? `<button class="btn-anim btn-approve" onclick="decideLeave('${l.id}','مقبولة')">✓ موافقة</button> <button class="btn-anim btn-reject" onclick="decideLeave('${l.id}','مرفوضة')">✕ رفض</button>` : `<small style="color:var(--text-muted)">${l.note || ''}</small>`}</td></tr>
       `).join('') || `<tr><td colspan="7" style="text-align:center;padding:25px;color:var(--text-muted)">لا توجد طلبات مطابقة</td></tr>`;
@@ -796,13 +886,13 @@
     };
 
     function renderUsersTable() {
-      document.getElementById('kpiUsersCount').textContent = usersList.length + ' مستخدم';
       document.getElementById('mgrUsersBody').innerHTML = usersList.map(u => `
         <tr>
           <td><strong>${u.name || '-'}</strong></td><td>${u.email || '-'}</td><td>${u.dept || '-'}</td>
+          <td><small>إجازة: <strong>${u.leaveBalance ?? 10}ي</strong> | زمنية: <strong>${u.timeBalance ?? 4}س</strong> | تعويض: <strong>${u.compHours ?? 0}س</strong></small></td>
           <td><span class="badge ${u.role === 'manager' ? 'b-danger' : 'b-info'}">${u.role === 'manager' ? 'مدير' : 'موظف'}</span></td>
           <td style="display:flex; gap:8px; align-items:center;">
-            <button class="btn-outline" onclick="resendResetLink('${u.email}')">✉️ رابط كلمة المرور</button>
+            <button class="btn-outline" onclick="resendResetLink('${u.email}')">✉️ رابط</button>
             ${u.uid !== currentUser?.uid ? `<button class="icon-btn del" title="إزالة الموظف" onclick="openRemoveEmpModal('${u.uid}')">🗑️</button>` : `<span class="badge b-neutral">حسابك</span>`}
           </td>
         </tr>
@@ -812,8 +902,29 @@
 
     function renderAll() {
       if (!currentUser) return;
-      syncHeaderAndSidebar(); renderEmpLeaves(); renderMgrLeaves();
+      syncHeaderAndSidebar(); renderBalancesAndPerformance(); renderEmpLeaves(); renderMgrLeaves();
 
+      // البصمات
+      const today = new Date().toLocaleDateString('en-CA');
+      const myAtt = attendanceData.filter(a => a.uid === currentUser.uid);
+      const todayRec = myAtt.find(a => a.date === today);
+      document.getElementById('todayAttendanceStatus').textContent = todayRec
+        ? `دخول اليوم: ${todayRec.checkIn} | خروج: ${todayRec.checkOut}`
+        : 'لم تسجل بصمة دخول اليوم بعد';
+
+      document.getElementById('empHomeAttBody').innerHTML = myAtt.slice(0, 4).map(a => `
+        <tr><td><strong>${a.date}</strong></td><td><span class="badge b-success">${a.checkIn}</span></td><td>${a.checkOut}</td><td>${a.lateMins > 0 ? `<span class="badge b-warning">${a.lateMins} د</span>` : '0'}</td></tr>
+      `).join('') || `<tr><td colspan="4" style="text-align:center;color:var(--text-muted)">اضغط "بصمة الدخول" لتسجيل أول بصمة</td></tr>`;
+
+      document.getElementById('empAttBody').innerHTML = myAtt.map(a => `
+        <tr><td><strong>${a.date}</strong></td><td><span class="badge b-success">${a.checkIn}</span></td><td><small>${a.locationIn || '-'}</small></td><td>${a.checkOut}</td><td><small>${a.locationOut || '-'}</small></td><td>${a.lateMins > 0 ? `<span class="badge b-warning">${a.lateMins} دقيقة</span>` : '0'}</td></tr>
+      `).join('') || `<tr><td colspan="6" style="text-align:center;padding:25px;color:var(--text-muted)">لا توجد بصمات مسجلة</td></tr>`;
+
+      document.getElementById('mgrAttBody').innerHTML = attendanceData.map(a => `
+        <tr><td><strong>${a.emp}</strong></td><td>${a.date}</td><td><span class="badge b-success">${a.checkIn}</span></td><td><small>${a.locationIn || '-'}</small></td><td>${a.checkOut}</td><td>${a.lateMins > 0 ? `<span class="badge b-warning">${a.lateMins} د</span>` : '0'}</td></tr>
+      `).join('') || `<tr><td colspan="6" style="text-align:center;padding:25px;color:var(--text-muted)">لا توجد بصمات مسجلة</td></tr>`;
+
+      // الأونلاين
       document.getElementById('empOnlineBody').innerHTML = onlineData.filter(o => o.uid === currentUser.uid).map(o => `
         <tr><td><strong>${o.emp}</strong></td><td>${o.from}</td><td>${o.to}</td><td>${o.reason}</td><td>${o.note || '-'}</td><td>${statusBadge(o.status)}</td><td>${o.updated || '-'}</td></tr>
       `).join('') || `<tr><td colspan="7" style="text-align:center;padding:25px;color:var(--text-muted)">لا توجد طلبات</td></tr>`;
@@ -823,6 +934,18 @@
         <td>${o.status === 'معلق' ? `<button class="btn-anim btn-approve" onclick="decideOnline('${o.id}','موافق')">✓ موافقة</button> <button class="btn-anim btn-reject" onclick="decideOnline('${o.id}','مرفوض')">✕ رفض</button>` : `<small>${o.note || ''}</small>`}</td></tr>
       `).join('') || `<tr><td colspan="6" style="text-align:center;padding:25px;color:var(--text-muted)">لا توجد طلبات</td></tr>`;
 
+      // الساعات الإضافية
+      document.getElementById('empOvertimeBody').innerHTML = overtimeData.filter(o => o.uid === currentUser.uid).map(o => `
+        <tr><td><strong>${o.emp}</strong></td><td>${o.date}</td><td><strong>${o.hours} ساعة</strong></td><td>${o.reason}</td><td>${statusBadge(o.status)}</td><td>${o.note || '-'}</td>
+        <td>${o.status === 'معلقة' ? `<button class="icon-btn del" onclick="deleteDocByCol('overtime_requests','${o.id}')">✕</button>` : '-'}</td></tr>
+      `).join('') || `<tr><td colspan="7" style="text-align:center;padding:25px;color:var(--text-muted)">لا توجد طلبات ساعات إضافية</td></tr>`;
+
+      document.getElementById('mgrOvertimeBody').innerHTML = overtimeData.map(o => `
+        <tr><td><strong>${o.emp}</strong></td><td>${o.date}</td><td><strong>${o.hours} ساعة</strong></td><td>${o.reason}</td><td>${statusBadge(o.status)}</td>
+        <td>${o.status === 'معلقة' ? `<button class="btn-anim btn-approve" onclick="decideOvertime('${o.id}','مقبولة')">✓ موافقة</button> <button class="btn-anim btn-reject" onclick="decideOvertime('${o.id}','مرفوضة')">✕ رفض</button>` : `<small>${o.note || ''}</small>`}</td></tr>
+      `).join('') || `<tr><td colspan="6" style="text-align:center;padding:25px;color:var(--text-muted)">لا توجد طلبات</td></tr>`;
+
+      // المكافآت والإنذارات والإشعارات
       let sum = 0;
       document.getElementById('empBonusesBody').innerHTML = bonusesData.filter(b => b.uid === currentUser.uid || currentUser.role === 'manager').map(b => {
         sum += Number(b.amount || 0);
@@ -832,7 +955,7 @@
 
       document.getElementById('empWarningsBody').innerHTML = warningsData.filter(w => w.uid === currentUser.uid || currentUser.role === 'manager').map(w => `
         <tr><td><strong>${w.emp}</strong></td><td><span class="badge b-danger">خصم / إنذار</span></td><td><strong>${Number(w.amount).toLocaleString()} د.ع</strong></td><td>${w.desc}</td><td>${w.date}</td></tr>
-      `).join('') || `<tr><td colspan="5" style="text-align:center;padding:25px;color:var(--text-muted)">لا توجد إنذارات أو خصومات</td></tr>`;
+      `).join('') || `<tr><td colspan="5" style="text-align:center;padding:25px;color:var(--text-muted)">لا توجد إنذارات</td></tr>`;
 
       document.getElementById('notificationsList').innerHTML = notificationsData.filter(n => !n.targetUid || n.targetUid === currentUser.uid || currentUser.role === 'manager').map(n => `
         <div class="notif-card"><div class="notif-icon">🔔</div><div><div style="font-weight:800;color:var(--primary)">${n.title} <small style="color:var(--text-muted)">• ${n.time || 'الآن'}</small></div><p style="font-size:.9rem;margin-top:4px">${n.msg}</p></div></div>
@@ -840,24 +963,23 @@
 
       document.getElementById('kpiPendingLeaves').textContent = leavesData.filter(x => x.status === 'معلقة').length;
       document.getElementById('kpiPendingOnline').textContent = onlineData.filter(x => x.status === 'معلق').length;
-      document.getElementById('kpiApprovedTotal').textContent = leavesData.filter(x => x.status === 'مقبولة').length + onlineData.filter(x => x.status === 'موافق').length;
+      document.getElementById('kpiPendingOvertime').textContent = overtimeData.filter(x => x.status === 'معلقة').length;
+      document.getElementById('kpiPresentToday').textContent = attendanceData.filter(a => a.date === today).length;
     }
 
     window.exportExcelReport = function() {
       if (currentUser?.role !== 'manager') return;
-      const headers = ['الاسم', 'البريد الإلكتروني', 'القسم', 'الصلاحية', 'الإجازات المقبولة', 'الإجازات المعلقة', 'الأونلاين الموافق عليه', 'إجمالي المكافآت (د.ع)', 'إجمالي الخصومات (د.ع)'];
+      const headers = ['الاسم', 'البريد', 'القسم', 'رصيد الإجازات', 'ساعات التعويض', 'الإجازات المقبولة', 'تأخيرات البصمة (دقيقة)', 'المكافآت (د.ع)', 'الخصومات (د.ع)'];
       const rows = usersList.map(u => {
         const accL = leavesData.filter(l => l.uid === u.uid && l.status === 'مقبولة').length;
-        const penL = leavesData.filter(l => l.uid === u.uid && l.status === 'معلقة').length;
-        const accO = onlineData.filter(o => o.uid === u.uid && o.status === 'موافق').length;
+        const lateM = attendanceData.filter(a => a.uid === u.uid).reduce((s, a) => s + Number(a.lateMins || 0), 0);
         const totB = bonusesData.filter(b => b.uid === u.uid).reduce((s, b) => s + Number(b.amount || 0), 0);
         const totW = warningsData.filter(w => w.uid === u.uid).reduce((s, w) => s + Number(w.amount || 0), 0);
-        return [u.name, u.email, u.dept, u.role === 'manager' ? 'مدير' : 'موظف', accL, penL, accO, totB, totW];
+        return [u.name, u.email, u.dept, u.leaveBalance ?? 10, u.compHours ?? 0, accL, lateM, totB, totW];
       });
       const csv = '\uFEFF' + [headers, ...rows].map(r => r.map(v => `"${String(v ?? '').replace(/"/g,'""')}"`).join(',')).join('\n');
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const link = document.createElement('a');
-      link.href = URL.createObjectURL(blob);
+      link.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
       link.download = `HalaSat-HR-Report-${new Date().toISOString().slice(0,10)}.csv`;
       link.click();
       showToast('تم تحميل تقرير Excel بنجاح 📊');
@@ -872,12 +994,27 @@
       });
       closeModal('leaveModal'); showToast('تم إرسال طلب الإجازة ✓');
     };
-    window.deleteLeave = async function(id) { await deleteDoc(doc(db, "leaves", id)); showToast('تم حذف الطلب'); };
+
+    window.deleteDocByCol = async function(col, id) { await deleteDoc(doc(db, col, id)); showToast('تم حذف الطلب'); };
+
+    // موافقة الإجازة + خصم تلقائي من رصيد الموظف
     window.decideLeave = async function(id, decision) {
       const item = leavesData.find(l => l.id === id);
       await updateDoc(doc(db, "leaves", id), { status: decision, note: `${decision === 'مقبولة' ? 'تمت الموافقة' : 'تم الرفض'} بواسطة ${currentUser.name}` });
-      if (item) await addDoc(collection(db, "notifications"), { targetUid: item.uid, title: 'تغيير حالة الإجازة', time: new Date().toLocaleDateString('ar-IQ'), msg: `تم تغيير حالة طلب (${item.type}) بتاريخ ${item.date} إلى ${decision}`, createdAt: Date.now() });
-      showToast(`تم ${decision === 'مقبولة' ? 'قبول' : 'رفض'} الطلب ✓`);
+      if (item && decision === 'مقبولة') {
+        const uRef = doc(db, "users", item.uid);
+        const uSnap = await getDoc(uRef);
+        if (uSnap.exists()) {
+          const ud = uSnap.data();
+          let lb = ud.leaveBalance ?? 10, tb = ud.timeBalance ?? 4;
+          if (item.type.includes('نصف يوم')) lb = Math.max(0, lb - 0.5);
+          else if (['اعتيادية مدفوعة', 'يوم عمل', 'مرضية', 'اخرى مدفوعة'].includes(item.type)) lb = Math.max(0, lb - 1);
+          else if (['زمنية', 'زمنية عمل'].includes(item.type)) tb = Math.max(0, tb - (parseFloat(item.duration) || 1));
+          await updateDoc(uRef, { leaveBalance: lb, timeBalance: tb });
+        }
+      }
+      if (item) await addDoc(collection(db, "notifications"), { targetUid: item.uid, title: 'تغيير حالة الإجازة', time: new Date().toLocaleDateString('ar-IQ'), msg: `طلب (${item.type}) بتاريخ ${item.date} أصبح: ${decision}`, createdAt: Date.now() });
+      showToast(`تم ${decision === 'مقبولة' ? 'قبول الطلب وتحديث الرصيد' : 'رفض الطلب'} ✓`);
     };
 
     window.submitOnline = async function(e) {
@@ -889,11 +1026,38 @@
       });
       closeModal('onlineModal'); showToast('تم إرسال طلب الدوام الأونلاين ✓');
     };
+
     window.decideOnline = async function(id, decision) {
       const item = onlineData.find(o => o.id === id);
       await updateDoc(doc(db, "online_requests", id), { status: decision, note: `تم ${decision} بواسطة ${currentUser.name}`, updated: new Date().toLocaleDateString('ar-IQ') });
       if (item) await addDoc(collection(db, "notifications"), { targetUid: item.uid, title: 'قرار دوام أونلاين', time: new Date().toLocaleDateString('ar-IQ'), msg: `طلب الدوام الأونلاين (${item.from}) أصبح: ${decision}`, createdAt: Date.now() });
       showToast(`تم تحديث الطلب إلى ${decision}`);
+    };
+
+    window.submitOvertime = async function(e) {
+      e.preventDefault();
+      await addDoc(collection(db, "overtime_requests"), {
+        uid: currentUser.uid, emp: currentUser.name, dept: currentUser.dept,
+        date: document.getElementById('newOtDate').value, hours: Number(document.getElementById('newOtHours').value),
+        reason: document.getElementById('newOtReason').value, status: 'معلقة', note: 'بانتظار موافقة المدير', createdAt: Date.now()
+      });
+      closeModal('overtimeModal'); showToast('تم إرسال طلب الساعات الإضافية ✓');
+    };
+
+    // موافقة الساعات الإضافية + إضافتها للساعات التعويضية تلقائياً
+    window.decideOvertime = async function(id, decision) {
+      const item = overtimeData.find(o => o.id === id);
+      await updateDoc(doc(db, "overtime_requests", id), { status: decision, note: `${decision} بواسطة ${currentUser.name}` });
+      if (item && decision === 'مقبولة') {
+        const uRef = doc(db, "users", item.uid);
+        const uSnap = await getDoc(uRef);
+        if (uSnap.exists()) {
+          const ch = (uSnap.data().compHours ?? 0) + Number(item.hours || 0);
+          await updateDoc(uRef, { compHours: ch });
+        }
+      }
+      if (item) await addDoc(collection(db, "notifications"), { targetUid: item.uid, title: 'قرار الساعات الإضافية ⏱️', time: 'الآن', msg: `طلب ${item.hours} ساعة إضافية بتاريخ ${item.date} أصبح: ${decision}`, createdAt: Date.now() });
+      showToast(`تم ${decision === 'مقبولة' ? 'اعتماد الساعات وإضافتها للرصيد' : 'رفض الطلب'} ✓`);
     };
 
     window.submitMgrBonus = async function(e) {
