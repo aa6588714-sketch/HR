@@ -3,28 +3,40 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0b132b" />
+  <meta name="theme-color" content="#070d1f" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>HalaSat HR | نظام إدارة الموارد البشرية</title>
+  <title>Madar net | نظام إدارة الموارد البشرية</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --navy-deep: #0b132b; --navy-mid: #1c2541; --primary: #2563eb;
+      --navy-deep: #070d1f; --navy-mid: #16203d; --primary: #2563eb;
       --cyan: #06b6d4; --emerald: #10b981; --coral: #f43f5e; --amber: #f59e0b; --violet: #7c3aed;
-      --bg-body: #eef3f9; --bg-card: #ffffff; --bg-soft: #f8fafc; --text-main: #0f172a; --text-muted: #64748b; --border: #e2e8f0;
-      --shadow-sm: 0 4px 12px rgba(11,19,43,.05);
-      --shadow-md: 0 14px 30px -6px rgba(37,99,235,.16), 0 6px 14px -4px rgba(11,19,43,.06);
+      --bg-body: #edf3fa; --bg-card: #ffffff; --bg-soft: #f5f9ff; --text-main: #0f172a; --text-muted: #64748b; --border: #e0e8f5;
+      --shadow-sm: 0 4px 12px rgba(7,13,31,.05);
+      --shadow-md: 0 14px 30px -6px rgba(37,99,235,.18), 0 6px 14px -4px rgba(6,182,212,.08);
       --radius: 18px; --transition: all .32s cubic-bezier(.4,0,.2,1);
     }
     body.dark {
-      --bg-body: #090f1d; --bg-card: #121b2f; --bg-soft: #1a2540;
-      --text-main: #f1f5f9; --text-muted: #94a3b8; --border: #253352;
-      --navy-deep: #f8fafc; --shadow-sm: 0 4px 14px rgba(0,0,0,.35);
+      --bg-body: #070d1a; --bg-card: #10192e; --bg-soft: #17233f;
+      --text-main: #f1f5f9; --text-muted: #94a3b8; --border: #243354;
+      --navy-deep: #f8fafc; --shadow-sm: 0 4px 14px rgba(0,0,0,.4);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
     body { background: var(--bg-body); color: var(--text-main); min-height: 100vh; overflow-x: hidden; transition: background .3s, color .3s; }
+
+    /* ================= لوجو Madar net المتحرك ================= */
+    .madar-logo-svg { display: block; overflow: visible; }
+    .orbit-cw { transform-origin: 32px 32px; animation: spinCW 7s linear infinite; }
+    .orbit-ccw { transform-origin: 32px 32px; animation: spinCCW 5s linear infinite; }
+    .orbit-core { transform-origin: 32px 32px; animation: corePulse 2.4s ease-in-out infinite; }
+    @keyframes spinCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes spinCCW { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    @keyframes corePulse {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 4px rgba(6,182,212,.6)); }
+      50% { transform: scale(1.16); filter: drop-shadow(0 0 12px rgba(37,99,235,.95)); }
+    }
 
     .btn-anim {
       position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -61,28 +73,35 @@
 
     #loginView {
       position: fixed; inset: 0; z-index: 5000; display: flex; align-items: center; justify-content: center; padding: 20px;
-      background: radial-gradient(circle at top right,#1e1b4b,#0b132b 55%,#0f172a 100%); overflow-y: auto;
+      background: radial-gradient(circle at top right,#1e1b4b,#070d1f 55%,#0f172a 100%); overflow-y: auto;
     }
-    .aurora-orb { position: absolute; border-radius: 50%; filter: blur(80px); opacity: .45; animation: floatOrb 9s ease-in-out infinite alternate; pointer-events: none; }
+    .aurora-orb { position: absolute; border-radius: 50%; filter: blur(80px); opacity: .48; animation: floatOrb 9s ease-in-out infinite alternate; pointer-events: none; }
     .orb-1 { width: 380px; height: 380px; background: #2563eb; top: -80px; right: -80px; }
     .orb-2 { width: 320px; height: 320px; background: #06b6d4; bottom: -60px; left: -60px; animation-delay: 2s; }
-    .orb-3 { width: 260px; height: 260px; background: #f43f5e; top: 45%; left: 30%; opacity: .25; animation-delay: 4s; }
+    .orb-3 { width: 260px; height: 260px; background: #7c3aed; top: 45%; left: 30%; opacity: .3; animation-delay: 4s; }
     @keyframes floatOrb { from { transform: translate(0,0) scale(1); } to { transform: translate(30px,-25px) scale(1.12); } }
 
     .login-card {
-      position: relative; z-index: 2; width: 100%; max-width: 440px; background: rgba(255,255,255,.96); color: #0f172a;
-      backdrop-filter: blur(20px); border-radius: 26px; padding: 34px 30px; box-shadow: 0 30px 60px rgba(0,0,0,.4);
+      position: relative; z-index: 2; width: 100%; max-width: 440px; background: rgba(255,255,255,.97); color: #0f172a;
+      backdrop-filter: blur(20px); border-radius: 26px; padding: 34px 30px; box-shadow: 0 30px 60px rgba(0,0,0,.45);
       animation: popIn .5s cubic-bezier(.34,1.56,.64,1);
     }
     @keyframes popIn { from { opacity: 0; transform: scale(.92) translateY(20px); } to { opacity: 1; transform: scale(1) translateY(0); } }
     .login-brand { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 24px; }
-    .login-brand-icon { width: 62px; height: 62px; border-radius: 18px; background: linear-gradient(135deg,#2563eb,#06b6d4); display: flex; align-items: center; justify-content: center; color: #fff; margin-bottom: 12px; box-shadow: 0 12px 24px rgba(37,99,235,.35); }
-    .login-brand h1 { font-size: 1.45rem; font-weight: 900; color: #0b132b; }
-    .login-brand p { font-size: .88rem; color: #64748b; }
+    .login-brand-icon {
+      width: 76px; height: 76px; border-radius: 22px; background: linear-gradient(135deg,#070d1f,#16203d);
+      display: flex; align-items: center; justify-content: center; margin-bottom: 12px;
+      box-shadow: 0 12px 28px rgba(37,99,235,.32); border: 2px solid rgba(6,182,212,.45);
+    }
+    .login-brand h1 {
+      font-size: 1.65rem; font-weight: 900; letter-spacing: .5px;
+      background: linear-gradient(135deg,#070d1f,#2563eb,#06b6d4); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .login-brand p { font-size: .88rem; color: #64748b; font-weight: 600; }
     .input-group { margin-bottom: 16px; }
-    .input-group label { display: block; font-size: .85rem; font-weight: 700; margin-bottom: 6px; color: #1c2541; }
+    .input-group label { display: block; font-size: .85rem; font-weight: 700; margin-bottom: 6px; color: #16203d; }
     .input-wrap { position: relative; display: flex; align-items: center; }
-    .input-wrap input { width: 100%; padding: 11px 42px 11px 14px; border-radius: 12px; border: 1.5px solid #e2e8f0; font-size: .92rem; outline: none; transition: var(--transition); background: #f8fafc; color: #0f172a; }
+    .input-wrap input { width: 100%; padding: 11px 42px 11px 14px; border-radius: 12px; border: 1.5px solid #e0e8f5; font-size: .92rem; outline: none; transition: var(--transition); background: #f5f9ff; color: #0f172a; }
     .input-wrap input:focus { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 4px rgba(37,99,235,.14); }
     .input-icon-r { position: absolute; right: 13px; color: #64748b; pointer-events: none; }
     .toggle-pass { position: absolute; left: 12px; background: none; border: none; cursor: pointer; color: #64748b; font-size: 1rem; }
@@ -91,18 +110,23 @@
     #appView { display: none; }
     .topbar {
       position: fixed; top: 0; left: 0; right: 0; height: 70px;
-      background: linear-gradient(135deg,#0b132b 0%,#1e3a8a 55%,#0891b2 100%);
-      color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 22px; z-index: 1000; box-shadow: 0 6px 24px rgba(11,19,43,.25);
+      background: linear-gradient(135deg,#070d1f 0%,#1d4ed8 55%,#06b6d4 100%);
+      color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 22px; z-index: 1000; box-shadow: 0 6px 24px rgba(7,13,31,.28);
     }
     .topbar-right, .topbar-left { display: flex; align-items: center; gap: 10px; }
-    .brand-pill { background: rgba(255,255,255,.96); padding: 6px 14px; border-radius: 12px; display: flex; align-items: center; gap: 7px; font-weight: 900; font-size: 1.08rem; }
-    .brand-pill span { background: linear-gradient(135deg,#2563eb,#06b6d4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .brand-pill {
+      background: rgba(7,13,31,.72); border: 1px solid rgba(6,182,212,.45); padding: 5px 14px; border-radius: 14px;
+      display: flex; align-items: center; gap: 9px; font-weight: 900; font-size: 1.08rem;
+      box-shadow: 0 4px 16px rgba(6,182,212,.22); backdrop-filter: blur(8px); transition: var(--transition);
+    }
+    .brand-pill:hover { transform: scale(1.03); border-color: #22d3ee; }
+    .brand-pill span { background: linear-gradient(135deg,#ffffff,#38bdf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: .3px; }
     .menu-btn { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22); color: #fff; width: 40px; height: 40px; border-radius: 11px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: var(--transition); font-size: 1.05rem; }
     .menu-btn:hover { background: rgba(255,255,255,.26); transform: scale(1.08); }
     .role-pill { padding: 5px 12px; border-radius: 50px; font-size: .78rem; font-weight: 800; background: rgba(6,182,212,.25); border: 1px solid rgba(6,182,212,.5); color: #cffafe; }
     .role-pill.manager { background: rgba(244,63,94,.25); border-color: rgba(244,63,94,.6); color: #ffe4e6; }
     .user-chip { display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,.12); padding: 5px 12px; border-radius: 50px; border: 1px solid rgba(255,255,255,.2); }
-    .user-avatar { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg,#06b6d4,#3b82f6); display: flex; align-items: center; justify-content: center; font-weight: 800; border: 2px solid #fff; }
+    .user-avatar { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg,#06b6d4,#2563eb); display: flex; align-items: center; justify-content: center; font-weight: 800; border: 2px solid #fff; }
     .logout-btn { background: rgba(244,63,94,.88); color: #fff; border: none; padding: 8px 14px; border-radius: 10px; font-weight: 700; font-size: .82rem; cursor: pointer; transition: var(--transition); }
     .logout-btn:hover { background: #e11d48; transform: translateY(-2px); }
 
@@ -175,7 +199,7 @@
     .form-control:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,.14); }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
-    .modal-overlay { position: fixed; inset: 0; background: rgba(11,19,43,.65); backdrop-filter: blur(5px); display: none; align-items: center; justify-content: center; z-index: 3000; padding: 20px; }
+    .modal-overlay { position: fixed; inset: 0; background: rgba(7,13,31,.68); backdrop-filter: blur(5px); display: none; align-items: center; justify-content: center; z-index: 3000; padding: 20px; }
     .modal-overlay.open { display: flex; }
     .modal-box { background: var(--bg-card); color: var(--text-main); width: 100%; max-width: 520px; border-radius: 22px; padding: 26px; box-shadow: 0 30px 60px rgba(0,0,0,.35); animation: popIn .3s ease; border: 1px solid var(--border); max-height: 90vh; overflow-y: auto; }
     .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
@@ -188,7 +212,7 @@
     .notif-card:hover { border-color: var(--cyan); transform: translateX(-4px); box-shadow: var(--shadow-md); }
     .notif-icon { width: 42px; height: 42px; border-radius: 12px; background: var(--bg-soft); color: var(--primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 
-    .toast { position: fixed; bottom: 24px; left: 24px; z-index: 6000; background: linear-gradient(135deg,#0b132b,#2563eb); color: #fff; padding: 12px 22px; border-radius: 14px; font-weight: 700; box-shadow: 0 12px 28px rgba(11,19,43,.35); transform: translateY(120px); opacity: 0; transition: var(--transition); }
+    .toast { position: fixed; bottom: 24px; left: 24px; z-index: 6000; background: linear-gradient(135deg,#070d1f,#2563eb); color: #fff; padding: 12px 22px; border-radius: 14px; font-weight: 700; box-shadow: 0 12px 28px rgba(7,13,31,.35); transform: translateY(120px); opacity: 0; transition: var(--transition); }
     .toast.show { transform: translateY(0); opacity: 1; }
 
     @media (max-width: 992px) {
@@ -210,13 +234,28 @@
     <div class="login-card">
       <div class="login-brand">
         <div class="login-brand-icon">
-          <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path d="M5 12.55a11 11 0 0 1 14.08 0"></path><path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
-            <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path><line x1="12" y1="20" x2="12.01" y2="20"></line>
+          <!-- شعار Madar net المتحرك -->
+          <svg class="madar-logo-svg" width="52" height="52" viewBox="0 0 64 64" fill="none">
+            <defs>
+              <linearGradient id="madarGradLogin" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="50%" stop-color="#06b6d4"/>
+                <stop offset="100%" stop-color="#818cf8"/>
+              </linearGradient>
+            </defs>
+            <g class="orbit-cw">
+              <circle cx="32" cy="32" r="26" stroke="url(#madarGradLogin)" stroke-width="2.2" stroke-dasharray="18 8"/>
+              <circle cx="58" cy="32" r="3.6" fill="#38bdf8"/>
+            </g>
+            <g class="orbit-ccw">
+              <circle cx="32" cy="32" r="17" stroke="#a78bfa" stroke-width="2" stroke-dasharray="12 6"/>
+              <circle cx="15" cy="32" r="2.8" fill="#22d3ee"/>
+            </g>
+            <circle class="orbit-core" cx="32" cy="32" r="7.5" fill="url(#madarGradLogin)"/>
           </svg>
         </div>
-        <h1>HalaSat HR System</h1>
-        <p>تسجيل الدخول عبر البريد الإلكتروني</p>
+        <h1>Madar net</h1>
+        <p>نظام إدارة الموارد البشرية</p>
       </div>
       <form onsubmit="handleLogin(event)">
         <div class="input-group">
@@ -250,8 +289,24 @@
     <header class="topbar">
       <div class="topbar-right">
         <div class="brand-pill">
-          <svg width="20" height="20" fill="none" stroke="#2563eb" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0"></path><path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path><line x1="12" y1="20" x2="12.01" y2="20"></line></svg>
-          <span>HalaSat</span>
+          <!-- شعار Madar net المتحرك في الشريط العلوي -->
+          <svg class="madar-logo-svg" width="28" height="28" viewBox="0 0 64 64" fill="none">
+            <defs>
+              <linearGradient id="madarGradTop" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="#818cf8"/>
+              </linearGradient>
+            </defs>
+            <g class="orbit-cw">
+              <circle cx="32" cy="32" r="26" stroke="#38bdf8" stroke-width="3" stroke-dasharray="18 8"/>
+              <circle cx="58" cy="32" r="4" fill="#22d3ee"/>
+            </g>
+            <g class="orbit-ccw">
+              <circle cx="32" cy="32" r="16" stroke="#a78bfa" stroke-width="2.5" stroke-dasharray="12 6"/>
+            </g>
+            <circle class="orbit-core" cx="32" cy="32" r="8" fill="url(#madarGradTop)"/>
+          </svg>
+          <span>Madar net</span>
         </div>
         <button class="menu-btn" id="toggleSidebarBtn">☰</button>
         <div style="font-weight:800; font-size:1.05rem;">نظام إدارة الموارد البشرية</div>
@@ -394,8 +449,8 @@
 
       <!-- صفحات المدير -->
       <section class="page-view" id="page-mgr-home">
-        <div class="page-header-bar" style="background: linear-gradient(135deg,#0b132b,#1e3a8a); color:#fff; border:none;">
-          <div><h2 style="font-size:1.25rem; font-weight:900;">لوحة تحكم المدير التنفيذية 🛡️</h2></div>
+        <div class="page-header-bar" style="background: linear-gradient(135deg,#070d1f,#1d4ed8,#0891b2); color:#fff; border:none;">
+          <div><h2 style="font-size:1.25rem; font-weight:900;">لوحة تحكم المدير التنفيذية — Madar net 🛡️</h2></div>
           <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
             <button class="btn-anim" onclick="openModal('addEmployeeModal')"><span>+ إضافة موظف</span></button>
             <button class="btn-anim" style="background:linear-gradient(135deg,#059669,#10b981)" onclick="openModal('mgrBonusModal')"><span>🎁 مكافأة / خصم</span></button>
@@ -511,7 +566,6 @@
     </div>
   </div>
 
-  <!-- MODAL: تعديل بيانات وأرصدة الموظف -->
   <div class="modal-overlay" id="editEmployeeModal">
     <div class="modal-box">
       <div class="modal-header"><h3 style="color:var(--primary)">✏️ تعديل بيانات وأرصدة الموظف</h3><button class="icon-btn del" onclick="closeModal('editEmployeeModal')">✕</button></div>
@@ -538,7 +592,6 @@
     </div>
   </div>
 
-  <!-- MODAL: سياسة الدوام العامة -->
   <div class="modal-overlay" id="workPolicyModal">
     <div class="modal-box">
       <div class="modal-header"><h3 style="color:var(--primary)">⚙️ سياسة الدوام العامة للشركة</h3><button class="icon-btn del" onclick="closeModal('workPolicyModal')">✕</button></div>
@@ -601,7 +654,7 @@
       <form onsubmit="submitOvertime(event)">
         <div class="form-group"><label>التاريخ</label><input type="date" class="form-control" id="newOtDate" required value="2026-12-17"></div>
         <div class="form-group"><label>عدد الساعات</label><input type="number" step="0.5" min="0.5" class="form-control" id="newOtHours" required value="2"></div>
-        <div class="form-group"><label>تفاصيل العمل الإضافي</label><input type="text" class="form-control" id="newOtReason" placeholder="مثال: صيانة طارئة لكيبل FTTH" required></div>
+        <div class="form-group"><label>تفاصيل العمل الإضافي</label><input type="text" class="form-control" id="newOtReason" placeholder="مثال: صيانة طارئة" required></div>
         <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:18px;">
           <button type="button" class="btn-outline" onclick="closeModal('overtimeModal')">إلغاء</button>
           <button type="submit" class="btn-anim">إرسال للمدير ✓</button>
@@ -811,21 +864,20 @@
         role: info.role || 'employee', dept: info.dept || 'Technical Support FTTH',
         shiftStart: info.shiftStart || '08:30',
         leaveBalance: info.leaveBalance ?? 10, timeBalance: info.timeBalance ?? 4, compHours: info.compHours ?? 0,
-        initials: (info.name || 'HR').trim().slice(0, 2)
+        initials: (info.name || 'MN').trim().slice(0, 2)
       };
       document.getElementById('loginView').style.display = 'none';
       document.getElementById('appView').style.display = 'block';
       syncHeaderAndSidebar();
       startRealtimeListeners();
       navigateTo(currentUser.role === 'manager' ? 'mgr-home' : 'emp-home');
-      showToast(`مرحباً بك، ${currentUser.name} ✓`);
+      showToast(`مرحباً بك في Madar net، ${currentUser.name} ✓`);
     });
 
     function startRealtimeListeners() {
       const sortDesc = (arr) => arr.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
       const isMgr = currentUser.role === 'manager';
 
-      // قراءة سياسة الدوام (إن وجدت)
       unsubs.push(onSnapshot(doc(db, "settings", "work_policy"), (d) => {
         if (d.exists()) {
           workPolicy = d.data();
@@ -1114,7 +1166,7 @@
       const csv = '\uFEFF' + [headers, ...rows].map(r => r.map(v => `"${String(v ?? '').replace(/"/g,'""')}"`).join(',')).join('\n');
       const link = document.createElement('a');
       link.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
-      link.download = `HalaSat-HR-${m || 'All'}.csv`;
+      link.download = `MadarNet-HR-${m || 'All'}.csv`;
       link.click();
       showToast(`تم تحميل تقرير Excel (${m || 'جميع الأشهر'}) 📊`);
     };
