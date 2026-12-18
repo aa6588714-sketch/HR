@@ -13,54 +13,34 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --navy-deep:#070d1f; --navy-mid:#16203d; --primary:#2563eb; --cyan:#06b6d4; --emerald:#10b981; --coral:#f43f5e; --amber:#f59e0b; --violet:#7c3aed;
-      --bg-body:#edf3fa; --bg-card:#fff; --bg-soft:#f5f9ff; --text-main:#0f172a; --text-muted:#64748b; --border:#e0e8f5;
-      --shadow-sm:0 4px 12px rgba(7,13,31,.05); --shadow-md:0 14px 30px -6px rgba(37,99,235,.18); --radius:18px; --transition:all .3s cubic-bezier(.4,0,.2,1);
-    }
-    body.dark { --bg-body:#070d1a; --bg-card:#10192e; --bg-soft:#17233f; --text-main:#f1f5f9; --text-muted:#94a3b8; --border:#243354; --navy-deep:#f8fafc; --shadow-sm:0 4px 14px rgba(0,0,0,.4); }
+    :root{--navy-deep:#070d1f;--navy-mid:#16203d;--primary:#2563eb;--cyan:#06b6d4;--emerald:#10b981;--coral:#f43f5e;--amber:#f59e0b;--violet:#7c3aed;--bg-body:#edf3fa;--bg-card:#fff;--bg-soft:#f5f9ff;--text-main:#0f172a;--text-muted:#64748b;--border:#e0e8f5;--shadow-sm:0 4px 12px rgba(7,13,31,.05);--shadow-md:0 14px 30px -6px rgba(37,99,235,.18);--radius:18px;--transition:all .3s cubic-bezier(.4,0,.2,1)}
+    body.dark{--bg-body:#070d1a;--bg-card:#10192e;--bg-soft:#17233f;--text-main:#f1f5f9;--text-muted:#94a3b8;--border:#243354;--navy-deep:#f8fafc;--shadow-sm:0 4px 14px rgba(0,0,0,.4)}
     *{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo',sans-serif;-webkit-tap-highlight-color:transparent}
     html,body{width:100%;max-width:100vw;overflow-x:hidden;background:var(--bg-body);color:var(--text-main);min-height:100vh;transition:background .3s,color .3s}
-
-    .madar-logo-svg{display:block;overflow:visible;flex-shrink:0}
-    .orbit-cw{transform-origin:32px 32px;animation:spinCW 7s linear infinite}
-    .orbit-ccw{transform-origin:32px 32px;animation:spinCCW 5s linear infinite}
-    .orbit-core{transform-origin:32px 32px;animation:corePulse 2.4s ease-in-out infinite}
-    @keyframes spinCW{from{transform:rotate(0)}to{transform:rotate(360deg)}}
-    @keyframes spinCCW{from{transform:rotate(360deg)}to{transform:rotate(0)}}
-    @keyframes corePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.16)}}
-
+    .madar-logo-svg{display:block;overflow:visible;flex-shrink:0}.orbit-cw{transform-origin:32px 32px;animation:spinCW 7s linear infinite}.orbit-ccw{transform-origin:32px 32px;animation:spinCCW 5s linear infinite}.orbit-core{transform-origin:32px 32px;animation:corePulse 2.4s ease-in-out infinite}
+    @keyframes spinCW{from{transform:rotate(0)}to{transform:rotate(360deg)}}@keyframes spinCCW{from{transform:rotate(360deg)}to{transform:rotate(0)}}@keyframes corePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.16)}}
     .btn-anim{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 16px;border:none;border-radius:12px;font-size:.86rem;font-weight:700;color:#fff;background:linear-gradient(135deg,#2563eb 0%,#06b6d4 50%,#7c3aed 100%);background-size:220% auto;cursor:pointer;overflow:hidden;box-shadow:0 8px 20px rgba(37,99,235,.28);transition:var(--transition);white-space:nowrap}
     .btn-anim::before{content:'';position:absolute;top:0;left:-100%;width:55%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.42),transparent);transform:skewX(-25deg);transition:.65s}
-    .btn-anim:hover::before{left:150%} .btn-anim:hover{background-position:right center;transform:translateY(-2px)} .btn-anim:active{transform:scale(.96)} .btn-anim:disabled{opacity:.65;cursor:not-allowed}
-    .btn-approve{background:linear-gradient(135deg,#059669,#10b981);padding:6px 12px;font-size:.78rem;border-radius:10px}
-    .btn-reject{background:linear-gradient(135deg,#e11d48,#f43f5e);padding:6px 12px;font-size:.78rem;border-radius:10px}
-    .btn-excel{background:linear-gradient(135deg,#0d9488,#059669)}
+    .btn-anim:hover::before{left:150%}.btn-anim:hover{background-position:right center;transform:translateY(-2px)}.btn-anim:active{transform:scale(.96)}.btn-anim:disabled{opacity:.65;cursor:not-allowed}
+    .btn-approve{background:linear-gradient(135deg,#059669,#10b981);padding:6px 12px;font-size:.78rem;border-radius:10px}.btn-reject{background:linear-gradient(135deg,#e11d48,#f43f5e);padding:6px 12px;font-size:.78rem;border-radius:10px}.btn-excel{background:linear-gradient(135deg,#0d9488,#059669)}
     .btn-outline{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 12px;border-radius:11px;border:1.5px solid var(--border);background:var(--bg-card);color:var(--text-main);font-weight:700;font-size:.82rem;cursor:pointer;transition:var(--transition);white-space:nowrap}
     .btn-outline:hover{border-color:var(--primary);color:var(--primary);background:var(--bg-soft)}
     .icon-btn{width:33px;height:33px;border-radius:10px;border:none;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--transition);flex-shrink:0}
-    .icon-btn.del{background:#ffe4e6;color:#e11d48} .icon-btn.del:hover{background:#e11d48;color:#fff}
-    .icon-btn.edit{background:#e0f2fe;color:#0284c7} .icon-btn.edit:hover{background:#0284c7;color:#fff}
-    .ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.48);transform:scale(0);animation:rippleAnim .6s linear;pointer-events:none}
-    @keyframes rippleAnim{to{transform:scale(4);opacity:0}}
-
-    #offlineBanner{position:fixed;top:0;left:0;right:0;z-index:7000;background:#e11d48;color:#fff;text-align:center;padding:8px 14px;font-size:.84rem;font-weight:800;display:none}
-    #offlineBanner.show{display:block}
-
+    .icon-btn.del{background:#ffe4e6;color:#e11d48}.icon-btn.del:hover{background:#e11d48;color:#fff}.icon-btn.edit{background:#e0f2fe;color:#0284c7}.icon-btn.edit:hover{background:#0284c7;color:#fff}
+    .ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.48);transform:scale(0);animation:rippleAnim .6s linear;pointer-events:none}@keyframes rippleAnim{to{transform:scale(4);opacity:0}}
+    #offlineBanner{position:fixed;top:0;left:0;right:0;z-index:7000;background:#e11d48;color:#fff;text-align:center;padding:8px 14px;font-size:.84rem;font-weight:800;display:none}#offlineBanner.show{display:block}
     #loginView{position:fixed;inset:0;z-index:5000;display:flex;align-items:center;justify-content:center;padding:16px;background:radial-gradient(circle at top right,#1e1b4b,#070d1f 55%,#0f172a 100%);overflow-y:auto}
     .aurora-orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.48;animation:floatOrb 9s ease-in-out infinite alternate;pointer-events:none}
-    .orb-1{width:320px;height:320px;background:#2563eb;top:-80px;right:-80px} .orb-2{width:280px;height:280px;background:#06b6d4;bottom:-60px;left:-60px;animation-delay:2s}
+    .orb-1{width:320px;height:320px;background:#2563eb;top:-80px;right:-80px}.orb-2{width:280px;height:280px;background:#06b6d4;bottom:-60px;left:-60px;animation-delay:2s}
     @keyframes floatOrb{from{transform:translate(0,0) scale(1)}to{transform:translate(30px,-25px) scale(1.12)}}
     .login-card{position:relative;z-index:2;width:100%;max-width:420px;background:rgba(255,255,255,.97);color:#0f172a;backdrop-filter:blur(20px);border-radius:24px;padding:30px 24px;box-shadow:0 30px 60px rgba(0,0,0,.45)}
     .login-brand{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:22px}
     .login-brand-icon{width:72px;height:72px;border-radius:20px;background:linear-gradient(135deg,#070d1f,#16203d);display:flex;align-items:center;justify-content:center;margin-bottom:10px;border:2px solid rgba(6,182,212,.45)}
     .login-brand h1{font-size:1.55rem;font-weight:900;background:linear-gradient(135deg,#070d1f,#2563eb,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-    .input-group{margin-bottom:14px} .input-group label{display:block;font-size:.84rem;font-weight:700;margin-bottom:5px;color:#16203d}
-    .input-wrap{position:relative;display:flex;align-items:center}
-    .input-wrap input{width:100%;padding:11px 40px 11px 14px;border-radius:12px;border:1.5px solid #e0e8f5;font-size:.92rem;outline:none;background:#f5f9ff;color:#0f172a}
-    .input-icon-r{position:absolute;right:13px;color:#64748b;pointer-events:none} .toggle-pass{position:absolute;left:12px;background:none;border:none;cursor:pointer;color:#64748b}
+    .input-group{margin-bottom:14px}.input-group label{display:block;font-size:.84rem;font-weight:700;margin-bottom:5px;color:#16203d}
+    .input-wrap{position:relative;display:flex;align-items:center}.input-wrap input{width:100%;padding:11px 40px 11px 14px;border-radius:12px;border:1.5px solid #e0e8f5;font-size:.92rem;outline:none;background:#f5f9ff;color:#0f172a}
+    .input-icon-r{position:absolute;right:13px;color:#64748b;pointer-events:none}.toggle-pass{position:absolute;left:12px;background:none;border:none;cursor:pointer;color:#64748b}
     .forgot-link{display:inline-block;margin-top:12px;font-size:.82rem;font-weight:700;color:var(--primary);background:none;border:none;cursor:pointer;text-decoration:underline}
-
     #appView{display:none}
     .topbar{position:fixed;top:0;left:0;right:0;height:calc(64px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);background:linear-gradient(135deg,#070d1f 0%,#1d4ed8 55%,#06b6d4 100%);color:#fff;display:flex;align-items:center;justify-content:space-between;padding-inline:16px;z-index:1000;box-shadow:0 6px 24px rgba(7,13,31,.28)}
     .topbar-right,.topbar-left{display:flex;align-items:center;gap:8px;min-width:0}
@@ -68,26 +48,18 @@
     .brand-pill span{background:linear-gradient(135deg,#fff,#38bdf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
     .topbar-title-text{font-weight:800;font-size:1rem;white-space:nowrap}
     .menu-btn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);color:#fff;width:38px;height:38px;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.05rem;flex-shrink:0}
-    .role-pill{padding:4px 11px;border-radius:50px;font-size:.75rem;font-weight:800;background:rgba(6,182,212,.25);border:1px solid rgba(6,182,212,.5);color:#cffafe;white-space:nowrap}
-    .role-pill.manager{background:rgba(244,63,94,.25);border-color:rgba(244,63,94,.6);color:#ffe4e6}
+    .role-pill{padding:4px 11px;border-radius:50px;font-size:.75rem;font-weight:800;background:rgba(6,182,212,.25);border:1px solid rgba(6,182,212,.5);color:#cffafe;white-space:nowrap}.role-pill.manager{background:rgba(244,63,94,.25);border-color:rgba(244,63,94,.6);color:#ffe4e6}
     .user-chip{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);padding:4px 10px;border-radius:50px;border:1px solid rgba(255,255,255,.2)}
     .user-avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#06b6d4,#2563eb);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.8rem;border:2px solid #fff;flex-shrink:0}
     .logout-btn{background:rgba(244,63,94,.88);color:#fff;border:none;padding:7px 12px;border-radius:10px;font-weight:700;font-size:.8rem;cursor:pointer;white-space:nowrap}
-
-    .sidebar-backdrop{position:fixed;inset:0;background:rgba(7,13,31,.55);backdrop-filter:blur(3px);z-index:890;display:none} .sidebar-backdrop.show{display:block}
-    .sidebar{width:265px;background:var(--bg-card);border-left:1px solid var(--border);padding:16px 12px;position:fixed;top:calc(64px + env(safe-area-inset-top));bottom:0;right:0;overflow-y:auto;transition:var(--transition);z-index:900}
-    .sidebar.collapsed{transform:translateX(100%)}
+    .sidebar-backdrop{position:fixed;inset:0;background:rgba(7,13,31,.55);backdrop-filter:blur(3px);z-index:890;display:none}.sidebar-backdrop.show{display:block}
+    .sidebar{width:265px;background:var(--bg-card);border-left:1px solid var(--border);padding:16px 12px;position:fixed;top:calc(64px + env(safe-area-inset-top));bottom:0;right:0;overflow-y:auto;transition:var(--transition);z-index:900}.sidebar.collapsed{transform:translateX(100%)}
     .nav-title{font-size:.74rem;font-weight:800;color:var(--text-muted);padding:10px 12px 4px}
     .nav-item{position:relative;display:flex;align-items:center;gap:10px;width:100%;padding:9px 13px;margin-bottom:4px;border:none;background:transparent;color:var(--text-main);font-size:.88rem;font-weight:700;border-radius:12px;cursor:pointer;text-align:right;transition:var(--transition);overflow:hidden}
-    .nav-item:hover{background:var(--bg-soft);color:var(--primary)}
-    .nav-item.active{background:linear-gradient(135deg,#2563eb 0%,#06b6d4 100%);color:#fff;box-shadow:0 8px 18px rgba(37,99,235,.28)}
+    .nav-item:hover{background:var(--bg-soft);color:var(--primary)}.nav-item.active{background:linear-gradient(135deg,#2563eb 0%,#06b6d4 100%);color:#fff;box-shadow:0 8px 18px rgba(37,99,235,.28)}
     .nav-badge{margin-right:auto;background:var(--coral);color:#fff;font-size:.7rem;font-weight:800;padding:2px 7px;border-radius:20px}
-
-    .main-content{margin-right:265px;padding:calc(82px + env(safe-area-inset-top)) 20px calc(26px + env(safe-area-inset-bottom));transition:var(--transition)}
-    .main-content.expanded{margin-right:0}
-    .page-view{display:none;animation:fadeUp .3s ease forwards} .page-view.active{display:block}
-    @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-
+    .main-content{margin-right:265px;padding:calc(82px + env(safe-area-inset-top)) 20px calc(26px + env(safe-area-inset-bottom));transition:var(--transition)}.main-content.expanded{margin-right:0}
+    .page-view{display:none;animation:fadeUp .3s ease forwards}.page-view.active{display:block}@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
     .card{background:var(--bg-card);border-radius:var(--radius);padding:18px;border:1px solid var(--border);box-shadow:var(--shadow-sm);margin-bottom:16px}
     .page-header-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;background:var(--bg-card);padding:14px 18px;border-radius:var(--radius);border:1px solid var(--border);margin-bottom:16px;box-shadow:var(--shadow-sm)}
     .page-header-title{display:flex;align-items:center;gap:10px;font-size:1.05rem;font-weight:800;color:var(--navy-deep)}
@@ -95,96 +67,40 @@
     .perf-banner{background:var(--bg-soft);border:1px solid var(--border);border-radius:14px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
     .perf-badge{background:linear-gradient(135deg,#2563eb,#06b6d4);color:#fff;padding:5px 15px;border-radius:50px;font-weight:800;font-size:.9rem}
     .announce-banner{background:linear-gradient(135deg,rgba(245,158,11,.12),rgba(37,99,235,.08));border:1.5px solid rgba(245,158,11,.4);border-radius:15px;padding:14px 18px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-
-    .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
-    .cal-head{text-align:center;font-weight:800;font-size:.78rem;color:var(--text-muted);padding:6px 0}
+    .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}.cal-head{text-align:center;font-weight:800;font-size:.78rem;color:var(--text-muted);padding:6px 0}
     .cal-day{min-height:60px;border-radius:12px;border:1px solid var(--border);background:var(--bg-soft);padding:6px;display:flex;flex-direction:column;justify-content:space-between;font-size:.82rem;font-weight:800}
-    .cal-day.empty{background:transparent;border:none} .cal-day.present{background:rgba(16,185,129,.15);border-color:#34d399;color:#059669}
-    .cal-day.late{background:rgba(245,158,11,.16);border-color:#fbbf24;color:#d97706} .cal-day.leave{background:rgba(37,99,235,.15);border-color:#60a5fa;color:#2563eb}
-    .cal-day.off{background:rgba(100,116,139,.1);color:var(--text-muted)} .cal-tag{font-size:.66rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-
-    .bar-row{margin-bottom:12px} .bar-meta{display:flex;justify-content:space-between;font-size:.83rem;font-weight:700;margin-bottom:5px}
-    .bar-track{height:10px;background:var(--bg-soft);border-radius:50px;overflow:hidden;border:1px solid var(--border)}
-    .bar-fill{height:100%;border-radius:50px;background:linear-gradient(90deg,#2563eb,#06b6d4);transition:width .8s ease}
+    .cal-day.empty{background:transparent;border:none}.cal-day.present{background:rgba(16,185,129,.15);border-color:#34d399;color:#059669}.cal-day.late{background:rgba(245,158,11,.16);border-color:#fbbf24;color:#d97706}.cal-day.leave{background:rgba(37,99,235,.15);border-color:#60a5fa;color:#2563eb}.cal-day.off{background:rgba(100,116,139,.1);color:var(--text-muted)}.cal-tag{font-size:.66rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .bar-row{margin-bottom:12px}.bar-meta{display:flex;justify-content:space-between;font-size:.83rem;font-weight:700;margin-bottom:5px}.bar-track{height:10px;background:var(--bg-soft);border-radius:50px;overflow:hidden;border:1px solid var(--border)}.bar-fill{height:100%;border-radius:50px;background:linear-gradient(90deg,#2563eb,#06b6d4);transition:width .8s ease}
     .mvp-card{background:linear-gradient(135deg,#070d1f 0%,#1e3a8a 60%,#0891b2 100%);color:#fff;border:none;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
-
     .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:18px}
-    .kpi-card{background:var(--bg-card);border-radius:var(--radius);padding:16px;border:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:var(--shadow-sm);transition:var(--transition);cursor:pointer}
-    .kpi-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
-    .kpi-label{font-size:.8rem;color:var(--text-muted);font-weight:700;margin-bottom:3px} .kpi-value{font-size:1.25rem;font-weight:900;color:var(--navy-deep)}
+    .kpi-card{background:var(--bg-card);border-radius:var(--radius);padding:16px;border:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:var(--shadow-sm);transition:var(--transition);cursor:pointer}.kpi-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+    .kpi-label{font-size:.8rem;color:var(--text-muted);font-weight:700;margin-bottom:3px}.kpi-value{font-size:1.25rem;font-weight:900;color:var(--navy-deep)}
     .kpi-icon{width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.2rem;flex-shrink:0}
-    .g-blue{background:linear-gradient(135deg,#2563eb,#60a5fa)} .g-cyan{background:linear-gradient(135deg,#0891b2,#22d3ee)}
-    .g-emerald{background:linear-gradient(135deg,#059669,#34d399)} .g-amber{background:linear-gradient(135deg,#d97706,#fbbf24)}
-    .g-coral{background:linear-gradient(135deg,#e11d48,#fb7185)} .g-violet{background:linear-gradient(135deg,#6d28d9,#a78bfa)}
-
-    .dashboard-split{display:grid;grid-template-columns:2fr 1fr;gap:16px} .grid-half{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-    .donut-wrapper{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 0}
-    .donut-container{position:relative;width:175px;height:175px} .donut-svg{transform:rotate(-90deg);width:100%;height:100%}
-    .donut-bg{fill:none;stroke:var(--border);stroke-width:17} .donut-progress{fill:none;stroke:url(#donutGrad);stroke-width:17;stroke-linecap:round;stroke-dasharray:502.65;stroke-dashoffset:0;transition:stroke-dashoffset 1s ease}
-    .donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-    .donut-center strong{font-size:1.6rem;font-weight:900;color:var(--primary)} .donut-center span{font-size:.8rem;color:var(--text-muted);font-weight:600}
-
+    .g-blue{background:linear-gradient(135deg,#2563eb,#60a5fa)}.g-cyan{background:linear-gradient(135deg,#0891b2,#22d3ee)}.g-emerald{background:linear-gradient(135deg,#059669,#34d399)}.g-amber{background:linear-gradient(135deg,#d97706,#fbbf24)}.g-coral{background:linear-gradient(135deg,#e11d48,#fb7185)}.g-violet{background:linear-gradient(135deg,#6d28d9,#a78bfa)}
+    .dashboard-split{display:grid;grid-template-columns:2fr 1fr;gap:16px}.grid-half{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .donut-wrapper{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 0}.donut-container{position:relative;width:175px;height:175px}.donut-svg{transform:rotate(-90deg);width:100%;height:100%}.donut-bg{fill:none;stroke:var(--border);stroke-width:17}.donut-progress{fill:none;stroke:url(#donutGrad);stroke-width:17;stroke-linecap:round;stroke-dasharray:502.65;stroke-dashoffset:0;transition:stroke-dashoffset 1s ease}.donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.donut-center strong{font-size:1.6rem;font-weight:900;color:var(--primary)}.donut-center span{font-size:.8rem;color:var(--text-muted);font-weight:600}
     .table-responsive{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px;width:100%}
-    table{width:100%;border-collapse:collapse;min-width:620px}
-    th{background:var(--bg-soft);color:var(--text-muted);font-weight:800;font-size:.8rem;padding:12px 14px;text-align:right;border-bottom:2px solid var(--border);white-space:nowrap}
-    td{padding:12px 14px;border-bottom:1px solid var(--border);font-size:.85rem;vertical-align:middle} tbody tr:hover{background:var(--bg-soft)}
-
-    .badge{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:50px;font-size:.74rem;font-weight:800;white-space:nowrap}
-    .b-success{background:#d1fae5;color:#047857;border:1px solid #6ee7b7} .b-warning{background:#fef3c7;color:#b45309;border:1px solid #fcd34d}
-    .b-danger{background:#ffe4e6;color:#be123c;border:1px solid #fda4af} .b-info{background:#e0f2fe;color:#0369a1;border:1px solid #7dd3fc} .b-neutral{background:#f1f5f9;color:#475569;border:1px solid #cbd5e1}
-
-    .filters-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:16px}
-    .form-control{padding:9px 12px;border-radius:11px;border:1.5px solid var(--border);background:var(--bg-card);font-size:.85rem;color:var(--text-main);outline:none}
-    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px} .gps-actions{display:flex;gap:10px;flex-wrap:wrap}
-
-    .modal-overlay{position:fixed;inset:0;background:rgba(7,13,31,.68);backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;z-index:3000;padding:14px}
-    .modal-overlay.open{display:flex}
-    .modal-box{background:var(--bg-card);color:var(--text-main);width:100%;max-width:520px;border-radius:20px;padding:22px;box-shadow:0 30px 60px rgba(0,0,0,.35);border:1px solid var(--border);max-height:90vh;overflow-y:auto}
-    .modal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--border)}
-    .form-group{margin-bottom:12px} .form-group label{display:block;font-size:.83rem;font-weight:700;margin-bottom:5px} .form-group .form-control{width:100%}
-
-    .notif-card{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-bottom:10px;display:flex;align-items:flex-start;gap:12px}
-    .notif-icon{width:38px;height:38px;border-radius:11px;background:var(--bg-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-    .toast{position:fixed;bottom:20px;left:16px;right:16px;max-width:420px;margin:0 auto;text-align:center;z-index:6000;background:linear-gradient(135deg,#070d1f,#2563eb);color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;font-size:.88rem;box-shadow:0 12px 28px rgba(7,13,31,.35);transform:translateY(140px);opacity:0;transition:var(--transition)}
-    .toast.show{transform:translateY(0);opacity:1}
-
-    /* كشف الراتب للطباعة PDF */
+    table{width:100%;border-collapse:collapse;min-width:620px}th{background:var(--bg-soft);color:var(--text-muted);font-weight:800;font-size:.8rem;padding:12px 14px;text-align:right;border-bottom:2px solid var(--border);white-space:nowrap}td{padding:12px 14px;border-bottom:1px solid var(--border);font-size:.85rem;vertical-align:middle}tbody tr:hover{background:var(--bg-soft)}
+    .badge{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:50px;font-size:.74rem;font-weight:800;white-space:nowrap}.b-success{background:#d1fae5;color:#047857;border:1px solid #6ee7b7}.b-warning{background:#fef3c7;color:#b45309;border:1px solid #fcd34d}.b-danger{background:#ffe4e6;color:#be123c;border:1px solid #fda4af}.b-info{background:#e0f2fe;color:#0369a1;border:1px solid #7dd3fc}.b-neutral{background:#f1f5f9;color:#475569;border:1px solid #cbd5e1}
+    .filters-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:16px}.form-control{padding:9px 12px;border-radius:11px;border:1.5px solid var(--border);background:var(--bg-card);font-size:.85rem;color:var(--text-main);outline:none}.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.gps-actions{display:flex;gap:10px;flex-wrap:wrap}
+    .modal-overlay{position:fixed;inset:0;background:rgba(7,13,31,.68);backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;z-index:3000;padding:14px}.modal-overlay.open{display:flex}.modal-box{background:var(--bg-card);color:var(--text-main);width:100%;max-width:520px;border-radius:20px;padding:22px;box-shadow:0 30px 60px rgba(0,0,0,.35);border:1px solid var(--border);max-height:90vh;overflow-y:auto}.modal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--border)}.form-group{margin-bottom:12px}.form-group label{display:block;font-size:.83rem;font-weight:700;margin-bottom:5px}.form-group .form-control{width:100%}
+    .notif-card{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-bottom:10px;display:flex;align-items:flex-start;gap:12px}.notif-icon{width:38px;height:38px;border-radius:11px;background:var(--bg-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .toast{position:fixed;bottom:20px;left:16px;right:16px;max-width:420px;margin:0 auto;text-align:center;z-index:6000;background:linear-gradient(135deg,#070d1f,#2563eb);color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;font-size:.88rem;box-shadow:0 12px 28px rgba(7,13,31,.35);transform:translateY(140px);opacity:0;transition:var(--transition)}.toast.show{transform:translateY(0);opacity:1}
     .payslip-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--border);font-size:.9rem}
-    @media print {
-      body * { visibility: hidden !important; }
-      #payslipModal, #payslipModal * { visibility: visible !important; }
-      #payslipModal { position: absolute !important; inset: 0 !important; background: #fff !important; display: block !important; }
-      #payslipModal .modal-box { box-shadow: none !important; border: 1px solid #ccc !important; max-width: 100% !important; color: #000 !important; background: #fff !important; }
-      .no-print { display: none !important; }
-    }
-
+    @media print{body *{visibility:hidden!important}#payslipModal,#payslipModal *{visibility:visible!important}#payslipModal{position:absolute!important;inset:0!important;background:#fff!important;display:block!important}#payslipModal .modal-box{box-shadow:none!important;border:1px solid #ccc!important;max-width:100%!important;color:#000!important;background:#fff!important}.no-print{display:none!important}}
     @media (max-width:992px){.dashboard-split,.grid-half,.grid-2{grid-template-columns:1fr}.sidebar{transform:translateX(100%)}.sidebar.mobile-open{transform:translateX(0)}.main-content{margin-right:0;padding:calc(78px + env(safe-area-inset-top)) 12px calc(24px + env(safe-area-inset-bottom))}.topbar-title-text,.user-info-text{display:none}}
-    @media (max-width:600px){
-      .topbar{padding-inline:10px}.brand-pill{padding:4px 9px;font-size:.9rem}.role-pill{display:none}.user-chip{padding:3px;border:none;background:transparent}.logout-btn{padding:6px 10px;font-size:.76rem}.menu-btn{width:35px;height:35px}
-      .card{padding:14px;border-radius:15px;margin-bottom:12px}.page-header-bar{padding:12px 14px;border-radius:15px;margin-bottom:12px}
-      .kpi-grid{grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}.kpi-card{padding:12px;border-radius:14px}.kpi-card:last-child:nth-child(odd){grid-column:span 2}
-      .kpi-label{font-size:.74rem}.kpi-value{font-size:1.05rem}.kpi-icon{width:36px;height:36px;font-size:1rem}
-      .gps-actions{width:100%}.gps-actions .btn-anim{flex:1;padding:11px 10px;font-size:.85rem}
-      .filters-bar,.mgr-hero-actions{width:100%}.filters-bar .form-control{flex:1 1 100%;width:100%}.mgr-hero-actions .btn-anim,.mgr-hero-actions .form-control{flex:1 1 calc(50% - 6px)}
-      .cal-grid{gap:4px}.cal-day{min-height:48px;padding:4px;font-size:.72rem}.login-card{padding:24px 18px}.modal-box{padding:18px}
-    }
+    @media (max-width:600px){.topbar{padding-inline:10px}.brand-pill{padding:4px 9px;font-size:.9rem}.role-pill{display:none}.user-chip{padding:3px;border:none;background:transparent}.logout-btn{padding:6px 10px;font-size:.76rem}.menu-btn{width:35px;height:35px}.card{padding:14px;border-radius:15px;margin-bottom:12px}.page-header-bar{padding:12px 14px;border-radius:15px;margin-bottom:12px}.kpi-grid{grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}.kpi-card{padding:12px;border-radius:14px}.kpi-card:last-child:nth-child(odd){grid-column:span 2}.kpi-label{font-size:.74rem}.kpi-value{font-size:1.05rem}.kpi-icon{width:36px;height:36px;font-size:1rem}.gps-actions{width:100%}.gps-actions .btn-anim{flex:1;padding:11px 10px;font-size:.85rem}.filters-bar,.mgr-hero-actions{width:100%}.filters-bar .form-control{flex:1 1 100%;width:100%}.mgr-hero-actions .btn-anim,.mgr-hero-actions .form-control{flex:1 1 calc(50% - 6px)}.cal-grid{gap:4px}.cal-day{min-height:48px;padding:4px;font-size:.72rem}.login-card{padding:24px 18px}.modal-box{padding:18px}}
   </style>
 </head>
 <body>
   <div id="offlineBanner">⚠️ انقطع الاتصال بالإنترنت! لن تُحفظ البصمات أو الطلبات حتى يعود الاتصال.</div>
 
-  <!-- 1. تسجيل الدخول -->
   <section id="loginView">
     <div class="aurora-orb orb-1"></div><div class="aurora-orb orb-2"></div>
     <div class="login-card">
       <div class="login-brand">
         <div class="login-brand-icon">
-          <svg class="madar-logo-svg" width="48" height="48" viewBox="0 0 64 64" fill="none">
-            <defs><linearGradient id="madarGradLogin" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#38bdf8"/><stop offset="50%" stop-color="#06b6d4"/><stop offset="100%" stop-color="#818cf8"/></linearGradient></defs>
-            <g class="orbit-cw"><circle cx="32" cy="32" r="26" stroke="url(#madarGradLogin)" stroke-width="2.2" stroke-dasharray="18 8"/><circle cx="58" cy="32" r="3.6" fill="#38bdf8"/></g>
-            <g class="orbit-ccw"><circle cx="32" cy="32" r="17" stroke="#a78bfa" stroke-width="2" stroke-dasharray="12 6"/><circle cx="15" cy="32" r="2.8" fill="#22d3ee"/></g>
-            <circle class="orbit-core" cx="32" cy="32" r="7.5" fill="url(#madarGradLogin)"/>
-          </svg>
+          <svg class="madar-logo-svg" width="48" height="48" viewBox="0 0 64 64" fill="none"><defs><linearGradient id="madarGradLogin" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#38bdf8"/><stop offset="50%" stop-color="#06b6d4"/><stop offset="100%" stop-color="#818cf8"/></linearGradient></defs><g class="orbit-cw"><circle cx="32" cy="32" r="26" stroke="url(#madarGradLogin)" stroke-width="2.2" stroke-dasharray="18 8"/><circle cx="58" cy="32" r="3.6" fill="#38bdf8"/></g><g class="orbit-ccw"><circle cx="32" cy="32" r="17" stroke="#a78bfa" stroke-width="2" stroke-dasharray="12 6"/><circle cx="15" cy="32" r="2.8" fill="#22d3ee"/></g><circle class="orbit-core" cx="32" cy="32" r="7.5" fill="url(#madarGradLogin)"/></svg>
         </div>
         <h1>Madar net</h1><p style="font-size:.86rem;color:#64748b;font-weight:600">نظام إدارة الموارد البشرية</p>
       </div>
@@ -197,7 +113,6 @@
     </div>
   </section>
 
-  <!-- 2. واجهة النظام -->
   <div id="appView">
     <header class="topbar">
       <div class="topbar-right">
@@ -220,7 +135,6 @@
     <aside class="sidebar" id="sidebar"></aside>
 
     <main class="main-content" id="mainContent">
-      <!-- رئيسية الموظف -->
       <section class="page-view" id="page-emp-home">
         <div id="empAnnounceBox"></div>
         <div class="card">
@@ -229,50 +143,41 @@
             <div class="gps-actions"><button class="btn-anim btn-approve" onclick="recordFingerprint('in')">📍 بصمة الدخول</button><button class="btn-anim btn-reject" onclick="recordFingerprint('out')">👋 بصمة الخروج</button></div>
           </div>
           <div class="perf-banner">
-            <div style="font-weight:700;font-size:.85rem;color:var(--primary)">✨ الأداء (شفت <strong id="empShiftTypeLabel">صباحي</strong>: <strong id="empShiftLabel">08:30 - 16:00</strong>):</div>
+            <div style="font-weight:700;font-size:.83rem;color:var(--primary)">✨ شفت <strong id="empShiftTypeLabel">صباحي</strong> (<strong id="empShiftLabel">08:30 - 16:00</strong>) • الدورة: <strong id="empCycleLabel">-</strong></div>
             <div class="perf-badge" id="empPerfValue">100 %</div>
           </div>
         </div>
         <div class="kpi-grid">
-          <div class="kpi-card" onclick="navigateTo('emp-leaves')"><div><div class="kpi-label">رصيد الإجازات الشهري</div><div class="kpi-value" id="empLeaveBal">2 يوم</div></div><div class="kpi-icon g-blue">📅</div></div>
-          <div class="kpi-card" onclick="navigateTo('emp-leaves')"><div><div class="kpi-label">الزمنيات المتبقية</div><div class="kpi-value" id="empTimeBal">6 ساعات</div></div><div class="kpi-icon g-cyan">⏰</div></div>
-          <div class="kpi-card" onclick="navigateTo('emp-fingerprints')"><div><div class="kpi-label">تأخير + خروج مبكر</div><div class="kpi-value" id="empLateTotal">0 دقيقة</div></div><div class="kpi-icon g-amber">⏱️</div></div>
+          <div class="kpi-card" onclick="navigateTo('emp-leaves')"><div><div class="kpi-label">إجازات الدورة (تتجدد 25)</div><div class="kpi-value" id="empLeaveBal">2 يوم</div></div><div class="kpi-icon g-blue">📅</div></div>
+          <div class="kpi-card" onclick="navigateTo('emp-leaves')"><div><div class="kpi-label">زمنيات الدورة (تتجدد 25)</div><div class="kpi-value" id="empTimeBal">6 ساعات</div></div><div class="kpi-icon g-cyan">⏰</div></div>
+          <div class="kpi-card" onclick="navigateTo('emp-fingerprints')"><div><div class="kpi-label">تأخير + مبكر (الدورة)</div><div class="kpi-value" id="empLateTotal">0 دقيقة</div></div><div class="kpi-icon g-amber">⏱️</div></div>
           <div class="kpi-card" onclick="navigateTo('emp-payroll')"><div><div class="kpi-label">الراتب الصافي المتوقع</div><div class="kpi-value" id="empNetSalaryCard">0</div></div><div class="kpi-icon g-emerald">💵</div></div>
           <div class="kpi-card" onclick="navigateTo('emp-overtime')"><div><div class="kpi-label">الساعات التعويضية</div><div class="kpi-value" id="empCompHours">0 ساعة</div></div><div class="kpi-icon g-violet">⚡</div></div>
         </div>
         <div class="dashboard-split">
           <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h3 style="color:var(--primary);font-size:1rem">أحدث البصمات</h3><button class="btn-outline" onclick="navigateTo('emp-fingerprints')">السجل ←</button></div><div class="table-responsive"><table style="min-width:100%"><thead><tr><th>التاريخ</th><th>الدخول</th><th>الخروج</th><th>تأخير / مبكر</th></tr></thead><tbody id="empHomeAttBody"></tbody></table></div></div>
-          <div class="card"><h3 style="color:var(--primary);font-size:1rem">الدقائق المتاحة المتبقية</h3><small style="color:var(--text-muted)" id="empAllowedMinsLabel">100 دقيقة للشهر (تأخير + خروج مبكر)</small><div class="donut-wrapper"><div class="donut-container"><svg class="donut-svg" viewBox="0 0 180 180"><defs><linearGradient id="donutGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs><circle class="donut-bg" cx="90" cy="90" r="80"/><circle class="donut-progress" id="donutCircle" cx="90" cy="90" r="80"/></svg><div class="donut-center"><strong id="empRemainMins">100</strong><span>دقيقة متبقية</span></div></div></div></div>
+          <div class="card"><h3 style="color:var(--primary);font-size:1rem">الدقائق المتاحة للدورة</h3><small style="color:var(--text-muted)" id="empAllowedMinsLabel">100 دقيقة (تتجدد يوم 25)</small><div class="donut-wrapper"><div class="donut-container"><svg class="donut-svg" viewBox="0 0 180 180"><defs><linearGradient id="donutGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs><circle class="donut-bg" cx="90" cy="90" r="80"/><circle class="donut-progress" id="donutCircle" cx="90" cy="90" r="80"/></svg><div class="donut-center"><strong id="empRemainMins">100</strong><span>دقيقة متبقية</span></div></div></div></div>
         </div>
         <div class="card"><h3 style="color:var(--primary);font-size:1rem;margin-bottom:12px">📊 أرشيف تقييم الأشهر السابقة</h3><div id="perfArchiveBox"></div></div>
       </section>
 
-      <!-- المهام (الموظف) -->
       <section class="page-view" id="page-emp-tasks"><div class="page-header-bar"><div class="page-header-title"><div class="title-icon">📋</div><span>مهامي اليومية</span></div></div><div class="card"><div class="table-responsive"><table><thead><tr><th>المهمة</th><th>التفاصيل</th><th>الأولوية</th><th>الموعد</th><th>الحالة</th><th>تحديث الحالة</th></tr></thead><tbody id="empTasksBody"></tbody></table></div></div></section>
-
-      <!-- كشف الراتب (الموظف) -->
-      <section class="page-view" id="page-emp-payroll">
-        <div class="page-header-bar"><div class="page-header-title"><div class="title-icon">💵</div><span>كشف راتبي الشهري</span></div><div class="filters-bar" style="margin:0"><input type="month" class="form-control" id="empPayMonth" onchange="renderEmpPayroll()"><button class="btn-anim" onclick="openPayslip(currentUser.uid)">🖨️ طباعة / PDF</button></div></div>
-        <div class="card" id="empPayrollSummary"></div>
-      </section>
-
-      <!-- السلف والعهدة (الموظف) -->
-      <section class="page-view" id="page-emp-loans"><div class="page-header-bar"><div class="page-header-title"><div class="title-icon">💳</div><span>السُلف المالية وعُهدة الأجهزة</span></div><button class="btn-anim" onclick="openModal('loanModal')"><span>+ طلب سلفة</span></button></div><div class="card"><h3 style="color:var(--primary);margin-bottom:10px;font-size:1rem">💳 طلبات السلف</h3><div class="table-responsive"><table><thead><tr><th>المبلغ</th><th>الشهر</th><th>السبب</th><th>الحالة</th><th>إلغاء</th></tr></thead><tbody id="empLoansBody"></tbody></table></div></div><div class="card"><h3 style="color:var(--primary);margin-bottom:10px;font-size:1rem">🛠️ الأجهزة والمعدات التي بعهدتي</h3><div class="table-responsive"><table><thead><tr><th>الجهاز / المعدة</th><th>الرقم التسلسلي / الملاحظة</th><th>تاريخ التسليم</th><th>الحالة</th></tr></thead><tbody id="empAssetsBody"></tbody></table></div></div></section>
-
-      <section class="page-view" id="page-emp-calendar"><div class="page-header-bar"><div class="page-header-title"><div class="title-icon">📆</div><span>تقويم الدوام الشهري</span></div><input type="month" class="form-control" id="calMonthPicker" onchange="renderCalendar()"></div><div class="card"><div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;font-size:.78rem;font-weight:700"><span class="badge b-success">🟢 حاضر</span><span class="badge b-warning">🟡 تأخير/مبكر</span><span class="badge b-info">🔵 إجازة</span><span class="badge b-neutral">⚪ عطلتك</span></div><div class="cal-grid" id="calendarGrid"></div></div></section>
-      <section class="page-view" id="page-emp-hr-requests"><div class="page-header-bar"><div class="page-header-title"><div class="title-icon">✉️</div><span>الطلبات الإدارية والمقترحات</span></div><button class="btn-anim" onclick="openModal('hrRequestModal')"><span>+ طلب جديد</span></button></div><div class="card"><div class="table-responsive"><table><thead><tr><th>النوع</th><th>التفاصيل</th><th>الخصوصية</th><th>الحالة</th><th>رد الإدارة</th><th>إلغاء</th></tr></thead><tbody id="empHrReqBody"></tbody></table></div></div></section>
-      <section class="page-view" id="page-emp-fingerprints"><div class="page-header-bar"><div class="page-header-title"><div class="title-icon">👆</div><span>سجل بصماتي</span></div><div class="filters-bar" style="margin:0"><input type="month" class="form-control" id="empAttMonthFilter" onchange="renderAll()"><button class="btn-outline" onclick="document.getElementById('empAttMonthFilter').value='';renderAll()">الكل</button><button class="btn-anim btn-approve" onclick="recordFingerprint('in')">📍 دخول</button><button class="btn-anim btn-reject" onclick="recordFingerprint('out')">👋 خروج</button></div></div><div class="card"><div class="table-responsive"><table><thead><tr><th>التاريخ</th><th>الدخول</th><th>الخروج</th><th>تأخير</th><th>خروج مبكر</th><th>الموقع</th></tr></thead><tbody id="empAttBody"></tbody></table></div></div></section>
-      <section class="page-view" id="page-emp-leaves"><div class="page-header-bar"><div class="page-header-title"><div class="title-icon">📅</div><span>الأجازات</span></div><button class="btn-anim" onclick="openModal('leaveModal')"><span>+ إضافة إجازة</span></button></div><div class="card"><div class="filters-bar"><select class="form-control" id="empLeaveStatusFilter" onchange="renderEmpLeaves()"><option value="all">الحالة: الكل</option><option value="معلقة">معلقة</option><option value="مقبولة">مقبولة</option><option value="مرفوضة">مرفوضة</option></select><select class="form-control" id="empLeaveTypeFilter" onchange="renderEmpLeaves()"><option value="all">نوع الإجازة: الكل</option></select></div><div class="table-responsive"><table><thead><tr><th>الموظف</th><th>القسم</th><th>نوع الإجازة</th><th>المدة</th><th>التاريخ</th><th>الحالة</th><th>ملاحظة المدير</th><th>إلغاء</th></tr></thead><tbody id="empLeavesBody"></tbody></table></div></div></section>
-      <section class="page-view" id="page-emp-online"><div class="page-header-bar"><div class="page-header-title"><div class="title-icon">💻</div><span>الدوام الأونلاين</span></div><button class="btn-anim" onclick="openModal('onlineModal')"><span>+ طلب جديد</span></button></div><div class="card"><div class="table-responsive"><table><thead><tr><th>الموظف</th><th>من</th><th>إلى</th><th>السبب</th><th>ملاحظة</th><th>الحالة</th></tr></thead><tbody id="empOnlineBody"></tbody></table></div></div></section>
+      <section class="page-view" id="page-emp-payroll"><div class="page-header-bar"><div class="page-header-title"><div class="title-icon">💵</div><span>كشف راتبي الشهري</span></div><div class="filters-bar" style="margin:0"><input type="month" class="form-control" id="empPayMonth" onchange="renderEmpPayroll()"><button class="btn-anim" onclick="openPayslip(currentUser.uid)">🖨️ طباعة / PDF</button></div></div><div class="card" id="empPayrollSummary"></div></section>
+      <section class="page-view" id="page-emp-loans"><div class="page-header-bar"><div class="page-header-title"><div class="title-icon">💳</div><span>السُلف وعُهدة الأجهزة</span></div><button class="btn-anim" onclick="openModal('loanModal')">+ طلب سلفة</button></div><div class="card"><h3 style="color:var(--primary);margin-bottom:10px;font-size:1rem">💳 السُلف المالية</h3><div class="table-responsive"><table><thead><tr><th>المبلغ</th><th>الشهر</th><th>السبب</th><th>الحالة</th><th>إلغاء</th></tr></thead><tbody id="empLoansBody"></tbody></table></div></div><div class="card"><h3 style="color:var(--primary);margin-bottom:10px;font-size:1rem">🛠️ الأجهزة بعهدتي</h3><div class="table-responsive"><table><thead><tr><th>الجهاز</th><th>التفاصيل</th><th>التاريخ</th><th>الحالة</th></tr></thead><tbody id="empAssetsBody"></tbody></table></div></div></section>
+      <section class="page-view" id="page-emp-calendar"><div class="page-header-bar"><div class="page-header-title"><div class="title-icon">📆</div><span>تقويم الدوام</span></div><input type="month" class="form-control" id="calMonthPicker" onchange="renderCalendar()"></div><div class="card"><div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;font-size:.78rem;font-weight:700"><span class="badge b-success">🟢 حاضر</span><span class="badge b-warning">🟡 تأخير/مبكر</span><span class="badge b-info">🔵 إجازة</span><span class="badge b-neutral">⚪ عطلتك</span></div><div class="cal-grid" id="calendarGrid"></div></div></section>
+      <section class="page-view" id="page-emp-hr-requests"><div class="page-header-bar"><div class="page-header-title"><div class="title-icon">✉️</div><span>الطلبات الإدارية والمقترحات</span></div><button class="btn-anim" onclick="openModal('hrRequestModal')">+ طلب جديد</button></div><div class="card"><div class="table-responsive"><table><thead><tr><th>النوع</th><th>التفاصيل</th><th>الخصوصية</th><th>الحالة</th><th>الرد</th><th>إلغاء</th></tr></thead><tbody id="empHrReqBody"></tbody></table></div></div></section>
+      <section class="page-view" id="page-emp-fingerprints"><div class="page-header-bar"><div class="page-header-title"><div class="title-icon">👆</div><span>بصماتي</span></div><div class="filters-bar" style="margin:0"><input type="month" class="form-control" id="empAttMonthFilter" onchange="renderAll()"><button class="btn-outline" onclick="document.getElementById('empAttMonthFilter').value='';renderAll()">الكل</button><button class="btn-anim btn-approve" onclick="recordFingerprint('in')">📍 دخول</button><button class="btn-anim btn-reject" onclick="recordFingerprint('out')">👋 خروج</button></div></div><div class="card"><div class="table-responsive"><table><thead><tr><th>التاريخ</th><th>الدخول</th><th>الخروج</th><th>تأخير</th><th>مبكر</th><th>الموقع</th></tr></thead><tbody id="empAttBody"></tbody></table></div></div></section>
+      <section class="page-view" id="page-emp-leaves"><div class="page-header-bar"><div class="page-header-title"><div class="title-icon">📅</div><span>الأجازات</span></div><button class="btn-anim" onclick="openModal('leaveModal')">+ إضافة إجازة</button></div><div class="card"><div class="filters-bar"><select class="form-control" id="empLeaveStatusFilter" onchange="renderEmpLeaves()"><option value="all">الكل</option><option value="معلقة">معلقة</option><option value="مقبولة">مقبولة</option><option value="مرفوضة">مرفوضة</option></select><select class="form-control" id="empLeaveTypeFilter" onchange="renderEmpLeaves()"><option value="all">كل الأنواع</option></select></div><div class="table-responsive"><table><thead><tr><th>الموظف</th><th>القسم</th><th>النوع</th><th>المدة</th><th>التاريخ</th><th>الحالة</th><th>ملاحظة</th><th>إلغاء</th></tr></thead><tbody id="empLeavesBody"></tbody></table></div></div></section>
+      <section class="page-view" id="page-emp-online"><div class="page-header-bar"><div class="page-header-title"><div class="title-icon">💻</div><span>الدوام الأونلاين</span></div><button class="btn-anim" onclick="openModal('onlineModal')">+ طلب جديد</button></div><div class="card"><div class="table-responsive"><table><thead><tr><th>الموظف</th><th>من</th><th>إلى</th><th>السبب</th><th>ملاحظة</th><th>الحالة</th></tr></thead><tbody id="empOnlineBody"></tbody></table></div></div></section>
       <section class="page-view" id="page-emp-bonuses"><div class="page-header-bar"><div class="page-header-title"><div class="title-icon">🎁</div><span>المكافئات</span></div><div class="perf-badge" id="empBonusTotal">0 د.ع</div></div><div class="card"><div class="table-responsive"><table><thead><tr><th>الموظف</th><th>النوع</th><th>الحالة</th><th>المبلغ</th><th>الوصف</th><th>بواسطة</th></tr></thead><tbody id="empBonusesBody"></tbody></table></div></div></section>
-      <section class="page-view" id="page-emp-warnings"><div class="page-header-bar"><div class="page-header-title"><div class="title-icon">⚠️</div><span>الأنذارات والخصومات</span></div></div><div class="card"><div class="table-responsive"><table><thead><tr><th>الموظف</th><th>النوع</th><th>المبلغ</th><th>السبب</th><th>التاريخ</th></tr></thead><tbody id="empWarningsBody"></tbody></table></div></div></section>
-      <section class="page-view" id="page-emp-overtime"><div class="page-header-bar"><div class="page-header-title"><div class="title-icon">⏱️</div><span>الساعات الإضافية</span></div><button class="btn-anim" onclick="openModal('overtimeModal')"><span>+ طلب ساعات</span></button></div><div class="card"><div class="table-responsive"><table><thead><tr><th>الموظف</th><th>التاريخ</th><th>الساعات</th><th>السبب</th><th>الحالة</th><th>ملاحظة</th><th>إلغاء</th></tr></thead><tbody id="empOvertimeBody"></tbody></table></div></div></section>
+      <section class="page-view" id="page-emp-warnings"><div class="page-header-bar"><div class="page-header-title"><div class="title-icon">⚠️</div><span>الخصومات والإنذارات</span></div></div><div class="card"><div class="table-responsive"><table><thead><tr><th>الموظف</th><th>النوع</th><th>المبلغ</th><th>السبب</th><th>التاريخ</th></tr></thead><tbody id="empWarningsBody"></tbody></table></div></div></section>
+      <section class="page-view" id="page-emp-overtime"><div class="page-header-bar"><div class="page-header-title"><div class="title-icon">⏱️</div><span>الساعات الإضافية</span></div><button class="btn-anim" onclick="openModal('overtimeModal')">+ طلب ساعات</button></div><div class="card"><div class="table-responsive"><table><thead><tr><th>الموظف</th><th>التاريخ</th><th>الساعات</th><th>السبب</th><th>الحالة</th><th>ملاحظة</th><th>إلغاء</th></tr></thead><tbody id="empOvertimeBody"></tbody></table></div></div></section>
       <section class="page-view" id="page-profile"><div class="page-header-bar"><div class="page-header-title"><div class="title-icon">👤</div><span>ملفي الشخصي</span></div></div><div class="dashboard-split"><div class="card"><h3 style="color:var(--primary);margin-bottom:12px">البيانات الوظيفية</h3><div style="display:grid;gap:9px;font-size:.9rem"><div><strong>الاسم:</strong> <span id="profName">-</span></div><div><strong>البريد:</strong> <span id="profEmail">-</span></div><div><strong>القسم:</strong> <span id="profDept">-</span></div><div><strong>الشفت والعطلة:</strong> <span id="profShift">-</span></div><div><strong>الراتب الأساسي:</strong> <span id="profSalary">-</span></div></div></div><div class="card"><h3 style="color:var(--primary);margin-bottom:12px">🔐 تغيير كلمة المرور</h3><form onsubmit="changeMyPassword(event)"><div class="form-group"><label>كلمة المرور الجديدة</label><input type="password" class="form-control" id="newPass1" minlength="6" required></div><div class="form-group"><label>تأكيد كلمة المرور</label><input type="password" class="form-control" id="newPass2" minlength="6" required></div><button type="submit" class="btn-anim" style="width:100%">حفظ ✓</button></form></div></div></section>
 
       <!-- صفحات المدير -->
       <section class="page-view" id="page-mgr-home">
         <div class="page-header-bar" style="background:linear-gradient(135deg,#070d1f,#1d4ed8,#0891b2);color:#fff;border:none">
-          <div><h2 style="font-size:1.15rem;font-weight:900">لوحة المدير — Madar net 🛡️</h2></div>
+          <div><h2 style="font-size:1.15rem;font-weight:900">لوحة المدير — Madar net 🛡️</h2><small style="opacity:.85" id="mgrCycleLabel">التجديد التلقائي يوم 25</small></div>
           <div class="mgr-hero-actions" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
             <button class="btn-anim" onclick="openModal('addEmployeeModal')">+ موظف</button>
             <button class="btn-anim" style="background:linear-gradient(135deg,#d97706,#f59e0b)" onclick="openModal('announceModal')">📢 تعميم</button>
@@ -289,33 +194,18 @@
           <div class="kpi-card" onclick="navigateTo('mgr-overtime')"><div><div class="kpi-label">إضافي معلق</div><div class="kpi-value" id="kpiPendingOvertime">0</div></div><div class="kpi-icon g-violet">⏱️</div></div>
           <div class="kpi-card" onclick="navigateTo('mgr-attendance')"><div><div class="kpi-label">حاضرون اليوم</div><div class="kpi-value" id="kpiPresentToday">0</div></div><div class="kpi-icon g-emerald">👆</div></div>
         </div>
-        <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h3 style="color:var(--navy-deep);font-size:1rem">⚡ أحدث طلبات الإجازات المعلقة</h3><button class="btn-outline" onclick="navigateTo('mgr-leaves')">الكل ←</button></div><div class="table-responsive"><table><thead><tr><th>الموظف</th><th>القسم</th><th>نوع الإجازة</th><th>المدة</th><th>التاريخ</th><th>الإجراء</th></tr></thead><tbody id="mgrQuickLeavesBody"></tbody></table></div></div>
+        <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h3 style="color:var(--navy-deep);font-size:1rem">⚡ أحدث طلبات الإجازات المعلقة</h3><button class="btn-outline" onclick="navigateTo('mgr-leaves')">الكل ←</button></div><div class="table-responsive"><table><thead><tr><th>الموظف</th><th>القسم</th><th>النوع</th><th>المدة</th><th>التاريخ</th><th>الإجراء</th></tr></thead><tbody id="mgrQuickLeavesBody"></tbody></table></div></div>
       </section>
 
-      <!-- الرواتب والمحاسبة (المدير) -->
-      <section class="page-view" id="page-mgr-payroll">
-        <div class="page-header-bar"><div class="page-header-title"><div class="title-icon">💵</div><span>الرواتب الشهرية وكشوف الحساب</span></div><div class="filters-bar" style="margin:0"><input type="month" class="form-control" id="mgrPayMonth" onchange="renderMgrPayroll()"><button class="btn-anim btn-excel" onclick="exportExcelReport()">📊 تصدير Excel</button></div></div>
-        <div class="card"><div class="table-responsive"><table><thead><tr><th>الموظف</th><th>الراتب الأساسي</th><th>مكافآت وإضافي</th><th>خصومات وسلف</th><th>الصافي</th><th>كشف PDF</th></tr></thead><tbody id="mgrPayrollBody"></tbody></table></div></div>
-      </section>
-
-      <!-- السلف والعهدة (المدير) -->
-      <section class="page-view" id="page-mgr-loans">
-        <div class="page-header-bar"><div class="page-header-title"><div class="title-icon">💳</div><span>إدارة السُلف وعُهدة الأجهزة</span></div><button class="btn-anim" onclick="openModal('assetModal')"><span>+ تسليم عُهدة جهاز</span></button></div>
-        <div class="card"><h3 style="color:var(--primary);margin-bottom:10px;font-size:1rem">💳 طلبات السُلف المالية</h3><div class="table-responsive"><table><thead><tr><th>الموظف</th><th>المبلغ</th><th>الشهر</th><th>السبب</th><th>الحالة</th><th>الإجراء</th></tr></thead><tbody id="mgrLoansBody"></tbody></table></div></div>
-        <div class="card"><h3 style="color:var(--primary);margin-bottom:10px;font-size:1rem">🛠️ سجل العُهدة والأجهزة</h3><div class="table-responsive"><table><thead><tr><th>الموظف</th><th>الجهاز</th><th>الملاحظات / السيريال</th><th>التاريخ</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="mgrAssetsBody"></tbody></table></div></div>
-      </section>
-
-      <!-- المهام (المدير) -->
-      <section class="page-view" id="page-mgr-tasks"><div class="page-header-bar"><div class="page-header-title"><div class="title-icon">📋</div><span>إدارة المهام اليومية</span></div><button class="btn-anim" onclick="openModal('taskModal')"><span>+ إسناد مهمة</span></button></div><div class="card"><div class="table-responsive"><table><thead><tr><th>الموظف</th><th>المهمة</th><th>الأولوية</th><th>الموعد</th><th>الحالة</th><th>حذف</th></tr></thead><tbody id="mgrTasksBody"></tbody></table></div></div></section>
-
-      <!-- سجل الرقابة Audit Log -->
-      <section class="page-view" id="page-mgr-audit"><div class="page-header-bar"><div class="page-header-title"><div class="title-icon">🛡️</div><span>سجل الرقابة والحركات الإدارية</span></div></div><div class="card"><div class="table-responsive"><table><thead><tr><th>المنفذ</th><th>الإجراء</th><th>التفاصيل</th><th>الوقت</th></tr></thead><tbody id="mgrAuditBody"></tbody></table></div></div></section>
-
-      <section class="page-view" id="page-mgr-analytics"><div class="page-header-bar"><div class="page-header-title"><div class="title-icon">📈</div><span>التحليلات وإحصائيات الشركة</span></div></div><div class="card mvp-card" id="mvpCard"></div><div class="grid-half"><div class="card"><h3 style="color:var(--primary);font-size:1rem;margin-bottom:14px">📊 أكثر الإجازات طلباً</h3><div id="chartLeaveTypes"></div></div><div class="card"><h3 style="color:var(--primary);font-size:1rem;margin-bottom:14px">🏢 الحضور حسب القسم</h3><div id="chartDeptAttendance"></div></div></div></section>
-      <section class="page-view" id="page-mgr-roster"><div class="page-header-bar"><div class="page-header-title"><div class="title-icon">🗓️</div><span>جدول المناوبات والعطل الأسبوعية</span></div></div><div class="card"><div class="table-responsive"><table><thead><tr><th>الموظف</th><th>القسم</th><th>الشفت</th><th>أحد</th><th>إثنين</th><th>ثلاثاء</th><th>أربعاء</th><th>خميس</th><th>جمعة</th><th>سبت</th><th>تعديل</th></tr></thead><tbody id="mgrRosterBody"></tbody></table></div></div></section>
-      <section class="page-view" id="page-mgr-hr-requests"><div class="page-header-bar"><div class="page-header-title"><div class="title-icon">✉️</div><span>الطلبات الإدارية والمقترحات</span></div></div><div class="card"><div class="table-responsive"><table><thead><tr><th>المرسل</th><th>النوع</th><th>التفاصيل</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="mgrHrReqBody"></tbody></table></div></div></section>
+      <section class="page-view" id="page-mgr-payroll"><div class="page-header-bar"><div class="page-header-title"><div class="title-icon">💵</div><span>الرواتب الشهرية</span></div><div class="filters-bar" style="margin:0"><input type="month" class="form-control" id="mgrPayMonth" onchange="renderMgrPayroll()"><button class="btn-anim btn-excel" onclick="exportExcelReport()">📊 Excel</button></div></div><div class="card"><div class="table-responsive"><table><thead><tr><th>الموظف</th><th>الأساسي</th><th>مكافآت وإضافي</th><th>خصومات وسلف</th><th>الصافي</th><th>كشف PDF</th></tr></thead><tbody id="mgrPayrollBody"></tbody></table></div></div></section>
+      <section class="page-view" id="page-mgr-loans"><div class="page-header-bar"><div class="page-header-title"><div class="title-icon">💳</div><span>السُلف وعُهدة الأجهزة</span></div><button class="btn-anim" onclick="openModal('assetModal')">+ تسليم عُهدة</button></div><div class="card"><h3 style="color:var(--primary);margin-bottom:10px;font-size:1rem">💳 السُلف المالية</h3><div class="table-responsive"><table><thead><tr><th>الموظف</th><th>المبلغ</th><th>الشهر</th><th>السبب</th><th>الحالة</th><th>الإجراء</th></tr></thead><tbody id="mgrLoansBody"></tbody></table></div></div><div class="card"><h3 style="color:var(--primary);margin-bottom:10px;font-size:1rem">🛠️ العُهدة والأجهزة</h3><div class="table-responsive"><table><thead><tr><th>الموظف</th><th>الجهاز</th><th>التفاصيل</th><th>التاريخ</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="mgrAssetsBody"></tbody></table></div></div></section>
+      <section class="page-view" id="page-mgr-tasks"><div class="page-header-bar"><div class="page-header-title"><div class="title-icon">📋</div><span>إدارة المهام</span></div><button class="btn-anim" onclick="openModal('taskModal')">+ إسناد مهمة</button></div><div class="card"><div class="table-responsive"><table><thead><tr><th>الموظف</th><th>المهمة</th><th>الأولوية</th><th>الموعد</th><th>الحالة</th><th>حذف</th></tr></thead><tbody id="mgrTasksBody"></tbody></table></div></div></section>
+      <section class="page-view" id="page-mgr-audit"><div class="page-header-bar"><div class="page-header-title"><div class="title-icon">🛡️</div><span>سجل الرقابة الإدارية</span></div></div><div class="card"><div class="table-responsive"><table><thead><tr><th>المنفذ</th><th>الإجراء</th><th>التفاصيل</th><th>الوقت</th></tr></thead><tbody id="mgrAuditBody"></tbody></table></div></div></section>
+      <section class="page-view" id="page-mgr-analytics"><div class="page-header-bar"><div class="page-header-title"><div class="title-icon">📈</div><span>التحليلات والإحصائيات</span></div></div><div class="card mvp-card" id="mvpCard"></div><div class="grid-half"><div class="card"><h3 style="color:var(--primary);font-size:1rem;margin-bottom:14px">📊 أكثر الإجازات طلباً</h3><div id="chartLeaveTypes"></div></div><div class="card"><h3 style="color:var(--primary);font-size:1rem;margin-bottom:14px">🏢 الحضور حسب القسم</h3><div id="chartDeptAttendance"></div></div></div></section>
+      <section class="page-view" id="page-mgr-roster"><div class="page-header-bar"><div class="page-header-title"><div class="title-icon">🗓️</div><span>جدول المناوبات والعطل</span></div></div><div class="card"><div class="table-responsive"><table><thead><tr><th>الموظف</th><th>القسم</th><th>الشفت</th><th>أحد</th><th>إثنين</th><th>ثلاثاء</th><th>أربعاء</th><th>خميس</th><th>جمعة</th><th>سبت</th><th>تعديل</th></tr></thead><tbody id="mgrRosterBody"></tbody></table></div></div></section>
+      <section class="page-view" id="page-mgr-hr-requests"><div class="page-header-bar"><div class="page-header-title"><div class="title-icon">✉️</div><span>الطلبات والمقترحات</span></div></div><div class="card"><div class="table-responsive"><table><thead><tr><th>المرسل</th><th>النوع</th><th>التفاصيل</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="mgrHrReqBody"></tbody></table></div></div></section>
       <section class="page-view" id="page-announcements"><div class="page-header-bar"><div class="page-header-title"><div class="title-icon">📢</div><span>التعميمات الرسمية</span></div><button class="btn-anim" id="btnNewAnnounce" style="display:none" onclick="openModal('announceModal')">+ نشر تعميم</button></div><div id="announcementsList"></div></section>
-      <section class="page-view" id="page-mgr-attendance"><div class="page-header-bar"><div class="page-header-title"><div class="title-icon">👆</div><span>بصمات الموظفين</span></div><div class="filters-bar" style="margin:0"><input type="text" class="form-control" id="mgrAttSearch" placeholder="🔍 ابحث..." oninput="renderAll()"><input type="month" class="form-control" id="mgrAttMonthFilter" onchange="renderAll()"><button class="btn-outline" onclick="document.getElementById('mgrAttMonthFilter').value='';document.getElementById('mgrAttSearch').value='';renderAll()">الكل</button></div></div><div class="card"><div class="table-responsive"><table><thead><tr><th>الموظف</th><th>التاريخ</th><th>الدخول</th><th>الخروج</th><th>تأخير</th><th>خروج مبكر</th><th>الموقع</th></tr></thead><tbody id="mgrAttBody"></tbody></table></div></div></section>
+      <section class="page-view" id="page-mgr-attendance"><div class="page-header-bar"><div class="page-header-title"><div class="title-icon">👆</div><span>بصمات الموظفين</span></div><div class="filters-bar" style="margin:0"><input type="text" class="form-control" id="mgrAttSearch" placeholder="🔍 ابحث..." oninput="renderAll()"><input type="month" class="form-control" id="mgrAttMonthFilter" onchange="renderAll()"><button class="btn-outline" onclick="document.getElementById('mgrAttMonthFilter').value='';document.getElementById('mgrAttSearch').value='';renderAll()">الكل</button></div></div><div class="card"><div class="table-responsive"><table><thead><tr><th>الموظف</th><th>التاريخ</th><th>الدخول</th><th>الخروج</th><th>تأخير</th><th>مبكر</th><th>الموقع</th></tr></thead><tbody id="mgrAttBody"></tbody></table></div></div></section>
       <section class="page-view" id="page-mgr-leaves"><div class="page-header-bar"><div class="page-header-title"><div class="title-icon">✅</div><span>موافقات الإجازات</span></div><div class="filters-bar" style="margin:0"><input type="text" class="form-control" id="mgrLeaveSearch" placeholder="🔍 ابحث..." oninput="renderMgrLeaves()"><select class="form-control" id="mgrLeaveStatusFilter" onchange="renderMgrLeaves()"><option value="all">الكل</option><option value="معلقة" selected>المعلقة</option><option value="مقبولة">المقبولة</option><option value="مرفوضة">المرفوضة</option></select><select class="form-control" id="mgrLeaveTypeFilter" onchange="renderMgrLeaves()"><option value="all">كل الأنواع</option></select></div></div><div class="card"><div class="table-responsive"><table><thead><tr><th>الموظف</th><th>القسم</th><th>النوع</th><th>المدة</th><th>التاريخ</th><th>الحالة</th><th>الإجراء</th></tr></thead><tbody id="mgrLeavesBody"></tbody></table></div></div></section>
       <section class="page-view" id="page-mgr-online"><div class="page-header-bar"><div class="page-header-title"><div class="title-icon">🌐</div><span>الدوام الأونلاين</span></div></div><div class="card"><div class="table-responsive"><table><thead><tr><th>الموظف</th><th>من</th><th>إلى</th><th>السبب</th><th>الحالة</th><th>الإجراء</th></tr></thead><tbody id="mgrOnlineBody"></tbody></table></div></div></section>
       <section class="page-view" id="page-mgr-overtime"><div class="page-header-bar"><div class="page-header-title"><div class="title-icon">⏱️</div><span>الساعات الإضافية</span></div></div><div class="card"><div class="table-responsive"><table><thead><tr><th>الموظف</th><th>التاريخ</th><th>الساعات</th><th>السبب</th><th>الحالة</th><th>الإجراء</th></tr></thead><tbody id="mgrOvertimeBody"></tbody></table></div></div></section>
@@ -325,43 +215,19 @@
   </div>
 
   <!-- MODALS -->
-  <div class="modal-overlay" id="payslipModal"><div class="modal-box"><div class="modal-header no-print"><h3 style="color:var(--primary)">🖨️ كشف الراتب الشهري</h3><button class="icon-btn del" onclick="closeModal('payslipModal')">✕</button></div><div id="payslipPrintContent"></div><div class="no-print" style="display:flex;justify-content:flex-end;gap:10px;margin-top:16px"><button class="btn-outline" onclick="closeModal('payslipModal')">إغلاق</button><button class="btn-anim" onclick="window.print()">🖨️ طباعة / حفظ PDF</button></div></div></div>
-
-  <div class="modal-overlay" id="workPolicyModal"><div class="modal-box"><div class="modal-header"><h3 style="color:var(--primary)">⚙️ سياسة الدوام العامة للشركة</h3><button class="icon-btn del" onclick="closeModal('workPolicyModal')">✕</button></div><form onsubmit="saveWorkPolicy(event)">
-    <div class="grid-2"><div class="form-group"><label>☀️ الصباحي من</label><input type="time" class="form-control" id="polMornStart" value="08:30" required></div><div class="form-group"><label>☀️ الصباحي إلى</label><input type="time" class="form-control" id="polMornEnd" value="16:00" required></div></div>
-    <div class="grid-2"><div class="form-group"><label>🌙 المسائي من</label><input type="time" class="form-control" id="polEveStart" value="15:00" required></div><div class="form-group"><label>🌙 المسائي إلى</label><input type="time" class="form-control" id="polEveEnd" value="22:30" required></div></div>
-    <div class="grid-2"><div class="form-group"><label>📅 الإجازات الشهرية الثابتة</label><input type="number" min="0" class="form-control" id="polLeaves" value="2" required></div><div class="form-group"><label>⏰ الساعات الزمنية الشهرية</label><input type="number" min="0" class="form-control" id="polHours" value="6" required></div></div>
-    <div class="form-group"><label>⏱️ دقائق السماح (للتأخير + الخروج المبكر)</label><input type="number" min="0" class="form-control" id="polMins" value="100" required></div>
-    <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px"><button type="button" class="btn-outline" onclick="closeModal('workPolicyModal')">إلغاء</button><button type="submit" class="btn-anim">حفظ السياسة ✓</button></div>
-  </form></div></div>
-
-  <div class="modal-overlay" id="addEmployeeModal"><div class="modal-box"><div class="modal-header"><h3 style="color:var(--primary)">إضافة موظف جديد</h3><button class="icon-btn del" onclick="closeModal('addEmployeeModal')">✕</button></div><form onsubmit="addNewEmployee(event)">
-    <div class="grid-2"><div class="form-group"><label>الاسم الكامل</label><input type="text" class="form-control" id="newEmpName" required></div><div class="form-group"><label>البريد الإلكتروني</label><input type="email" class="form-control" id="newEmpEmail" required></div></div>
-    <div class="grid-2"><div class="form-group"><label>القسم</label><input type="text" class="form-control" id="newEmpDept" required value="Technical Support FTTH"></div><div class="form-group"><label>الراتب الأساسي (د.ع)</label><input type="number" min="0" class="form-control" id="newEmpSalary" value="600000" required></div></div>
-    <div class="grid-2"><div class="form-group"><label>نوع الشفت</label><select class="form-control" id="newEmpShiftType"><option value="صباحي">صباحي</option><option value="مسائي">مسائي</option></select></div><div class="form-group"><label>العطلة الأسبوعية</label><select class="form-control" id="newEmpOffDay"><option value="5">الجمعة</option><option value="6">السبت</option><option value="0">الأحد</option><option value="1">الإثنين</option><option value="2">الثلاثاء</option><option value="3">الأربعاء</option><option value="4">الخميس</option></select></div></div>
-    <div class="form-group"><label>الصلاحية</label><select class="form-control" id="newEmpRole"><option value="employee">موظف</option><option value="manager">مدير</option></select></div>
-    <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px"><button type="button" class="btn-outline" onclick="closeModal('addEmployeeModal')">إلغاء</button><button type="submit" id="addEmpSubmitBtn" class="btn-anim">إضافة وإرسال الدعوة ✉️</button></div>
-  </form></div></div>
-
-  <div class="modal-overlay" id="editEmployeeModal"><div class="modal-box"><div class="modal-header"><h3 style="color:var(--primary)">✏️ تعديل الموظف والأرصدة</h3><button class="icon-btn del" onclick="closeModal('editEmployeeModal')">✕</button></div><form onsubmit="saveEditEmployee(event)">
-    <input type="hidden" id="editEmpUid">
-    <div class="grid-2"><div class="form-group"><label>الاسم</label><input type="text" class="form-control" id="editEmpName" required></div><div class="form-group"><label>القسم</label><input type="text" class="form-control" id="editEmpDept" required></div></div>
-    <div class="grid-2"><div class="form-group"><label>الراتب الأساسي (د.ع)</label><input type="number" min="0" class="form-control" id="editEmpSalary" required></div><div class="form-group"><label>الشفت</label><select class="form-control" id="editEmpShiftType"><option value="صباحي">صباحي</option><option value="مسائي">مسائي</option></select></div></div>
-    <div class="grid-2"><div class="form-group"><label>العطلة الأسبوعية</label><select class="form-control" id="editEmpOffDay"><option value="5">الجمعة</option><option value="6">السبت</option><option value="0">الأحد</option><option value="1">الإثنين</option><option value="2">الثلاثاء</option><option value="3">الأربعاء</option><option value="4">الخميس</option></select></div><div class="form-group"><label>الصلاحية</label><select class="form-control" id="editEmpRole"><option value="employee">موظف</option><option value="manager">مدير</option></select></div></div>
-    <div class="grid-2"><div class="form-group"><label>رصيد الإجازات (يوم)</label><input type="number" step="0.5" min="0" class="form-control" id="editEmpLeaveBal" required></div><div class="form-group"><label>الزمنيات (ساعة)</label><input type="number" step="0.5" min="0" class="form-control" id="editEmpTimeBal" required></div></div>
-    <div class="form-group"><label>الساعات التعويضية</label><input type="number" step="0.5" min="0" class="form-control" id="editEmpCompHours" required></div>
-    <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px"><button type="button" class="btn-outline" onclick="closeModal('editEmployeeModal')">إلغاء</button><button type="submit" class="btn-anim">حفظ ✓</button></div>
-  </form></div></div>
-
-  <div class="modal-overlay" id="loanModal"><div class="modal-box"><div class="modal-header"><h3 style="color:var(--primary)">💳 طلب سلفة مالية</h3><button class="icon-btn del" onclick="closeModal('loanModal')">✕</button></div><form onsubmit="submitLoan(event)"><div class="form-group"><label>المبلغ المطلوب (د.ع)</label><input type="number" min="1000" class="form-control" id="newLoanAmt" required value="100000"></div><div class="form-group"><label>السبب</label><input type="text" class="form-control" id="newLoanReason" required></div><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px"><button type="button" class="btn-outline" onclick="closeModal('loanModal')">إلغاء</button><button type="submit" class="btn-anim">إرسال ✓</button></div></form></div></div>
-  <div class="modal-overlay" id="assetModal"><div class="modal-box"><div class="modal-header"><h3 style="color:var(--primary)">🛠️ تسليم عُهدة جهاز لموظف</h3><button class="icon-btn del" onclick="closeModal('assetModal')">✕</button></div><form onsubmit="submitAsset(event)"><div class="form-group"><label>الموظف</label><select class="form-control" id="assetEmp" required></select></div><div class="form-group"><label>اسم الجهاز / المعدة</label><input type="text" class="form-control" id="assetName" required placeholder="مثال: جهاز لحام فايبر / راوتر اختبار"></div><div class="form-group"><label>الرقم التسلسلي / ملاحظة</label><input type="text" class="form-control" id="assetNote" required></div><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px"><button type="button" class="btn-outline" onclick="closeModal('assetModal')">إلغاء</button><button type="submit" class="btn-anim">تسجيل العهدة ✓</button></div></form></div></div>
-  <div class="modal-overlay" id="taskModal"><div class="modal-box"><div class="modal-header"><h3 style="color:var(--primary)">📋 إسناد مهمة لموظف</h3><button class="icon-btn del" onclick="closeModal('taskModal')">✕</button></div><form onsubmit="submitTask(event)"><div class="form-group"><label>الموظف</label><select class="form-control" id="taskEmp" required></select></div><div class="form-group"><label>عنوان المهمة</label><input type="text" class="form-control" id="taskTitle" required></div><div class="form-group"><label>التفاصيل</label><textarea class="form-control" id="taskDesc" rows="2" required></textarea></div><div class="grid-2"><div class="form-group"><label>الأولوية</label><select class="form-control" id="taskPrio"><option>عادي</option><option>عاجل 🔥</option></select></div><div class="form-group"><label>تاريخ التسليم</label><input type="date" class="form-control" id="taskDue" required value="2026-12-18"></div></div><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px"><button type="button" class="btn-outline" onclick="closeModal('taskModal')">إلغاء</button><button type="submit" class="btn-anim">إرسال المهمة ✓</button></div></form></div></div>
-  <div class="modal-overlay" id="hrRequestModal"><div class="modal-box"><div class="modal-header"><h3 style="color:var(--primary)">✉️ طلب إداري أو مقترح</h3><button class="icon-btn del" onclick="closeModal('hrRequestModal')">✕</button></div><form onsubmit="submitHrRequest(event)"><div class="form-group"><label>نوع الطلب</label><select class="form-control" id="hrReqType"><option>كتاب تأييد استمرار بالخدمة</option><option>إصدار هوية شركة</option><option>مقترح تطويري</option><option>شكوى / ملاحظة سرية</option></select></div><div class="form-group"><label>التفاصيل</label><textarea class="form-control" id="hrReqDetails" rows="3" required></textarea></div><div class="form-group" style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="hrReqAnon" style="width:17px;height:17px"><label for="hrReqAnon" style="margin:0;cursor:pointer">🔒 إرسال كمجهول</label></div><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px"><button type="button" class="btn-outline" onclick="closeModal('hrRequestModal')">إلغاء</button><button type="submit" class="btn-anim">إرسال ✓</button></div></form></div></div>
+  <div class="modal-overlay" id="payslipModal"><div class="modal-box"><div class="modal-header no-print"><h3 style="color:var(--primary)">🖨️ كشف الراتب الشهري</h3><button class="icon-btn del" onclick="closeModal('payslipModal')">✕</button></div><div id="payslipPrintContent"></div><div class="no-print" style="display:flex;justify-content:flex-end;gap:10px;margin-top:16px"><button class="btn-outline" onclick="closeModal('payslipModal')">إغلاق</button><button class="btn-anim" onclick="window.print()">🖨️ طباعة / PDF</button></div></div></div>
+  <div class="modal-overlay" id="workPolicyModal"><div class="modal-box"><div class="modal-header"><h3 style="color:var(--primary)">⚙️ سياسة الدوام (التجديد يوم 25)</h3><button class="icon-btn del" onclick="closeModal('workPolicyModal')">✕</button></div><form onsubmit="saveWorkPolicy(event)"><div class="grid-2"><div class="form-group"><label>☀️ الصباحي من</label><input type="time" class="form-control" id="polMornStart" value="08:30" required></div><div class="form-group"><label>☀️ الصباحي إلى</label><input type="time" class="form-control" id="polMornEnd" value="16:00" required></div></div><div class="grid-2"><div class="form-group"><label>🌙 المسائي من</label><input type="time" class="form-control" id="polEveStart" value="15:00" required></div><div class="form-group"><label>🌙 المسائي إلى</label><input type="time" class="form-control" id="polEveEnd" value="22:30" required></div></div><div class="grid-2"><div class="form-group"><label>📅 إجازات الدورة (ثابت 2)</label><input type="number" min="0" class="form-control" id="polLeaves" value="2" required></div><div class="form-group"><label>⏰ زمنيات الدورة (ثابت 6)</label><input type="number" min="0" class="form-control" id="polHours" value="6" required></div></div><div class="form-group"><label>⏱️ دقائق السماح (تأخير + خروج مبكر)</label><input type="number" min="0" class="form-control" id="polMins" value="100" required></div><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px"><button type="button" class="btn-outline" onclick="closeModal('workPolicyModal')">إلغاء</button><button type="submit" class="btn-anim">حفظ السياسة ✓</button></div></form></div></div>
+  <div class="modal-overlay" id="addEmployeeModal"><div class="modal-box"><div class="modal-header"><h3 style="color:var(--primary)">إضافة موظف جديد</h3><button class="icon-btn del" onclick="closeModal('addEmployeeModal')">✕</button></div><form onsubmit="addNewEmployee(event)"><div class="grid-2"><div class="form-group"><label>الاسم</label><input type="text" class="form-control" id="newEmpName" required></div><div class="form-group"><label>البريد</label><input type="email" class="form-control" id="newEmpEmail" required></div></div><div class="grid-2"><div class="form-group"><label>القسم</label><input type="text" class="form-control" id="newEmpDept" required value="Technical Support FTTH"></div><div class="form-group"><label>الراتب الأساسي</label><input type="number" min="0" class="form-control" id="newEmpSalary" value="600000" required></div></div><div class="grid-2"><div class="form-group"><label>الشفت</label><select class="form-control" id="newEmpShiftType"><option value="صباحي">صباحي</option><option value="مسائي">مسائي</option></select></div><div class="form-group"><label>العطلة الأسبوعية</label><select class="form-control" id="newEmpOffDay"><option value="5">الجمعة</option><option value="6">السبت</option><option value="0">الأحد</option><option value="1">الإثنين</option><option value="2">الثلاثاء</option><option value="3">الأربعاء</option><option value="4">الخميس</option></select></div></div><div class="form-group"><label>الصلاحية</label><select class="form-control" id="newEmpRole"><option value="employee">موظف</option><option value="manager">مدير</option></select></div><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px"><button type="button" class="btn-outline" onclick="closeModal('addEmployeeModal')">إلغاء</button><button type="submit" id="addEmpSubmitBtn" class="btn-anim">إضافة وإرسال الدعوة ✉️</button></div></form></div></div>
+  <div class="modal-overlay" id="editEmployeeModal"><div class="modal-box"><div class="modal-header"><h3 style="color:var(--primary)">✏️ تعديل الموظف</h3><button class="icon-btn del" onclick="closeModal('editEmployeeModal')">✕</button></div><form onsubmit="saveEditEmployee(event)"><input type="hidden" id="editEmpUid"><div class="grid-2"><div class="form-group"><label>الاسم</label><input type="text" class="form-control" id="editEmpName" required></div><div class="form-group"><label>القسم</label><input type="text" class="form-control" id="editEmpDept" required></div></div><div class="grid-2"><div class="form-group"><label>الراتب الأساسي</label><input type="number" min="0" class="form-control" id="editEmpSalary" required></div><div class="form-group"><label>الشفت</label><select class="form-control" id="editEmpShiftType"><option value="صباحي">صباحي</option><option value="مسائي">مسائي</option></select></div></div><div class="grid-2"><div class="form-group"><label>العطلة الأسبوعية</label><select class="form-control" id="editEmpOffDay"><option value="5">الجمعة</option><option value="6">السبت</option><option value="0">الأحد</option><option value="1">الإثنين</option><option value="2">الثلاثاء</option><option value="3">الأربعاء</option><option value="4">الخميس</option></select></div><div class="form-group"><label>الصلاحية</label><select class="form-control" id="editEmpRole"><option value="employee">موظف</option><option value="manager">مدير</option></select></div></div><div class="grid-2"><div class="form-group"><label>رصيد الإجازات</label><input type="number" step="0.5" min="0" class="form-control" id="editEmpLeaveBal" required></div><div class="form-group"><label>الزمنيات (ساعة)</label><input type="number" step="0.5" min="0" class="form-control" id="editEmpTimeBal" required></div></div><div class="form-group"><label>الساعات التعويضية</label><input type="number" step="0.5" min="0" class="form-control" id="editEmpCompHours" required></div><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px"><button type="button" class="btn-outline" onclick="closeModal('editEmployeeModal')">إلغاء</button><button type="submit" class="btn-anim">حفظ ✓</button></div></form></div></div>
+  <div class="modal-overlay" id="loanModal"><div class="modal-box"><div class="modal-header"><h3 style="color:var(--primary)">💳 طلب سلفة</h3><button class="icon-btn del" onclick="closeModal('loanModal')">✕</button></div><form onsubmit="submitLoan(event)"><div class="form-group"><label>المبلغ</label><input type="number" min="1000" class="form-control" id="newLoanAmt" required value="100000"></div><div class="form-group"><label>السبب</label><input type="text" class="form-control" id="newLoanReason" required></div><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px"><button type="button" class="btn-outline" onclick="closeModal('loanModal')">إلغاء</button><button type="submit" class="btn-anim">إرسال ✓</button></div></form></div></div>
+  <div class="modal-overlay" id="assetModal"><div class="modal-box"><div class="modal-header"><h3 style="color:var(--primary)">🛠️ تسليم عُهدة</h3><button class="icon-btn del" onclick="closeModal('assetModal')">✕</button></div><form onsubmit="submitAsset(event)"><div class="form-group"><label>الموظف</label><select class="form-control" id="assetEmp" required></select></div><div class="form-group"><label>الجهاز</label><input type="text" class="form-control" id="assetName" required></div><div class="form-group"><label>السيريال / ملاحظة</label><input type="text" class="form-control" id="assetNote" required></div><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px"><button type="button" class="btn-outline" onclick="closeModal('assetModal')">إلغاء</button><button type="submit" class="btn-anim">حفظ ✓</button></div></form></div></div>
+  <div class="modal-overlay" id="taskModal"><div class="modal-box"><div class="modal-header"><h3 style="color:var(--primary)">📋 إسناد مهمة</h3><button class="icon-btn del" onclick="closeModal('taskModal')">✕</button></div><form onsubmit="submitTask(event)"><div class="form-group"><label>الموظف</label><select class="form-control" id="taskEmp" required></select></div><div class="form-group"><label>العنوان</label><input type="text" class="form-control" id="taskTitle" required></div><div class="form-group"><label>التفاصيل</label><textarea class="form-control" id="taskDesc" rows="2" required></textarea></div><div class="grid-2"><div class="form-group"><label>الأولوية</label><select class="form-control" id="taskPrio"><option>عادي</option><option>عاجل 🔥</option></select></div><div class="form-group"><label>الموعد</label><input type="date" class="form-control" id="taskDue" required value="2026-12-18"></div></div><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px"><button type="button" class="btn-outline" onclick="closeModal('taskModal')">إلغاء</button><button type="submit" class="btn-anim">إرسال ✓</button></div></form></div></div>
+  <div class="modal-overlay" id="hrRequestModal"><div class="modal-box"><div class="modal-header"><h3 style="color:var(--primary)">✉️ طلب إداري / مقترح</h3><button class="icon-btn del" onclick="closeModal('hrRequestModal')">✕</button></div><form onsubmit="submitHrRequest(event)"><div class="form-group"><label>النوع</label><select class="form-control" id="hrReqType"><option>كتاب تأييد استمرار بالخدمة</option><option>إصدار هوية شركة</option><option>مقترح تطويري</option><option>شكوى / ملاحظة سرية</option></select></div><div class="form-group"><label>التفاصيل</label><textarea class="form-control" id="hrReqDetails" rows="3" required></textarea></div><div class="form-group" style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="hrReqAnon" style="width:17px;height:17px"><label for="hrReqAnon" style="margin:0;cursor:pointer">🔒 إرسال كمجهول</label></div><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px"><button type="button" class="btn-outline" onclick="closeModal('hrRequestModal')">إلغاء</button><button type="submit" class="btn-anim">إرسال ✓</button></div></form></div></div>
   <div class="modal-overlay" id="announceModal"><div class="modal-box"><div class="modal-header"><h3 style="color:var(--primary)">📢 نشر تعميم</h3><button class="icon-btn del" onclick="closeModal('announceModal')">✕</button></div><form onsubmit="publishAnnouncement(event)"><div class="form-group"><label>العنوان</label><input type="text" class="form-control" id="annTitle" required></div><div class="form-group"><label>النص</label><textarea class="form-control" id="annBody" rows="3" required></textarea></div><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px"><button type="button" class="btn-outline" onclick="closeModal('announceModal')">إلغاء</button><button type="submit" class="btn-anim">نشر ✓</button></div></form></div></div>
-  <div class="modal-overlay" id="confirmRemoveModal"><div class="modal-box" style="max-width:400px;text-align:center"><div style="font-size:2.5rem;margin-bottom:10px">🗑️</div><h3 style="color:var(--coral);margin-bottom:8px">تأكيد إزالة الموظف</h3><p style="font-size:.9rem;color:var(--text-muted);margin-bottom:18px" id="confirmRemoveText"></p><div style="display:flex;justify-content:center;gap:10px"><button type="button" class="btn-outline" onclick="closeModal('confirmRemoveModal')">إلغاء</button><button type="button" class="btn-anim btn-reject" style="padding:10px 20px" onclick="confirmRemoveEmployee()">نعم، إزالة</button></div></div></div>
-  <div class="modal-overlay" id="leaveModal"><div class="modal-box"><div class="modal-header"><h3 style="color:var(--primary)">طلب إجازة</h3><button class="icon-btn del" onclick="closeModal('leaveModal')">✕</button></div><form onsubmit="submitLeave(event)"><div class="form-group"><label>نوع الإجازة</label><select class="form-control" id="newLeaveType" required></select></div><div class="form-group"><label>التاريخ</label><input type="date" class="form-control" id="newLeaveDate" required value="2026-12-17"></div><div class="form-group"><label>المدة</label><input type="text" class="form-control" id="newLeaveDuration" placeholder="1 يوم أو 2 ساعة" required></div><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px"><button type="button" class="btn-outline" onclick="closeModal('leaveModal')">إلغاء</button><button type="submit" class="btn-anim">إرسال ✓</button></div></form></div></div>
-  <div class="modal-overlay" id="onlineModal"><div class="modal-box"><div class="modal-header"><h3 style="color:var(--primary)">طلب دوام أونلاين</h3><button class="icon-btn del" onclick="closeModal('onlineModal')">✕</button></div><form onsubmit="submitOnline(event)"><div class="form-group"><label>من</label><input type="date" class="form-control" id="newOnlineFrom" required value="2026-12-17"></div><div class="form-group"><label>إلى</label><input type="date" class="form-control" id="newOnlineTo" required value="2026-12-18"></div><div class="form-group"><label>السبب</label><input type="text" class="form-control" id="newOnlineReason" required></div><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px"><button type="button" class="btn-outline" onclick="closeModal('onlineModal')">إلغاء</button><button type="submit" class="btn-anim">إرسال ✓</button></div></form></div></div>
-  <div class="modal-overlay" id="overtimeModal"><div class="modal-box"><div class="modal-header"><h3 style="color:var(--primary)">طلب ساعات إضافية</h3><button class="icon-btn del" onclick="closeModal('overtimeModal')">✕</button></div><form onsubmit="submitOvertime(event)"><div class="form-group"><label>التاريخ</label><input type="date" class="form-control" id="newOtDate" required value="2026-12-17"></div><div class="form-group"><label>عدد الساعات</label><input type="number" step="0.5" min="0.5" class="form-control" id="newOtHours" required value="2"></div><div class="form-group"><label>التفاصيل</label><input type="text" class="form-control" id="newOtReason" required></div><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px"><button type="button" class="btn-outline" onclick="closeModal('overtimeModal')">إلغاء</button><button type="submit" class="btn-anim">إرسال ✓</button></div></form></div></div>
+  <div class="modal-overlay" id="confirmRemoveModal"><div class="modal-box" style="max-width:400px;text-align:center"><div style="font-size:2.5rem;margin-bottom:10px">🗑️</div><h3 style="color:var(--coral);margin-bottom:8px">تأكيد الإزالة</h3><p style="font-size:.9rem;color:var(--text-muted);margin-bottom:18px" id="confirmRemoveText"></p><div style="display:flex;justify-content:center;gap:10px"><button type="button" class="btn-outline" onclick="closeModal('confirmRemoveModal')">إلغاء</button><button type="button" class="btn-anim btn-reject" style="padding:10px 20px" onclick="confirmRemoveEmployee()">نعم، إزالة</button></div></div></div>
+  <div class="modal-overlay" id="leaveModal"><div class="modal-box"><div class="modal-header"><h3 style="color:var(--primary)">طلب إجازة</h3><button class="icon-btn del" onclick="closeModal('leaveModal')">✕</button></div><form onsubmit="submitLeave(event)"><div class="form-group"><label>النوع</label><select class="form-control" id="newLeaveType" required></select></div><div class="form-group"><label>التاريخ</label><input type="date" class="form-control" id="newLeaveDate" required value="2026-12-17"></div><div class="form-group"><label>المدة</label><input type="text" class="form-control" id="newLeaveDuration" placeholder="1 يوم أو 2 ساعة" required></div><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px"><button type="button" class="btn-outline" onclick="closeModal('leaveModal')">إلغاء</button><button type="submit" class="btn-anim">إرسال ✓</button></div></form></div></div>
+  <div class="modal-overlay" id="onlineModal"><div class="modal-box"><div class="modal-header"><h3 style="color:var(--primary)">دوام أونلاين</h3><button class="icon-btn del" onclick="closeModal('onlineModal')">✕</button></div><form onsubmit="submitOnline(event)"><div class="form-group"><label>من</label><input type="date" class="form-control" id="newOnlineFrom" required value="2026-12-17"></div><div class="form-group"><label>إلى</label><input type="date" class="form-control" id="newOnlineTo" required value="2026-12-18"></div><div class="form-group"><label>السبب</label><input type="text" class="form-control" id="newOnlineReason" required></div><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px"><button type="button" class="btn-outline" onclick="closeModal('onlineModal')">إلغاء</button><button type="submit" class="btn-anim">إرسال ✓</button></div></form></div></div>
+  <div class="modal-overlay" id="overtimeModal"><div class="modal-box"><div class="modal-header"><h3 style="color:var(--primary)">ساعات إضافية</h3><button class="icon-btn del" onclick="closeModal('overtimeModal')">✕</button></div><form onsubmit="submitOvertime(event)"><div class="form-group"><label>التاريخ</label><input type="date" class="form-control" id="newOtDate" required value="2026-12-17"></div><div class="form-group"><label>الساعات</label><input type="number" step="0.5" min="0.5" class="form-control" id="newOtHours" required value="2"></div><div class="form-group"><label>التفاصيل</label><input type="text" class="form-control" id="newOtReason" required></div><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px"><button type="button" class="btn-outline" onclick="closeModal('overtimeModal')">إلغاء</button><button type="submit" class="btn-anim">إرسال ✓</button></div></form></div></div>
   <div class="modal-overlay" id="mgrBonusModal"><div class="modal-box"><div class="modal-header"><h3 style="color:var(--primary)">مكافأة أو خصم</h3><button class="icon-btn del" onclick="closeModal('mgrBonusModal')">✕</button></div><form onsubmit="submitMgrBonus(event)"><div class="form-group"><label>الموظف</label><select class="form-control" id="mgrTargetEmp" required></select></div><div class="form-group"><label>الإجراء</label><select class="form-control" id="mgrActionType"><option value="bonus">+ مكافأة</option><option value="warning">- خصم</option></select></div><div class="form-group"><label>المبلغ</label><input type="number" class="form-control" id="mgrAmount" required value="25000"></div><div class="form-group"><label>الوصف</label><input type="text" class="form-control" id="mgrDesc" required></div><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px"><button type="button" class="btn-outline" onclick="closeModal('mgrBonusModal')">إلغاء</button><button type="submit" class="btn-anim">اعتماد ✓</button></div></form></div></div>
   <div class="toast" id="toast"></div>
 
@@ -374,84 +240,88 @@
     const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app);
     const secondaryApp = initializeApp(firebaseConfig, "Secondary"), secondaryAuth = getAuth(secondaryApp);
 
-    // مراقبة الإنترنت
     const syncOnlineUI = () => document.getElementById('offlineBanner').classList.toggle('show', !navigator.onLine);
     window.addEventListener('online', syncOnlineUI); window.addEventListener('offline', syncOnlineUI); syncOnlineUI();
-
     if (localStorage.getItem('hr_theme') === 'dark') { document.body.classList.add('dark'); document.getElementById('themeToggleBtn').textContent = '☀️'; }
     window.toggleTheme = () => { const d = document.body.classList.toggle('dark'); localStorage.setItem('hr_theme', d ? 'dark' : 'light'); document.getElementById('themeToggleBtn').textContent = d ? '☀️' : '🌙'; };
 
+    // حساب دورة الشهر التلقائية: تتجدد يوم 25 من كل شهر (من 25 إلى 24) وتختفي الأرصدة القديمة ولا تتراكم
+    function getCycleInfo() {
+      const iq = new Date(Date.now() + 3 * 3600 * 1000);
+      const iy = iq.getUTCFullYear(), im = iq.getUTCMonth() + 1, id = iq.getUTCDate();
+      const sy = id >= 25 ? iy : (im === 1 ? iy - 1 : iy);
+      const sm = id >= 25 ? im : (im === 1 ? 12 : im - 1);
+      const ey = sm === 12 ? sy + 1 : sy, em = sm === 12 ? 1 : sm + 1;
+      const p = (n) => String(n).padStart(2, '0');
+      return { cycleId: sy * 100 + sm, startStr: `${sy}-${p(sm)}-25`, endStr: `${ey}-${p(em)}-24` };
+    }
+    const isInCurrentCycle = (dateStr) => {
+      if (!dateStr) return false;
+      const d = dateStr.slice(0, 10), c = getCycleInfo();
+      return d >= c.startStr && d <= c.endStr;
+    };
+
     const curMonth = new Date().toLocaleDateString('en-CA').slice(0, 7);
     ['reportMonth','mgrAttMonthFilter','empAttMonthFilter','calMonthPicker','empPayMonth','mgrPayMonth'].forEach(id => { document.getElementById(id).value = curMonth; });
-
     const DAYS_AR = ['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
     const LEAVE_TYPES = ["اعتيادية مدفوعة","نسيان بصمة الدخول","نسيان بصمة الخروج","زمنية عمل","زمنية","ساعات تعويضية","نصف يوم عمل","غير مدفوعة","مرضية","يوم عمل","يوم تعويضي","اخرى مدفوعة"];
     ['newLeaveType','empLeaveTypeFilter','mgrLeaveTypeFilter'].forEach(id => { const el = document.getElementById(id); LEAVE_TYPES.forEach(t => { const o = document.createElement('option'); o.value = t; o.textContent = t; el.appendChild(o); }); });
 
-    let currentUser = null, pendingRemoveUid = null;
+    let currentUser = null, pendingRemoveUid = null, resettingSelf = false;
     let workPolicy = { morningStart:'08:30', morningEnd:'16:00', eveningStart:'15:00', eveningEnd:'22:30', monthlyLeaves:2, monthlyHours:6, monthlyMins:100 };
     let leavesData=[], onlineData=[], overtimeData=[], attendanceData=[], bonusesData=[], warningsData=[], notificationsData=[], announcementsData=[], hrReqData=[], loansData=[], assetsData=[], tasksData=[], auditData=[], usersList=[], unsubs=[];
 
-    const getUserShiftTimes = (u) => {
-      const isEve = (u?.shiftType === 'مسائي');
-      return { start: isEve ? (workPolicy.eveningStart || '15:00') : (workPolicy.morningStart || '08:30'), end: isEve ? (workPolicy.eveningEnd || '22:30') : (workPolicy.morningEnd || '16:00') };
-    };
+    const getUserShiftTimes = (u) => u?.shiftType === 'مسائي' ? { start: workPolicy.eveningStart||'15:00', end: workPolicy.eveningEnd||'22:30' } : { start: workPolicy.morningStart||'08:30', end: workPolicy.morningEnd||'16:00' };
     const logAudit = async (action, details) => { if (currentUser?.role === 'manager') await addDoc(collection(db, "audit_logs"), { by: currentUser.name, action, details, time: new Date().toLocaleString('ar-IQ'), createdAt: Date.now() }).catch(()=>{}); };
 
-    window.handleLogin = async (e) => {
-      e.preventDefault(); const btn = document.getElementById('loginBtn'); btn.disabled = true;
-      try { await signInWithEmailAndPassword(auth, document.getElementById('loginEmail').value.trim(), document.getElementById('loginPassword').value); }
-      catch (err) { showToast(err.code === 'auth/too-many-requests' ? 'محاولات كثيرة، انتظر' : 'بيانات الدخول غير صحيحة'); }
-      finally { btn.disabled = false; }
-    };
-    window.forgotPassword = async () => { const em = document.getElementById('loginEmail').value.trim(); if(!em) return showToast('اكتب بريدك أولاً'); try{ await sendPasswordResetEmail(auth, em); showToast('تم إرسال الرابط لبريدك'); }catch{ showToast('تحقق من البريد'); } };
-    window.changeMyPassword = async (e) => { e.preventDefault(); const p1=document.getElementById('newPass1').value, p2=document.getElementById('newPass2').value; if(p1!==p2) return showToast('غير متطابقتين'); try{ await updatePassword(auth.currentUser,p1); e.target.reset(); showToast('تم التغيير ✓'); }catch{ showToast('سجل خروجاً وأعد الدخول أولاً'); } };
+    // دالة التجديد التلقائي لأي مستخدم عند دخول يوم 25 (تختفي الأرصدة القديمة ولا تتراكم)
+    async function ensureUserCycleReset(uid, data) {
+      const { cycleId } = getCycleInfo();
+      if ((data.lastResetCycle || 0) === cycleId) return false;
+      await updateDoc(doc(db, "users", uid), {
+        leaveBalance: Number(workPolicy.monthlyLeaves ?? 2),
+        timeBalance: Number(workPolicy.monthlyHours ?? 6),
+        lastResetCycle: cycleId
+      });
+      return true;
+    }
+
+    window.handleLogin = async (e) => { e.preventDefault(); const btn=document.getElementById('loginBtn'); btn.disabled=true; try{ await signInWithEmailAndPassword(auth,document.getElementById('loginEmail').value.trim(),document.getElementById('loginPassword').value); }catch(err){ showToast(err.code==='auth/too-many-requests'?'محاولات كثيرة':'بيانات غير صحيحة'); }finally{ btn.disabled=false; } };
+    window.forgotPassword = async () => { const em=document.getElementById('loginEmail').value.trim(); if(!em) return showToast('اكتب بريدك أولاً'); try{ await sendPasswordResetEmail(auth,em); showToast('تم إرسال الرابط لبريدك'); }catch{ showToast('تحقق من البريد'); } };
+    window.changeMyPassword = async (e) => { e.preventDefault(); const p1=document.getElementById('newPass1').value,p2=document.getElementById('newPass2').value; if(p1!==p2) return showToast('غير متطابقتين'); try{ await updatePassword(auth.currentUser,p1); e.target.reset(); showToast('تم التغيير ✓'); }catch{ showToast('سجل خروجاً وأعد الدخول أولاً'); } };
 
     window.saveWorkPolicy = async (e) => {
-      e.preventDefault(); if (currentUser?.role !== 'manager') return;
-      const np = { morningStart: document.getElementById('polMornStart').value, morningEnd: document.getElementById('polMornEnd').value, eveningStart: document.getElementById('polEveStart').value, eveningEnd: document.getElementById('polEveEnd').value, monthlyLeaves: Number(document.getElementById('polLeaves').value), monthlyHours: Number(document.getElementById('polHours').value), monthlyMins: Number(document.getElementById('polMins').value) };
-      await setDoc(doc(db, "settings", "work_policy"), np);
-      await logAudit('سياسة الدوام', `صباحي ${np.morningStart}-${np.morningEnd} | مسائي ${np.eveningStart}-${np.eveningEnd}`);
-      closeModal('workPolicyModal'); showToast('تم حفظ سياسة الدوام ✓');
+      e.preventDefault(); if(currentUser?.role!=='manager')return;
+      const np={ morningStart:document.getElementById('polMornStart').value, morningEnd:document.getElementById('polMornEnd').value, eveningStart:document.getElementById('polEveStart').value, eveningEnd:document.getElementById('polEveEnd').value, monthlyLeaves:Number(document.getElementById('polLeaves').value), monthlyHours:Number(document.getElementById('polHours').value), monthlyMins:Number(document.getElementById('polMins').value) };
+      await setDoc(doc(db,"settings","work_policy"),np); await logAudit('سياسة الدوام',`صباحي ${np.morningStart}-${np.morningEnd} | مسائي ${np.eveningStart}-${np.eveningEnd}`); closeModal('workPolicyModal'); showToast('تم الحفظ ✓');
     };
 
     window.addNewEmployee = async (e) => {
-      e.preventDefault(); if (currentUser?.role !== 'manager') return;
-      const btn = document.getElementById('addEmpSubmitBtn'); btn.disabled = true;
+      e.preventDefault(); if(currentUser?.role!=='manager')return; const btn=document.getElementById('addEmpSubmitBtn'); btn.disabled=true;
       const name=document.getElementById('newEmpName').value.trim(), email=document.getElementById('newEmpEmail').value.trim(), dept=document.getElementById('newEmpDept').value.trim(), baseSalary=Number(document.getElementById('newEmpSalary').value), shiftType=document.getElementById('newEmpShiftType').value, offDay=Number(document.getElementById('newEmpOffDay').value), role=document.getElementById('newEmpRole').value;
-      try {
-        const cred = await createUserWithEmailAndPassword(secondaryAuth, email, Math.random().toString(36).slice(-10)+"A1!z9");
-        await setDoc(doc(db, "users", cred.user.uid), { name, email, role, dept, baseSalary, shiftType, offDay, leaveBalance: workPolicy.monthlyLeaves ?? 2, timeBalance: workPolicy.monthlyHours ?? 6, compHours: 0 });
-        await sendPasswordResetEmail(secondaryAuth, email); await signOut(secondaryAuth);
-        await logAudit('إضافة موظف', `${name} (${shiftType})`);
-        e.target.reset(); closeModal('addEmployeeModal'); showToast(`تمت إضافة ${name} ✓`);
-      } catch(err){ showToast(err.code==='auth/email-already-in-use'?'البريد مسجل مسبقاً':'تعذر الإضافة'); } finally{ btn.disabled = false; }
+      try{
+        const cred=await createUserWithEmailAndPassword(secondaryAuth,email,Math.random().toString(36).slice(-10)+"A1!z9");
+        await setDoc(doc(db,"users",cred.user.uid),{ name, email, role, dept, baseSalary, shiftType, offDay, leaveBalance:workPolicy.monthlyLeaves??2, timeBalance:workPolicy.monthlyHours??6, compHours:0, lastResetCycle:getCycleInfo().cycleId });
+        await sendPasswordResetEmail(secondaryAuth,email); await signOut(secondaryAuth); await logAudit('إضافة موظف',name); e.target.reset(); closeModal('addEmployeeModal'); showToast(`تمت إضافة ${name} ✓`);
+      }catch(err){ showToast(err.code==='auth/email-already-in-use'?'مسجل مسبقاً':'تعذر الإضافة'); }finally{ btn.disabled=false; }
     };
 
     window.openEditEmpModal = (uid) => {
-      const u = usersList.find(x => x.uid === uid); if(!u) return;
-      document.getElementById('editEmpUid').value = u.uid; document.getElementById('editEmpName').value = u.name||''; document.getElementById('editEmpDept').value = u.dept||'';
-      document.getElementById('editEmpSalary').value = u.baseSalary??600000; document.getElementById('editEmpShiftType').value = u.shiftType||'صباحي';
-      document.getElementById('editEmpOffDay').value = u.offDay??5; document.getElementById('editEmpRole').value = u.role||'employee';
-      document.getElementById('editEmpLeaveBal').value = u.leaveBalance ?? workPolicy.monthlyLeaves ?? 2; document.getElementById('editEmpTimeBal').value = u.timeBalance ?? workPolicy.monthlyHours ?? 6;
-      document.getElementById('editEmpCompHours').value = u.compHours ?? 0; openModal('editEmployeeModal');
+      const u=usersList.find(x=>x.uid===uid); if(!u)return;
+      document.getElementById('editEmpUid').value=u.uid; document.getElementById('editEmpName').value=u.name||''; document.getElementById('editEmpDept').value=u.dept||'';
+      document.getElementById('editEmpSalary').value=u.baseSalary??600000; document.getElementById('editEmpShiftType').value=u.shiftType||'صباحي';
+      document.getElementById('editEmpOffDay').value=u.offDay??5; document.getElementById('editEmpRole').value=u.role||'employee';
+      document.getElementById('editEmpLeaveBal').value=u.leaveBalance??workPolicy.monthlyLeaves??2; document.getElementById('editEmpTimeBal').value=u.timeBalance??workPolicy.monthlyHours??6;
+      document.getElementById('editEmpCompHours').value=u.compHours??0; openModal('editEmployeeModal');
     };
-
     window.saveEditEmployee = async (e) => {
-      e.preventDefault(); if (currentUser?.role !== 'manager') return;
-      const name = document.getElementById('editEmpName').value.trim();
-      await updateDoc(doc(db, "users", document.getElementById('editEmpUid').value), {
-        name, dept: document.getElementById('editEmpDept').value.trim(), baseSalary: Number(document.getElementById('editEmpSalary').value),
-        shiftType: document.getElementById('editEmpShiftType').value, offDay: Number(document.getElementById('editEmpOffDay').value),
-        role: document.getElementById('editEmpRole').value, leaveBalance: Number(document.getElementById('editEmpLeaveBal').value),
-        timeBalance: Number(document.getElementById('editEmpTimeBal').value), compHours: Number(document.getElementById('editEmpCompHours').value)
-      });
-      await logAudit('تعديل موظف', name); closeModal('editEmployeeModal'); showToast('تم الحفظ ✓');
+      e.preventDefault(); if(currentUser?.role!=='manager')return; const name=document.getElementById('editEmpName').value.trim();
+      await updateDoc(doc(db,"users",document.getElementById('editEmpUid').value),{ name, dept:document.getElementById('editEmpDept').value.trim(), baseSalary:Number(document.getElementById('editEmpSalary').value), shiftType:document.getElementById('editEmpShiftType').value, offDay:Number(document.getElementById('editEmpOffDay').value), role:document.getElementById('editEmpRole').value, leaveBalance:Number(document.getElementById('editEmpLeaveBal').value), timeBalance:Number(document.getElementById('editEmpTimeBal').value), compHours:Number(document.getElementById('editEmpCompHours').value) });
+      await logAudit('تعديل موظف',name); closeModal('editEmployeeModal'); showToast('تم الحفظ ✓');
     };
-
     window.resendResetLink = async (email) => { try{ await sendPasswordResetEmail(auth,email); showToast(`تم الإرسال لـ ${email}`); }catch{ showToast('تعذر الإرسال'); } };
-    window.openRemoveEmpModal = (uid) => { if(uid===currentUser.uid) return showToast('لا يمكنك حذف نفسك'); const u=usersList.find(x=>x.uid===uid); if(!u) return; pendingRemoveUid=uid; document.getElementById('confirmRemoveText').innerHTML=`إزالة <strong>${u.name}</strong>؟`; openModal('confirmRemoveModal'); };
-    window.confirmRemoveEmployee = async () => { const u=usersList.find(x=>x.uid===pendingRemoveUid); await deleteDoc(doc(db,"users",pendingRemoveUid)); await logAudit('إزالة موظف', u?.name||pendingRemoveUid); closeModal('confirmRemoveModal'); pendingRemoveUid=null; showToast('تمت الإزالة ✓'); };
+    window.openRemoveEmpModal = (uid) => { if(uid===currentUser.uid)return showToast('لا يمكنك حذف نفسك'); const u=usersList.find(x=>x.uid===uid); if(!u)return; pendingRemoveUid=uid; document.getElementById('confirmRemoveText').innerHTML=`إزالة <strong>${u.name}</strong>؟`; openModal('confirmRemoveModal'); };
+    window.confirmRemoveEmployee = async () => { const u=usersList.find(x=>x.uid===pendingRemoveUid); await deleteDoc(doc(db,"users",pendingRemoveUid)); await logAudit('إزالة موظف',u?.name||pendingRemoveUid); closeModal('confirmRemoveModal'); pendingRemoveUid=null; showToast('تمت الإزالة ✓'); };
 
     onAuthStateChanged(auth, async (user) => {
       unsubs.forEach(u=>u()); unsubs=[];
@@ -459,328 +329,195 @@
       const snap = await getDoc(doc(db,"users",user.uid));
       if(!snap.exists()){ await signOut(auth); showToast('تم إيقاف حسابك'); return; }
       const i = snap.data();
-      currentUser = { uid:user.uid, name:i.name||user.email, email:i.email||user.email, role:i.role||'employee', dept:i.dept||'FTTH', baseSalary:i.baseSalary??600000, shiftType:i.shiftType||'صباحي', offDay:i.offDay??5, leaveBalance:i.leaveBalance??2, timeBalance:i.timeBalance??6, compHours:i.compHours??0, initials:(i.name||'MN').trim().slice(0,2) };
+      currentUser = { uid:user.uid, name:i.name||user.email, email:i.email||user.email, role:i.role||'employee', dept:i.dept||'FTTH', baseSalary:i.baseSalary??600000, shiftType:i.shiftType||'صباحي', offDay:i.offDay??5, leaveBalance:i.leaveBalance??2, timeBalance:i.timeBalance??6, compHours:i.compHours??0, lastResetCycle:i.lastResetCycle||0, initials:(i.name||'MN').trim().slice(0,2) };
       document.getElementById('loginView').style.display='none'; document.getElementById('appView').style.display='block';
       document.getElementById('btnNewAnnounce').style.display = currentUser.role==='manager'?'inline-flex':'none';
       syncHeaderAndSidebar(); startRealtimeListeners(); navigateTo(currentUser.role==='manager'?'mgr-home':'emp-home');
     });
 
     function startRealtimeListeners() {
-      const sortD = (a)=>a.sort((x,y)=>(y.createdAt||0)-(x.createdAt||0)), isMgr = currentUser.role==='manager';
+      const sortD=(a)=>a.sort((x,y)=>(y.createdAt||0)-(x.createdAt||0)), isMgr=currentUser.role==='manager';
       unsubs.push(onSnapshot(doc(db,"settings","work_policy"), d => {
-        if(d.exists()){ workPolicy = d.data();
-          document.getElementById('polMornStart').value=workPolicy.morningStart||'08:30'; document.getElementById('polMornEnd').value=workPolicy.morningEnd||'16:00';
-          document.getElementById('polEveStart').value=workPolicy.eveningStart||'15:00'; document.getElementById('polEveEnd').value=workPolicy.eveningEnd||'22:30';
-          document.getElementById('polLeaves').value=workPolicy.monthlyLeaves??2; document.getElementById('polHours').value=workPolicy.monthlyHours??6; document.getElementById('polMins').value=workPolicy.monthlyMins??100;
-          renderBalancesAndPerformance(); renderProfile();
-        }
+        if(d.exists()){ workPolicy=d.data(); document.getElementById('polMornStart').value=workPolicy.morningStart||'08:30'; document.getElementById('polMornEnd').value=workPolicy.morningEnd||'16:00'; document.getElementById('polEveStart').value=workPolicy.eveningStart||'15:00'; document.getElementById('polEveEnd').value=workPolicy.eveningEnd||'22:30'; document.getElementById('polLeaves').value=workPolicy.monthlyLeaves??2; document.getElementById('polHours').value=workPolicy.monthlyHours??6; document.getElementById('polMins').value=workPolicy.monthlyMins??100; renderBalancesAndPerformance(); renderProfile(); }
       },()=>{}));
-      unsubs.push(onSnapshot(doc(db,"users",currentUser.uid), d => {
-        if(d.exists()&&currentUser){ const dt=d.data(); Object.assign(currentUser,{name:dt.name||currentUser.name,dept:dt.dept||currentUser.dept,baseSalary:dt.baseSalary??600000,shiftType:dt.shiftType||'صباحي',offDay:dt.offDay??5,leaveBalance:dt.leaveBalance??workPolicy.monthlyLeaves??2,timeBalance:dt.timeBalance??workPolicy.monthlyHours??6,compHours:dt.compHours??0}); renderAll(); }
+
+      unsubs.push(onSnapshot(doc(db,"users",currentUser.uid), async (d) => {
+        if(d.exists() && currentUser){
+          const dt = d.data();
+          if(!resettingSelf && (dt.lastResetCycle || 0) !== getCycleInfo().cycleId){
+            resettingSelf = true;
+            await ensureUserCycleReset(currentUser.uid, dt).catch(()=>{});
+            resettingSelf = false;
+            return;
+          }
+          Object.assign(currentUser, { name:dt.name||currentUser.name, dept:dt.dept||currentUser.dept, baseSalary:dt.baseSalary??600000, shiftType:dt.shiftType||'صباحي', offDay:dt.offDay??5, leaveBalance:dt.leaveBalance??workPolicy.monthlyLeaves??2, timeBalance:dt.timeBalance??workPolicy.monthlyHours??6, compHours:dt.compHours??0, lastResetCycle:dt.lastResetCycle||0 });
+          renderAll();
+        }
       }));
-      const sub = (col, setter, targetField='uid') => {
-        const q = isMgr ? collection(db,col) : query(collection(db,col), where(targetField,"==",currentUser.uid));
-        unsubs.push(onSnapshot(q, s => { setter(sortD(s.docs.map(d=>({id:d.id,...d.data()})))); renderAll(); }, ()=>{}));
-      };
-      sub("leaves", v=>leavesData=v); sub("online_requests", v=>onlineData=v); sub("overtime_requests", v=>overtimeData=v);
-      sub("attendance", v=>attendanceData=v); sub("bonuses", v=>bonusesData=v); sub("warnings", v=>warningsData=v);
-      sub("notifications", v=>notificationsData=v, "targetUid"); sub("hr_requests", v=>hrReqData=v);
-      sub("loans", v=>loansData=v); sub("assets", v=>assetsData=v); sub("tasks", v=>tasksData=v);
-      unsubs.push(onSnapshot(collection(db,"announcements"), s => { announcementsData=sortD(s.docs.map(d=>({id:d.id,...d.data()}))); renderAnnouncements(); },()=>{}));
+
+      const sub=(col,setter,tf='uid')=>{ const q=isMgr?collection(db,col):query(collection(db,col),where(tf,"==",currentUser.uid)); unsubs.push(onSnapshot(q,s=>{setter(sortD(s.docs.map(d=>({id:d.id,...d.data()}))));renderAll();},()=>{})); };
+      sub("leaves",v=>leavesData=v); sub("online_requests",v=>onlineData=v); sub("overtime_requests",v=>overtimeData=v); sub("attendance",v=>attendanceData=v); sub("bonuses",v=>bonusesData=v); sub("warnings",v=>warningsData=v); sub("notifications",v=>notificationsData=v,"targetUid"); sub("hr_requests",v=>hrReqData=v); sub("loans",v=>loansData=v); sub("assets",v=>assetsData=v); sub("tasks",v=>tasksData=v);
+      unsubs.push(onSnapshot(collection(db,"announcements"),s=>{announcementsData=sortD(s.docs.map(d=>({id:d.id,...d.data()})));renderAnnouncements();},()=>{}));
+
       if(isMgr){
-        unsubs.push(onSnapshot(collection(db,"users"), s => { usersList=s.docs.map(d=>({uid:d.id,...d.data()})); renderUsersTable(); renderAll(); }));
-        unsubs.push(onSnapshot(collection(db,"audit_logs"), s => { auditData=sortD(s.docs.map(d=>({id:d.id,...d.data()}))); renderAudit(); },()=>{}));
+        unsubs.push(onSnapshot(collection(db,"users"), async (s) => {
+          usersList = s.docs.map(d=>({uid:d.id,...d.data()}));
+          // تجديد تلقائي لأرصدة كل الموظفين عند دخول يوم 25 من كل شهر
+          const cid = getCycleInfo().cycleId;
+          for(const u of usersList){ if((u.lastResetCycle||0) !== cid) ensureUserCycleReset(u.uid, u).catch(()=>{}); }
+          renderUsersTable(); renderAll();
+        }));
+        unsubs.push(onSnapshot(collection(db,"audit_logs"),s=>{auditData=sortD(s.docs.map(d=>({id:d.id,...d.data()})));renderAudit();},()=>{}));
       }
     }
 
-    // حساب البصمة (التأخير في الدخول + الخروج المبكر قبل نهاية الشفت)
     function getGPS(){ return new Promise(r=>{ if(!navigator.geolocation)return r('GPS غير مدعوم'); navigator.geolocation.getCurrentPosition(p=>r(`${p.coords.latitude.toFixed(4)}, ${p.coords.longitude.toFixed(4)}`),()=>r('غير مفعل'),{enableHighAccuracy:true,timeout:4500}); }); }
     window.recordFingerprint = async (kind) => {
       if(!navigator.onLine) return showToast('لا يوجد إنترنت!');
-      const now = new Date(), today = now.toLocaleDateString('en-CA'), timeStr = now.toLocaleTimeString('ar-IQ',{hour:'2-digit',minute:'2-digit'});
-      const docId = `${currentUser.uid}_${today}`, ex = attendanceData.find(a=>a.id===docId), st = getUserShiftTimes(currentUser);
-      showToast('جاري تسجيل البصمة...'); const loc = await getGPS();
-      const nowMins = now.getHours()*60 + now.getMinutes();
+      const now=new Date(), today=now.toLocaleDateString('en-CA'), timeStr=now.toLocaleTimeString('ar-IQ',{hour:'2-digit',minute:'2-digit'});
+      const docId=`${currentUser.uid}_${today}`, ex=attendanceData.find(a=>a.id===docId), st=getUserShiftTimes(currentUser);
+      showToast('جاري تسجيل البصمة...'); const loc=await getGPS(), nowMins=now.getHours()*60+now.getMinutes();
       if(kind==='in'){
         if(ex) return showToast('تم تسجيل الدخول مسبقاً اليوم');
-        const [sh,sm] = st.start.split(':').map(Number);
-        const lateMins = Math.max(0, nowMins - (sh*60+sm));
-        await setDoc(doc(db,"attendance",docId), { uid:currentUser.uid, emp:currentUser.name, dept:currentUser.dept, date:today, checkIn:timeStr, checkOut:'--:--', lateMins, earlyMins:0, penaltyMins:lateMins, locationIn:loc, locationOut:'-', createdAt:Date.now() });
-        showToast(lateMins>0?`تم الدخول (تأخير ${lateMins} د)`:'تم تسجيل الدخول في الموعد ✓');
+        const [sh,sm]=st.start.split(':').map(Number), lateMins=Math.max(0,nowMins-(sh*60+sm));
+        await setDoc(doc(db,"attendance",docId),{uid:currentUser.uid,emp:currentUser.name,dept:currentUser.dept,date:today,checkIn:timeStr,checkOut:'--:--',lateMins,earlyMins:0,penaltyMins:lateMins,locationIn:loc,locationOut:'-',createdAt:Date.now()});
+        showToast(lateMins>0?`تم الدخول (تأخير ${lateMins} د)`:'تم الدخول في الموعد ✓');
       } else {
         if(!ex) return showToast('سجّل الدخول أولاً');
-        const [eh,em] = st.end.split(':').map(Number);
-        const earlyMins = Math.max(0, (eh*60+em) - nowMins);
-        const penaltyMins = Number(ex.lateMins||0) + earlyMins;
-        await updateDoc(doc(db,"attendance",docId), { checkOut:timeStr, locationOut:loc, earlyMins, penaltyMins });
-        showToast(earlyMins>0?`خروج مبكر (${earlyMins} د خُصمت من الـ 100 دقيقة)`:'تم تسجيل الخروج ✓');
+        const [eh,em]=st.end.split(':').map(Number), earlyMins=Math.max(0,(eh*60+em)-nowMins), penaltyMins=Number(ex.lateMins||0)+earlyMins;
+        await updateDoc(doc(db,"attendance",docId),{checkOut:timeStr,locationOut:loc,earlyMins,penaltyMins});
+        showToast(earlyMins>0?`خروج مبكر (${earlyMins} د خُصمت من الدورة)`:'تم تسجيل الخروج ✓');
       }
     };
 
-    // حساب الراتب الصافي
     function calcPayroll(u, ym) {
-      const mMatch = (d) => !ym || (d||'').startsWith(ym);
-      const base = Number(u.baseSalary ?? 600000);
-      const bSum = bonusesData.filter(b=>b.uid===u.uid && mMatch(b.month || new Date(b.createdAt||0).toLocaleDateString('en-CA'))).reduce((s,x)=>s+Number(x.amount||0),0);
-      const otH = overtimeData.filter(o=>o.uid===u.uid && o.status==='مقبولة' && mMatch(o.date)).reduce((s,x)=>s+Number(x.hours||0),0);
-      const otPay = Math.round(otH * (base / 208));
-      const wSum = warningsData.filter(w=>w.uid===u.uid && mMatch(w.month || new Date(w.createdAt||0).toLocaleDateString('en-CA'))).reduce((s,x)=>s+Number(x.amount||0),0);
-      const lSum = loansData.filter(l=>l.uid===u.uid && l.status==='مقبولة' && mMatch(l.month)).reduce((s,x)=>s+Number(x.amount||0),0);
-      const unp = leavesData.filter(l=>l.uid===u.uid && l.status==='مقبولة' && l.type==='غير مدفوعة' && mMatch(l.date)).length;
-      const unpDeduct = Math.round(unp * (base / 30));
-      const net = Math.max(0, Math.round(base + bSum + otPay - wSum - lSum - unpDeduct));
-      return { base, bSum, otH, otPay, wSum, lSum, unpDeduct, net };
+      const m=(d)=>!ym||(d||'').startsWith(ym), base=Number(u.baseSalary??600000);
+      const bSum=bonusesData.filter(b=>b.uid===u.uid&&m(b.month||new Date(b.createdAt||0).toLocaleDateString('en-CA'))).reduce((s,x)=>s+Number(x.amount||0),0);
+      const otH=overtimeData.filter(o=>o.uid===u.uid&&o.status==='مقبولة'&&m(o.date)).reduce((s,x)=>s+Number(x.hours||0),0), otPay=Math.round(otH*(base/208));
+      const wSum=warningsData.filter(w=>w.uid===u.uid&&m(w.month||new Date(w.createdAt||0).toLocaleDateString('en-CA'))).reduce((s,x)=>s+Number(x.amount||0),0);
+      const lSum=loansData.filter(l=>l.uid===u.uid&&l.status==='مقبولة'&&m(l.month)).reduce((s,x)=>s+Number(x.amount||0),0);
+      const unp=leavesData.filter(l=>l.uid===u.uid&&l.status==='مقبولة'&&l.type==='غير مدفوعة'&&m(l.date)).length, unpDeduct=Math.round(unp*(base/30));
+      return { base, bSum, otH, otPay, wSum, lSum, unpDeduct, net:Math.max(0,Math.round(base+bSum+otPay-wSum-lSum-unpDeduct)) };
     }
 
     window.renderEmpPayroll = () => {
-      if(!currentUser) return;
-      const ym = document.getElementById('empPayMonth')?.value || curMonth, p = calcPayroll(currentUser, ym);
-      document.getElementById('empNetSalaryCard').textContent = p.net.toLocaleString() + ' د.ع';
-      document.getElementById('empPayrollSummary').innerHTML = `
-        <div class="payslip-row"><span>الراتب الأساسي</span><strong>${p.base.toLocaleString()} د.ع</strong></div>
-        <div class="payslip-row"><span>المكافآت (+)</span><strong style="color:var(--emerald)">+${p.bSum.toLocaleString()} د.ع</strong></div>
-        <div class="payslip-row"><span>الساعات الإضافية (${p.otH} ساعة) (+)</span><strong style="color:var(--emerald)">+${p.otPay.toLocaleString()} د.ع</strong></div>
-        <div class="payslip-row"><span>الخصومات والإنذارات (−)</span><strong style="color:var(--coral)">-${p.wSum.toLocaleString()} د.ع</strong></div>
-        <div class="payslip-row"><span>السُلف المالية المعتمدة (−)</span><strong style="color:var(--coral)">-${p.lSum.toLocaleString()} د.ع</strong></div>
-        <div class="payslip-row"><span>إجازات غير مدفوعة (−)</span><strong style="color:var(--coral)">-${p.unpDeduct.toLocaleString()} د.ع</strong></div>
-        <div class="payslip-row" style="border:none;font-size:1.1rem;padding-top:12px"><strong>صافي الراتب المستحق:</strong><strong style="color:var(--primary)">${p.net.toLocaleString()} د.ع</strong></div>
-      `;
+      if(!currentUser)return; const ym=document.getElementById('empPayMonth')?.value||curMonth, p=calcPayroll(currentUser,ym);
+      document.getElementById('empNetSalaryCard').textContent=p.net.toLocaleString()+' د.ع';
+      document.getElementById('empPayrollSummary').innerHTML=`<div class="payslip-row"><span>الراتب الأساسي</span><strong>${p.base.toLocaleString()} د.ع</strong></div><div class="payslip-row"><span>المكافآت (+)</span><strong style="color:var(--emerald)">+${p.bSum.toLocaleString()} د.ع</strong></div><div class="payslip-row"><span>الإضافي (${p.otH} س) (+)</span><strong style="color:var(--emerald)">+${p.otPay.toLocaleString()} د.ع</strong></div><div class="payslip-row"><span>الخصومات (−)</span><strong style="color:var(--coral)">-${p.wSum.toLocaleString()} د.ع</strong></div><div class="payslip-row"><span>السُلف (−)</span><strong style="color:var(--coral)">-${p.lSum.toLocaleString()} د.ع</strong></div><div class="payslip-row"><span>غير مدفوعة (−)</span><strong style="color:var(--coral)">-${p.unpDeduct.toLocaleString()} د.ع</strong></div><div class="payslip-row" style="border:none;font-size:1.1rem;padding-top:12px"><strong>الصافي:</strong><strong style="color:var(--primary)">${p.net.toLocaleString()} د.ع</strong></div>`;
     };
+    window.renderMgrPayroll = () => { if(currentUser?.role!=='manager')return; const ym=document.getElementById('mgrPayMonth')?.value||curMonth; document.getElementById('mgrPayrollBody').innerHTML=usersList.map(u=>{const p=calcPayroll(u,ym); return `<tr><td><strong>${u.name}</strong><br><small>${u.dept}</small></td><td>${p.base.toLocaleString()}</td><td style="color:var(--emerald)">+${(p.bSum+p.otPay).toLocaleString()}</td><td style="color:var(--coral)">-${(p.wSum+p.lSum+p.unpDeduct).toLocaleString()}</td><td><strong>${p.net.toLocaleString()} د.ع</strong></td><td><button class="btn-outline" onclick="openPayslip('${u.uid}','${ym}')">🖨️ PDF</button></td></tr>`;}).join(''); };
+    window.openPayslip = (uid, ymArg) => { const u=uid===currentUser.uid?currentUser:usersList.find(x=>x.uid===uid); if(!u)return; const ym=ymArg||document.getElementById('empPayMonth')?.value||curMonth, p=calcPayroll(u,ym); document.getElementById('payslipPrintContent').innerHTML=`<div style="text-align:center;margin-bottom:14px"><h2>Madar net HR</h2><p>كشف راتب شهر ${ym}</p></div><div class="payslip-row"><span>الموظف:</span><strong>${u.name}</strong></div><div class="payslip-row"><span>القسم:</span><strong>${u.dept}</strong></div><div class="payslip-row"><span>الأساسي:</span><strong>${p.base.toLocaleString()} د.ع</strong></div><div class="payslip-row"><span>مكافآت + إضافي:</span><strong>+${(p.bSum+p.otPay).toLocaleString()} د.ع</strong></div><div class="payslip-row"><span>خصومات + سلف:</span><strong>-${(p.wSum+p.lSum+p.unpDeduct).toLocaleString()} د.ع</strong></div><div class="payslip-row" style="font-size:1.15rem;border:none;padding-top:12px"><strong>الصافي للدفع:</strong><strong>${p.net.toLocaleString()} د.ع</strong></div>`; openModal('payslipModal'); };
 
-    window.renderMgrPayroll = () => {
-      if(currentUser?.role!=='manager') return;
-      const ym = document.getElementById('mgrPayMonth')?.value || curMonth;
-      document.getElementById('mgrPayrollBody').innerHTML = usersList.map(u => {
-        const p = calcPayroll(u, ym);
-        return `<tr><td><strong>${u.name}</strong><br><small>${u.dept}</small></td><td>${p.base.toLocaleString()}</td><td style="color:var(--emerald)">+${(p.bSum+p.otPay).toLocaleString()}</td><td style="color:var(--coral)">-${(p.wSum+p.lSum+p.unpDeduct).toLocaleString()}</td><td><strong>${p.net.toLocaleString()} د.ع</strong></td><td><button class="btn-outline" onclick="openPayslip('${u.uid}','${ym}')">🖨️ PDF</button></td></tr>`;
-      }).join('');
-    };
-
-    window.openPayslip = (uid, ymArg) => {
-      const u = uid===currentUser.uid ? currentUser : usersList.find(x=>x.uid===uid); if(!u) return;
-      const ym = ymArg || document.getElementById('empPayMonth')?.value || curMonth, p = calcPayroll(u, ym);
-      document.getElementById('payslipPrintContent').innerHTML = `
-        <div style="text-align:center;margin-bottom:14px"><h2>Madar net HR</h2><p>كشف راتب شهر ${ym}</p></div>
-        <div class="payslip-row"><span>الموظف:</span><strong>${u.name}</strong></div>
-        <div class="payslip-row"><span>القسم:</span><strong>${u.dept}</strong></div>
-        <div class="payslip-row"><span>الراتب الأساسي:</span><strong>${p.base.toLocaleString()} د.ع</strong></div>
-        <div class="payslip-row"><span>المكافآت + الإضافي:</span><strong>+${(p.bSum+p.otPay).toLocaleString()} د.ع</strong></div>
-        <div class="payslip-row"><span>الخصومات + السلف + غير المدفوع:</span><strong>-${(p.wSum+p.lSum+p.unpDeduct).toLocaleString()} د.ع</strong></div>
-        <div class="payslip-row" style="font-size:1.15rem;border:none;padding-top:12px"><strong>الصافي للدفع:</strong><strong>${p.net.toLocaleString()} د.ع</strong></div>
-      `;
-      openModal('payslipModal');
-    };
-
+    // تحسب الدقائق والتقييم للدورة الحالية فقط (من 25 إلى 24) فتتجدد تلقائياً ولا تتراكم
     function renderBalancesAndPerformance() {
-      if(!currentUser) return;
-      const allowed = Number(workPolicy.monthlyMins??100), st = getUserShiftTimes(currentUser);
-      document.getElementById('empShiftTypeLabel').textContent = currentUser.shiftType||'صباحي';
-      document.getElementById('empShiftLabel').textContent = `${st.start} - ${st.end}`;
-      document.getElementById('empAllowedMinsLabel').textContent = `${allowed} دقيقة (تأخير + خروج مبكر)`;
-      document.getElementById('empLeaveBal').textContent = `${currentUser.leaveBalance} يوم`;
-      document.getElementById('empTimeBal').textContent = `${currentUser.timeBalance} ساعات`;
-      document.getElementById('empCompHours').textContent = `${currentUser.compHours} ساعة`;
-      const penMins = attendanceData.filter(a=>a.uid===currentUser.uid && (a.date||'').startsWith(curMonth)).reduce((s,a)=>s+Number(a.lateMins||0)+Number(a.earlyMins||0),0);
-      const remMins = Math.max(0, allowed - penMins);
-      document.getElementById('empLateTotal').textContent = `${penMins} دقيقة`;
-      document.getElementById('empRemainMins').textContent = remMins;
-      document.getElementById('donutCircle').style.strokeDashoffset = (502.65 * (1 - (allowed>0?remMins/allowed:0))).toFixed(2);
-      const myWarn = warningsData.filter(w=>w.uid===currentUser.uid).length;
-      document.getElementById('empPerfValue').textContent = `${Math.max(50, 100 - penMins * 0.25 - myWarn * 5).toFixed(2)} %`;
+      if(!currentUser)return;
+      const allowed=Number(workPolicy.monthlyMins??100), st=getUserShiftTimes(currentUser), cyc=getCycleInfo();
+      document.getElementById('empShiftTypeLabel').textContent=currentUser.shiftType||'صباحي';
+      document.getElementById('empShiftLabel').textContent=`${st.start} - ${st.end}`;
+      document.getElementById('empCycleLabel').textContent=`${cyc.startStr} → ${cyc.endStr}`;
+      const mgrCL = document.getElementById('mgrCycleLabel'); if(mgrCL) mgrCL.textContent = `الدورة الحالية: ${cyc.startStr} إلى ${cyc.endStr} (تتجدد يوم 25)`;
+      document.getElementById('empAllowedMinsLabel').textContent=`${allowed} دقيقة للدورة (تتجدد يوم 25)`;
+      document.getElementById('empLeaveBal').textContent=`${currentUser.leaveBalance} يوم`;
+      document.getElementById('empTimeBal').textContent=`${currentUser.timeBalance} ساعات`;
+      document.getElementById('empCompHours').textContent=`${currentUser.compHours} ساعة`;
+      const penMins=attendanceData.filter(a=>a.uid===currentUser.uid && isInCurrentCycle(a.date)).reduce((s,a)=>s+Number(a.lateMins||0)+Number(a.earlyMins||0),0);
+      const remMins=Math.max(0, allowed - penMins);
+      document.getElementById('empLateTotal').textContent=`${penMins} دقيقة`;
+      document.getElementById('empRemainMins').textContent=remMins;
+      document.getElementById('donutCircle').style.strokeDashoffset=(502.65*(1-(allowed>0?remMins/allowed:0))).toFixed(2);
+      const cycWarn=warningsData.filter(w=>w.uid===currentUser.uid && isInCurrentCycle(w.date||new Date(w.createdAt||0).toLocaleDateString('en-CA'))).length;
+      document.getElementById('empPerfValue').textContent=`${Math.max(50,100-penMins*0.25-cycWarn*5).toFixed(2)} %`;
     }
 
     function syncHeaderAndSidebar() {
-      document.getElementById('topUserName').textContent = currentUser.name; document.getElementById('topUserEmail').textContent = currentUser.email; document.getElementById('topAvatar').textContent = currentUser.initials;
-      const badge = document.getElementById('roleBadge'), sb = document.getElementById('sidebar'), act = document.querySelector('.page-view.active')?.id?.replace('page-','');
+      document.getElementById('topUserName').textContent=currentUser.name; document.getElementById('topUserEmail').textContent=currentUser.email; document.getElementById('topAvatar').textContent=currentUser.initials;
+      const badge=document.getElementById('roleBadge'), sb=document.getElementById('sidebar'), act=document.querySelector('.page-view.active')?.id?.replace('page-','');
       const pL=leavesData.filter(x=>x.status==='معلقة').length, pLn=loansData.filter(x=>x.status==='معلقة').length, pOt=overtimeData.filter(x=>x.status==='معلقة').length;
-      const sumBox = `<div style="padding:10px 12px;margin-bottom:8px;border-radius:12px;background:var(--bg-soft);border:1px solid var(--border);font-size:.82rem"><strong>${currentUser.name}</strong><br><small style="color:var(--text-muted)">${currentUser.role==='manager'?'المدير 🛡️':'الموظف 👤'}</small></div>`;
+      const sumBox=`<div style="padding:10px 12px;margin-bottom:8px;border-radius:12px;background:var(--bg-soft);border:1px solid var(--border);font-size:.82rem"><strong>${currentUser.name}</strong><br><small style="color:var(--text-muted)">${currentUser.role==='manager'?'المدير 🛡️':'الموظف 👤'}</small></div>`;
       if(currentUser.role==='manager'){
         badge.textContent='وضع المدير 🛡️'; badge.classList.add('manager');
-        sb.innerHTML = sumBox + `
-          <button class="nav-item" data-page="mgr-home" onclick="navigateTo('mgr-home')">📊 الرئيسية</button>
-          <button class="nav-item" data-page="mgr-analytics" onclick="navigateTo('mgr-analytics')">📈 التحليلات</button>
-          <div class="nav-title">الموافقات والمهام</div>
-          <button class="nav-item" data-page="mgr-leaves" onclick="navigateTo('mgr-leaves')">✅ الإجازات ${pL?`<span class="nav-badge">${pL}</span>`:''}</button>
-          <button class="nav-item" data-page="mgr-online" onclick="navigateTo('mgr-online')">💻 الأونلاين</button>
-          <button class="nav-item" data-page="mgr-overtime" onclick="navigateTo('mgr-overtime')">⏱️ الإضافي ${pOt?`<span class="nav-badge">${pOt}</span>`:''}</button>
-          <button class="nav-item" data-page="mgr-loans" onclick="navigateTo('mgr-loans')">💳 السلف والعهدة ${pLn?`<span class="nav-badge">${pLn}</span>`:''}</button>
-          <button class="nav-item" data-page="mgr-tasks" onclick="navigateTo('mgr-tasks')">📋 المهام اليومية</button>
-          <button class="nav-item" data-page="mgr-hr-requests" onclick="navigateTo('mgr-hr-requests')">✉️ الطلبات والمقترحات</button>
-          <div class="nav-title">الموارد والرواتب</div>
-          <button class="nav-item" data-page="mgr-payroll" onclick="navigateTo('mgr-payroll')">💵 الرواتب والـ PDF</button>
-          <button class="nav-item" data-page="mgr-attendance" onclick="navigateTo('mgr-attendance')">👆 البصمات</button>
-          <button class="nav-item" data-page="mgr-roster" onclick="navigateTo('mgr-roster')">🗓️ المناوبات</button>
-          <button class="nav-item" data-page="mgr-employees" onclick="navigateTo('mgr-employees')">👥 الموظفون</button>
-          <button class="nav-item" data-page="mgr-audit" onclick="navigateTo('mgr-audit')">🛡️ سجل الرقابة</button>
-          <button class="nav-item" data-page="announcements" onclick="navigateTo('announcements')">📢 التعميمات</button>
-          <button class="nav-item" data-page="profile" onclick="navigateTo('profile')">👤 ملفي الشخصي</button>`;
+        sb.innerHTML=sumBox+`<button class="nav-item" data-page="mgr-home" onclick="navigateTo('mgr-home')">📊 الرئيسية</button><button class="nav-item" data-page="mgr-analytics" onclick="navigateTo('mgr-analytics')">📈 التحليلات</button><div class="nav-title">الموافقات والمهام</div><button class="nav-item" data-page="mgr-leaves" onclick="navigateTo('mgr-leaves')">✅ الإجازات ${pL?`<span class="nav-badge">${pL}</span>`:''}</button><button class="nav-item" data-page="mgr-online" onclick="navigateTo('mgr-online')">💻 الأونلاين</button><button class="nav-item" data-page="mgr-overtime" onclick="navigateTo('mgr-overtime')">⏱️ الإضافي ${pOt?`<span class="nav-badge">${pOt}</span>`:''}</button><button class="nav-item" data-page="mgr-loans" onclick="navigateTo('mgr-loans')">💳 السلف والعهدة ${pLn?`<span class="nav-badge">${pLn}</span>`:''}</button><button class="nav-item" data-page="mgr-tasks" onclick="navigateTo('mgr-tasks')">📋 المهام اليومية</button><button class="nav-item" data-page="mgr-hr-requests" onclick="navigateTo('mgr-hr-requests')">✉️ الطلبات والمقترحات</button><div class="nav-title">الموارد والرواتب</div><button class="nav-item" data-page="mgr-payroll" onclick="navigateTo('mgr-payroll')">💵 الرواتب والـ PDF</button><button class="nav-item" data-page="mgr-attendance" onclick="navigateTo('mgr-attendance')">👆 البصمات</button><button class="nav-item" data-page="mgr-roster" onclick="navigateTo('mgr-roster')">🗓️ المناوبات</button><button class="nav-item" data-page="mgr-employees" onclick="navigateTo('mgr-employees')">👥 الموظفون</button><button class="nav-item" data-page="mgr-audit" onclick="navigateTo('mgr-audit')">🛡️ سجل الرقابة</button><button class="nav-item" data-page="announcements" onclick="navigateTo('announcements')">📢 التعميمات</button><button class="nav-item" data-page="profile" onclick="navigateTo('profile')">👤 ملفي الشخصي</button>`;
       } else {
         badge.textContent='وضع الموظف 👤'; badge.classList.remove('manager');
-        sb.innerHTML = sumBox + `
-          <button class="nav-item" data-page="emp-home" onclick="navigateTo('emp-home')">🏠 الرئيسية</button>
-          <button class="nav-item" data-page="emp-tasks" onclick="navigateTo('emp-tasks')">📋 مهامي اليومية</button>
-          <div class="nav-title">الدوام والإجازات</div>
-          <button class="nav-item" data-page="emp-fingerprints" onclick="navigateTo('emp-fingerprints')">👆 بصماتي</button>
-          <button class="nav-item" data-page="emp-calendar" onclick="navigateTo('emp-calendar')">📆 التقويم الشهري</button>
-          <button class="nav-item" data-page="emp-leaves" onclick="navigateTo('emp-leaves')">📅 الأجازات</button>
-          <button class="nav-item" data-page="emp-online" onclick="navigateTo('emp-online')">💻 دوام أونلاين</button>
-          <div class="nav-title">المالية والطلبات</div>
-          <button class="nav-item" data-page="emp-payroll" onclick="navigateTo('emp-payroll')">💵 كشف الراتب</button>
-          <button class="nav-item" data-page="emp-loans" onclick="navigateTo('emp-loans')">💳 السلف والعهدة</button>
-          <button class="nav-item" data-page="emp-bonuses" onclick="navigateTo('emp-bonuses')">🎁 المكافئات</button>
-          <button class="nav-item" data-page="emp-warnings" onclick="navigateTo('emp-warnings')">⚠️ الخصومات</button>
-          <button class="nav-item" data-page="emp-overtime" onclick="navigateTo('emp-overtime')">⏱️ الساعات الإضافية</button>
-          <button class="nav-item" data-page="emp-hr-requests" onclick="navigateTo('emp-hr-requests')">✉️ الطلبات والمقترحات</button>
-          <div class="nav-title">النظام</div>
-          <button class="nav-item" data-page="announcements" onclick="navigateTo('announcements')">📢 التعميمات</button>
-          <button class="nav-item" data-page="notifications" onclick="navigateTo('notifications')">🔔 الإشعارات</button>
-          <button class="nav-item" data-page="profile" onclick="navigateTo('profile')">👤 ملفي الشخصي</button>`;
+        sb.innerHTML=sumBox+`<button class="nav-item" data-page="emp-home" onclick="navigateTo('emp-home')">🏠 الرئيسية</button><button class="nav-item" data-page="emp-tasks" onclick="navigateTo('emp-tasks')">📋 مهامي اليومية</button><div class="nav-title">الدوام والإجازات</div><button class="nav-item" data-page="emp-fingerprints" onclick="navigateTo('emp-fingerprints')">👆 بصماتي</button><button class="nav-item" data-page="emp-calendar" onclick="navigateTo('emp-calendar')">📆 التقويم الشهري</button><button class="nav-item" data-page="emp-leaves" onclick="navigateTo('emp-leaves')">📅 الأجازات</button><button class="nav-item" data-page="emp-online" onclick="navigateTo('emp-online')">💻 دوام أونلاين</button><div class="nav-title">المالية والطلبات</div><button class="nav-item" data-page="emp-payroll" onclick="navigateTo('emp-payroll')">💵 كشف الراتب</button><button class="nav-item" data-page="emp-loans" onclick="navigateTo('emp-loans')">💳 السلف والعهدة</button><button class="nav-item" data-page="emp-bonuses" onclick="navigateTo('emp-bonuses')">🎁 المكافئات</button><button class="nav-item" data-page="emp-warnings" onclick="navigateTo('emp-warnings')">⚠️ الخصومات</button><button class="nav-item" data-page="emp-overtime" onclick="navigateTo('emp-overtime')">⏱️ الساعات الإضافية</button><button class="nav-item" data-page="emp-hr-requests" onclick="navigateTo('emp-hr-requests')">✉️ الطلبات والمقترحات</button><div class="nav-title">النظام</div><button class="nav-item" data-page="announcements" onclick="navigateTo('announcements')">📢 التعميمات</button><button class="nav-item" data-page="notifications" onclick="navigateTo('notifications')">🔔 الإشعارات</button><button class="nav-item" data-page="profile" onclick="navigateTo('profile')">👤 ملفي الشخصي</button>`;
       }
-      if(act) document.querySelectorAll('.nav-item').forEach(el=>el.classList.toggle('active', el.dataset.page===act));
+      if(act) document.querySelectorAll('.nav-item').forEach(el=>el.classList.toggle('active',el.dataset.page===act));
     }
 
-    function statusBadge(st){
-      if(['مقبولة','موافق','تم الإنجاز','مُرجع'].includes(st)) return `<span class="badge b-success">✓ ${st}</span>`;
-      if(['مرفوضة','مرفوض'].includes(st)) return `<span class="badge b-danger">✕ ${st}</span>`;
-      if(['قيد التنفيذ','بحوزة الموظف'].includes(st)) return `<span class="badge b-info">⚙️ ${st}</span>`;
-      return `<span class="badge b-warning">⏳ ${st}</span>`;
-    }
-    const hasDeptConflict = (l) => l.status!=='مرفوضة' && leavesData.some(o=>o.id!==l.id && o.status!=='مرفوضة' && o.dept===l.dept && o.date===l.date);
-
+    function statusBadge(st){ if(['مقبولة','موافق','تم الإنجاز','مُرجع'].includes(st))return `<span class="badge b-success">✓ ${st}</span>`; if(['مرفوضة','مرفوض'].includes(st))return `<span class="badge b-danger">✕ ${st}</span>`; if(['قيد التنفيذ','بحوزة الموظف'].includes(st))return `<span class="badge b-info">⚙️ ${st}</span>`; return `<span class="badge b-warning">⏳ ${st}</span>`; }
+    const hasDeptConflict=(l)=>l.status!=='مرفوضة'&&leavesData.some(o=>o.id!==l.id&&o.status!=='مرفوضة'&&o.dept===l.dept&&o.date===l.date);
     function renderProfile(){ if(!currentUser)return; const st=getUserShiftTimes(currentUser); document.getElementById('profName').textContent=currentUser.name; document.getElementById('profEmail').textContent=currentUser.email; document.getElementById('profDept').textContent=currentUser.dept; document.getElementById('profShift').textContent=`${currentUser.shiftType} (${st.start}-${st.end}) • عطلة: ${DAYS_AR[currentUser.offDay??5]}`; document.getElementById('profSalary').textContent=`${Number(currentUser.baseSalary).toLocaleString()} د.ع`; }
-    function renderAnnouncements(){
-      if(!currentUser)return; const latest=announcementsData[0], box=document.getElementById('empAnnounceBox');
-      box.innerHTML=(latest && !(latest.readBy||[]).some(x=>x.startsWith(currentUser.uid+'|'))) ? `<div class="announce-banner"><div><strong>📢 تعميم: ${latest.title}</strong><p style="font-size:.85rem">${latest.body}</p></div><button class="btn-anim btn-approve" onclick="markAnnouncementRead('${latest.id}')">قرأت ✓</button></div>` : '';
-      document.getElementById('announcementsList').innerHTML = announcementsData.map(a=>{ const r=(a.readBy||[]).map(x=>x.split('|')[1]||x), ir=(a.readBy||[]).some(x=>x.startsWith(currentUser.uid+'|')); return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><strong>📢 ${a.title}</strong>${currentUser.role==='manager'?`<button class="icon-btn del" onclick="deleteDocByCol('announcements','${a.id}')">🗑️</button>`:(!ir?`<button class="btn-anim btn-approve" onclick="markAnnouncementRead('${a.id}')">قرأت ✓</button>`:`<span class="badge b-success">✓ مقروء</span>`)}</div><p style="margin-top:6px;font-size:.9rem">${a.body}</p>${currentUser.role==='manager'?`<small style="color:var(--text-muted)">👁️ قرأه (${r.length}): ${r.join('، ')||'لا أحد'}</small>`:''}</div>`; }).join('')||`<div class="card" style="text-align:center;color:var(--text-muted)">لا توجد تعميمات</div>`;
-    }
-    function renderAudit(){ document.getElementById('mgrAuditBody').innerHTML = auditData.map(a=>`<tr><td><strong>${a.by}</strong></td><td><span class="badge b-info">${a.action}</span></td><td>${a.details}</td><td><small>${a.time}</small></td></tr>`).join('')||`<tr><td colspan="4" style="text-align:center;padding:20px">لا توجد حركات مسجلة</td></tr>`; }
+    function renderAnnouncements(){ if(!currentUser)return; const latest=announcementsData[0], box=document.getElementById('empAnnounceBox'); box.innerHTML=(latest&&!(latest.readBy||[]).some(x=>x.startsWith(currentUser.uid+'|')))?`<div class="announce-banner"><div><strong>📢 تعميم: ${latest.title}</strong><p style="font-size:.85rem">${latest.body}</p></div><button class="btn-anim btn-approve" onclick="markAnnouncementRead('${latest.id}')">قرأت ✓</button></div>`:''; document.getElementById('announcementsList').innerHTML=announcementsData.map(a=>{const r=(a.readBy||[]).map(x=>x.split('|')[1]||x),ir=(a.readBy||[]).some(x=>x.startsWith(currentUser.uid+'|')); return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><strong>📢 ${a.title}</strong>${currentUser.role==='manager'?`<button class="icon-btn del" onclick="deleteDocByCol('announcements','${a.id}')">🗑️</button>`:(!ir?`<button class="btn-anim btn-approve" onclick="markAnnouncementRead('${a.id}')">قرأت ✓</button>`:`<span class="badge b-success">✓ مقروء</span>`)}</div><p style="margin-top:6px;font-size:.9rem">${a.body}</p>${currentUser.role==='manager'?`<small style="color:var(--text-muted)">👁️ (${r.length}): ${r.join('، ')||'لا أحد'}</small>`:''}</div>`;}).join('')||`<div class="card" style="text-align:center">لا توجد تعميمات</div>`; }
+    function renderAudit(){ document.getElementById('mgrAuditBody').innerHTML=auditData.map(a=>`<tr><td><strong>${a.by}</strong></td><td><span class="badge b-info">${a.action}</span></td><td>${a.details}</td><td><small>${a.time}</small></td></tr>`).join('')||`<tr><td colspan="4" style="text-align:center;padding:20px">لا توجد حركات</td></tr>`; }
+    window.renderCalendar=()=>{ if(!currentUser)return; const val=document.getElementById('calMonthPicker').value||curMonth,[y,m]=val.split('-').map(Number),fd=new Date(y,m-1,1).getDay(),dim=new Date(y,m,0).getDate(),off=currentUser.offDay??5; let h=DAYS_AR.map(n=>`<div class="cal-head">${n}</div>`).join(''); for(let i=0;i<fd;i++)h+=`<div class="cal-day empty"></div>`; for(let d=1;d<=dim;d++){ const ds=`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`,dow=new Date(y,m-1,d).getDay(),att=attendanceData.find(a=>a.uid===currentUser.uid&&a.date===ds),lv=leavesData.find(l=>l.uid===currentUser.uid&&l.status==='مقبولة'&&(l.date||'').startsWith(ds)); let c='',t=''; if(att){const pm=(att.lateMins||0)+(att.earlyMins||0);c=pm>0?'late':'present';t=pm>0?`-${pm}د`:att.checkIn;}else if(lv){c='leave';t=lv.type;}else if(dow===off){c='off';t='عطلة';} h+=`<div class="cal-day ${c}"><span>${d}</span><span class="cal-tag">${t}</span></div>`; } document.getElementById('calendarGrid').innerHTML=h; };
+    function renderPerfArchive(){ if(!currentUser)return; const now=new Date(); let h=''; for(let i=0;i<3;i++){ const dt=new Date(now.getFullYear(),now.getMonth()-i,1),ym=dt.toLocaleDateString('en-CA').slice(0,7),pen=attendanceData.filter(a=>a.uid===currentUser.uid&&(a.date||'').startsWith(ym)).reduce((s,a)=>s+Number(a.lateMins||0)+Number(a.earlyMins||0),0),pct=Math.max(50,100-pen*0.25).toFixed(1); h+=`<div class="bar-row"><div class="bar-meta"><span>شهر ${ym}</span><span>${pct}%</span></div><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div></div>`; } document.getElementById('perfArchiveBox').innerHTML=h; }
+    function renderRoster(){ if(currentUser?.role!=='manager')return; document.getElementById('mgrRosterBody').innerHTML=usersList.map(u=>{const off=u.offDay??5,st=getUserShiftTimes(u);let c='';for(let d=0;d<7;d++)c+=`<td>${d===off?'<span class="badge b-neutral">عطلة</span>':'<span class="badge b-success">دوام</span>'}</td>`;return `<tr><td><strong>${u.name}</strong></td><td>${u.dept||'-'}</td><td><span class="badge b-info">${u.shiftType||'صباحي'} (${st.start}-${st.end})</span></td>${c}<td><button class="icon-btn edit" onclick="openEditEmpModal('${u.uid}')">✏️</button></td></tr>`;}).join(''); }
+    function renderAnalytics(){ if(currentUser?.role!=='manager')return; const sc=usersList.filter(u=>u.role!=='manager').map(u=>{const att=attendanceData.filter(a=>a.uid===u.uid&&isInCurrentCycle(a.date)),pen=att.reduce((s,a)=>s+Number(a.lateMins||0)+Number(a.earlyMins||0),0);return {...u,attCount:att.length,pen,score:Number(Math.min(100,Math.max(0,100-pen*0.25+att.length*0.5)).toFixed(1))};}).sort((a,b)=>b.score-a.score); document.getElementById('mvpCard').innerHTML=sc[0]?`<div><small>🏆 الموظف المثالي للدورة الحالية</small><h2>${sc[0].name}</h2><small>${sc[0].dept} • حضور: ${sc[0].attCount} يوم</small></div><div class="perf-badge" style="font-size:1.2rem;padding:10px 20px">${sc[0].score}%</div>`:'<div>🏆 الموظف المثالي للدورة</div>'; const cnt={};leavesData.forEach(l=>cnt[l.type]=(cnt[l.type]||0)+1);const maxL=Math.max(1,...Object.values(cnt)); document.getElementById('chartLeaveTypes').innerHTML=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([t,c])=>`<div class="bar-row"><div class="bar-meta"><span>${t}</span><span>${c}</span></div><div class="bar-track"><div class="bar-fill" style="width:${(c/maxL*100).toFixed(0)}%"></div></div></div>`).join('')||'-'; const dp={};usersList.forEach(u=>{const d=u.dept||'عام';if(!dp[d])dp[d]=0;dp[d]+=attendanceData.filter(a=>a.uid===u.uid&&isInCurrentCycle(a.date)).length;});const maxD=Math.max(1,...Object.values(dp)); document.getElementById('chartDeptAttendance').innerHTML=Object.entries(dp).map(([d,v])=>`<div class="bar-row"><div class="bar-meta"><span>${d}</span><span>${v} بصمة</span></div><div class="bar-track"><div class="bar-fill" style="width:${(v/maxD*100).toFixed(0)}%;background:linear-gradient(90deg,#059669,#10b981)"></div></div></div>`).join(''); }
 
-    window.renderCalendar = () => {
-      if(!currentUser)return; const val=document.getElementById('calMonthPicker').value||curMonth, [y,m]=val.split('-').map(Number), fd=new Date(y,m-1,1).getDay(), dim=new Date(y,m,0).getDate(), off=currentUser.offDay??5;
-      let html=DAYS_AR.map(n=>`<div class="cal-head">${n}</div>`).join('');
-      for(let i=0;i<fd;i++) html+=`<div class="cal-day empty"></div>`;
-      for(let d=1;d<=dim;d++){
-        const ds=`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`, dow=new Date(y,m-1,d).getDay();
-        const att=attendanceData.find(a=>a.uid===currentUser.uid&&a.date===ds), lv=leavesData.find(l=>l.uid===currentUser.uid&&l.status==='مقبولة'&&(l.date||'').startsWith(ds));
-        let cls='',tag=''; if(att){const pm=(att.lateMins||0)+(att.earlyMins||0); cls=pm>0?'late':'present'; tag=pm>0?`-${pm}د`:att.checkIn;} else if(lv){cls='leave';tag=lv.type;} else if(dow===off){cls='off';tag='عطلة';}
-        html+=`<div class="cal-day ${cls}"><span>${d}</span><span class="cal-tag">${tag}</span></div>`;
-      }
-      document.getElementById('calendarGrid').innerHTML=html;
-    };
+    window.renderEmpLeaves=()=>{ const st=document.getElementById('empLeaveStatusFilter').value,tp=document.getElementById('empLeaveTypeFilter').value; document.getElementById('empLeavesBody').innerHTML=leavesData.filter(l=>l.uid===currentUser?.uid&&(st==='all'||l.status===st)&&(tp==='all'||l.type===tp)).map(l=>`<tr><td><strong>${l.emp}</strong></td><td>${l.dept}</td><td><span class="badge b-info">${l.type}</span></td><td>${l.duration}</td><td>${l.date}</td><td>${statusBadge(l.status)}</td><td>${l.note||'-'}</td><td>${l.status==='معلقة'?`<button class="icon-btn del" onclick="deleteDocByCol('leaves','${l.id}')">✕</button>`:'-'}</td></tr>`).join('')||`<tr><td colspan="8" style="text-align:center;padding:20px">لا توجد إجازات</td></tr>`; };
+    window.renderMgrLeaves=()=>{ const st=document.getElementById('mgrLeaveStatusFilter').value,tp=document.getElementById('mgrLeaveTypeFilter').value,s=(document.getElementById('mgrLeaveSearch')?.value||'').trim().toLowerCase(); document.getElementById('mgrLeavesBody').innerHTML=leavesData.filter(l=>(st==='all'||l.status===st)&&(tp==='all'||l.type===tp)&&(!s||(l.emp||'').toLowerCase().includes(s))).map(l=>`<tr><td><strong>${l.emp}</strong></td><td>${l.dept}</td><td><span class="badge b-info">${l.type}</span></td><td>${l.duration}</td><td>${l.date} ${hasDeptConflict(l)?'<br><span class="badge b-danger">⚠️ تداخل</span>':''}</td><td>${statusBadge(l.status)}</td><td>${l.status==='معلقة'?`<button class="btn-anim btn-approve" onclick="decideLeave('${l.id}','مقبولة')">✓</button> <button class="btn-anim btn-reject" onclick="decideLeave('${l.id}','مرفوضة')">✕</button>`:`<small>${l.note||''}</small>`}</td></tr>`).join('')||`<tr><td colspan="7" style="text-align:center;padding:20px">لا توجد طلبات</td></tr>`; document.getElementById('mgrQuickLeavesBody').innerHTML=leavesData.filter(l=>l.status==='معلقة').slice(0,5).map(l=>`<tr><td><strong>${l.emp}</strong></td><td>${l.dept}</td><td><span class="badge b-info">${l.type}</span></td><td>${l.duration}</td><td>${l.date}</td><td><button class="btn-anim btn-approve" onclick="decideLeave('${l.id}','مقبولة')">✓</button> <button class="btn-anim btn-reject" onclick="decideLeave('${l.id}','مرفوضة')">✕</button></td></tr>`).join('')||`<tr><td colspan="6" style="text-align:center;padding:20px;color:var(--emerald)">🎉 لا توجد طلبات معلقة</td></tr>`; };
+    window.renderUsersTable=()=>{ const s=(document.getElementById('mgrEmpSearch')?.value||'').trim().toLowerCase(); document.getElementById('mgrUsersBody').innerHTML=usersList.filter(u=>!s||(u.name||'').toLowerCase().includes(s)||(u.dept||'').toLowerCase().includes(s)).map(u=>`<tr><td><strong>${u.name}</strong></td><td>${u.email}</td><td>${u.dept}</td><td><small>${u.shiftType||'صباحي'} | راتب: <strong>${Number(u.baseSalary??600000).toLocaleString()}</strong> | إجازة: <strong>${u.leaveBalance??2}</strong> | زمنية: <strong>${u.timeBalance??6}</strong></small></td><td><span class="badge ${u.role==='manager'?'b-danger':'b-info'}">${u.role==='manager'?'مدير':'موظف'}</span></td><td style="display:flex;gap:6px"><button class="icon-btn edit" onclick="openEditEmpModal('${u.uid}')">✏️</button><button class="btn-outline" onclick="resendResetLink('${u.email}')">✉️</button>${u.uid!==currentUser?.uid?`<button class="icon-btn del" onclick="openRemoveEmpModal('${u.uid}')">🗑️</button>`:''}</td></tr>`).join(''); const opts=usersList.map(u=>`<option value="${u.uid}" data-name="${u.name}" data-dept="${u.dept||'FTTH'}">${u.name}</option>`).join(''); ['mgrTargetEmp','assetEmp','taskEmp'].forEach(id=>document.getElementById(id).innerHTML=opts); };
 
-    function renderPerfArchive(){
-      if(!currentUser)return; const now=new Date(); let html='';
-      for(let i=0;i<3;i++){ const dt=new Date(now.getFullYear(),now.getMonth()-i,1), ym=dt.toLocaleDateString('en-CA').slice(0,7); const pen=attendanceData.filter(a=>a.uid===currentUser.uid&&(a.date||'').startsWith(ym)).reduce((s,a)=>s+Number(a.lateMins||0)+Number(a.earlyMins||0),0); const pct=Math.max(50,100-pen*0.25).toFixed(1); html+=`<div class="bar-row"><div class="bar-meta"><span>شهر ${ym}</span><span>${pct}%</span></div><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div></div>`; }
-      document.getElementById('perfArchiveBox').innerHTML=html;
-    }
-
-    function renderRoster(){ if(currentUser?.role!=='manager')return; document.getElementById('mgrRosterBody').innerHTML=usersList.map(u=>{ const off=u.offDay??5, st=getUserShiftTimes(u); let c=''; for(let d=0;d<7;d++) c+=`<td>${d===off?'<span class="badge b-neutral">عطلة</span>':'<span class="badge b-success">دوام</span>'}</td>`; return `<tr><td><strong>${u.name}</strong></td><td>${u.dept||'-'}</td><td><span class="badge b-info">${u.shiftType||'صباحي'} (${st.start}-${st.end})</span></td>${c}<td><button class="icon-btn edit" onclick="openEditEmpModal('${u.uid}')">✏️</button></td></tr>`; }).join(''); }
-
-    function renderAnalytics(){
-      if(currentUser?.role!=='manager')return;
-      const sc=usersList.filter(u=>u.role!=='manager').map(u=>{ const att=attendanceData.filter(a=>a.uid===u.uid&&(a.date||'').startsWith(curMonth)), pen=att.reduce((s,a)=>s+Number(a.lateMins||0)+Number(a.earlyMins||0),0); return {...u,attCount:att.length,pen,score:Number(Math.min(100,Math.max(0,100-pen*0.25+att.length*0.5)).toFixed(1))}; }).sort((a,b)=>b.score-a.score);
-      document.getElementById('mvpCard').innerHTML = sc[0]?`<div><small>🏆 الموظف المثالي لشهر ${curMonth}</small><h2>${sc[0].name}</h2><small>${sc[0].dept} • حضور: ${sc[0].attCount} يوم</small></div><div class="perf-badge" style="font-size:1.2rem;padding:10px 20px">${sc[0].score}%</div>`:'<div>🏆 الموظف المثالي للشهر</div>';
-      const cnt={}; leavesData.forEach(l=>cnt[l.type]=(cnt[l.type]||0)+1); const maxL=Math.max(1,...Object.values(cnt));
-      document.getElementById('chartLeaveTypes').innerHTML=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([t,c])=>`<div class="bar-row"><div class="bar-meta"><span>${t}</span><span>${c}</span></div><div class="bar-track"><div class="bar-fill" style="width:${(c/maxL*100).toFixed(0)}%"></div></div></div>`).join('')||'-';
-      const dp={}; usersList.forEach(u=>{const d=u.dept||'عام'; if(!dp[d])dp[d]=0; dp[d]+=attendanceData.filter(a=>a.uid===u.uid&&(a.date||'').startsWith(curMonth)).length;}); const maxD=Math.max(1,...Object.values(dp));
-      document.getElementById('chartDeptAttendance').innerHTML=Object.entries(dp).map(([d,v])=>`<div class="bar-row"><div class="bar-meta"><span>${d}</span><span>${v} بصمة</span></div><div class="bar-track"><div class="bar-fill" style="width:${(v/maxD*100).toFixed(0)}%;background:linear-gradient(90deg,#059669,#10b981)"></div></div></div>`).join('');
-    }
-
-    window.renderEmpLeaves = () => { const st=document.getElementById('empLeaveStatusFilter').value, tp=document.getElementById('empLeaveTypeFilter').value; document.getElementById('empLeavesBody').innerHTML=leavesData.filter(l=>l.uid===currentUser?.uid&&(st==='all'||l.status===st)&&(tp==='all'||l.type===tp)).map(l=>`<tr><td><strong>${l.emp}</strong></td><td>${l.dept}</td><td><span class="badge b-info">${l.type}</span></td><td>${l.duration}</td><td>${l.date}</td><td>${statusBadge(l.status)}</td><td>${l.note||'-'}</td><td>${l.status==='معلقة'?`<button class="icon-btn del" onclick="deleteDocByCol('leaves','${l.id}')">✕</button>`:'-'}</td></tr>`).join('')||`<tr><td colspan="8" style="text-align:center;padding:20px">لا توجد إجازات</td></tr>`; };
-    window.renderMgrLeaves = () => {
-      const st=document.getElementById('mgrLeaveStatusFilter').value, tp=document.getElementById('mgrLeaveTypeFilter').value, s=(document.getElementById('mgrLeaveSearch')?.value||'').trim().toLowerCase();
-      document.getElementById('mgrLeavesBody').innerHTML=leavesData.filter(l=>(st==='all'||l.status===st)&&(tp==='all'||l.type===tp)&&(!s||(l.emp||'').toLowerCase().includes(s))).map(l=>`<tr><td><strong>${l.emp}</strong></td><td>${l.dept}</td><td><span class="badge b-info">${l.type}</span></td><td>${l.duration}</td><td>${l.date} ${hasDeptConflict(l)?'<br><span class="badge b-danger">⚠️ تداخل</span>':''}</td><td>${statusBadge(l.status)}</td><td>${l.status==='معلقة'?`<button class="btn-anim btn-approve" onclick="decideLeave('${l.id}','مقبولة')">✓</button> <button class="btn-anim btn-reject" onclick="decideLeave('${l.id}','مرفوضة')">✕</button>`:`<small>${l.note||''}</small>`}</td></tr>`).join('')||`<tr><td colspan="7" style="text-align:center;padding:20px">لا توجد طلبات</td></tr>`;
-      document.getElementById('mgrQuickLeavesBody').innerHTML=leavesData.filter(l=>l.status==='معلقة').slice(0,5).map(l=>`<tr><td><strong>${l.emp}</strong></td><td>${l.dept}</td><td><span class="badge b-info">${l.type}</span></td><td>${l.duration}</td><td>${l.date}</td><td><button class="btn-anim btn-approve" onclick="decideLeave('${l.id}','مقبولة')">✓</button> <button class="btn-anim btn-reject" onclick="decideLeave('${l.id}','مرفوضة')">✕</button></td></tr>`).join('')||`<tr><td colspan="6" style="text-align:center;padding:20px;color:var(--emerald)">🎉 لا توجد طلبات معلقة</td></tr>`;
-    };
-    window.renderUsersTable = () => {
-      const s=(document.getElementById('mgrEmpSearch')?.value||'').trim().toLowerCase();
-      document.getElementById('mgrUsersBody').innerHTML=usersList.filter(u=>!s||(u.name||'').toLowerCase().includes(s)||(u.dept||'').toLowerCase().includes(s)).map(u=>`<tr><td><strong>${u.name}</strong></td><td>${u.email}</td><td>${u.dept}</td><td><small>${u.shiftType||'صباحي'} | راتب: <strong>${Number(u.baseSalary??600000).toLocaleString()}</strong> | إجازة: <strong>${u.leaveBalance??2}</strong> | زمنية: <strong>${u.timeBalance??6}</strong></small></td><td><span class="badge ${u.role==='manager'?'b-danger':'b-info'}">${u.role==='manager'?'مدير':'موظف'}</span></td><td style="display:flex;gap:6px"><button class="icon-btn edit" onclick="openEditEmpModal('${u.uid}')">✏️</button><button class="btn-outline" onclick="resendResetLink('${u.email}')">✉️</button>${u.uid!==currentUser?.uid?`<button class="icon-btn del" onclick="openRemoveEmpModal('${u.uid}')">🗑️</button>`:''}</td></tr>`).join('');
-      const opts = usersList.map(u=>`<option value="${u.uid}" data-name="${u.name}" data-dept="${u.dept||'FTTH'}">${u.name}</option>`).join('');
-      ['mgrTargetEmp','assetEmp','taskEmp'].forEach(id=>document.getElementById(id).innerHTML=opts);
-    };
-
-    window.renderAll = () => {
+    window.renderAll=()=>{
       if(!currentUser)return; syncHeaderAndSidebar(); renderProfile(); renderBalancesAndPerformance(); renderEmpLeaves(); renderMgrLeaves(); renderCalendar(); renderAnnouncements(); renderPerfArchive(); renderEmpPayroll();
       if(currentUser.role==='manager'){ renderAnalytics(); renderRoster(); renderMgrPayroll(); }
-
-      const today=new Date().toLocaleDateString('en-CA'), myAtt=attendanceData.filter(a=>a.uid===currentUser.uid), tr=myAtt.find(a=>a.date===today);
+      const today=new Date().toLocaleDateString('en-CA'),myAtt=attendanceData.filter(a=>a.uid===currentUser.uid),tr=myAtt.find(a=>a.date===today);
       document.getElementById('todayAttendanceStatus').textContent=tr?`دخول: ${tr.checkIn} | خروج: ${tr.checkOut}`:'لم تسجل بصمة اليوم';
       document.getElementById('empHomeAttBody').innerHTML=myAtt.slice(0,4).map(a=>`<tr><td><strong>${a.date}</strong></td><td><span class="badge b-success">${a.checkIn}</span></td><td>${a.checkOut}</td><td>${(a.lateMins||0)+(a.earlyMins||0)} د</td></tr>`).join('')||`<tr><td colspan="4" style="text-align:center">لا توجد بصمات</td></tr>`;
       const empM=document.getElementById('empAttMonthFilter')?.value||'';
       document.getElementById('empAttBody').innerHTML=myAtt.filter(a=>!empM||(a.date||'').startsWith(empM)).map(a=>`<tr><td><strong>${a.date}</strong></td><td><span class="badge b-success">${a.checkIn}</span></td><td>${a.checkOut}</td><td>${a.lateMins||0} د</td><td>${a.earlyMins||0} د</td><td><small>${a.locationIn||'-'}</small></td></tr>`).join('')||`<tr><td colspan="6" style="text-align:center;padding:20px">لا توجد بصمات</td></tr>`;
-      const mgrM=document.getElementById('mgrAttMonthFilter')?.value||'', mgrS=(document.getElementById('mgrAttSearch')?.value||'').trim().toLowerCase();
+      const mgrM=document.getElementById('mgrAttMonthFilter')?.value||'',mgrS=(document.getElementById('mgrAttSearch')?.value||'').trim().toLowerCase();
       document.getElementById('mgrAttBody').innerHTML=attendanceData.filter(a=>(!mgrM||(a.date||'').startsWith(mgrM))&&(!mgrS||(a.emp||'').toLowerCase().includes(mgrS))).map(a=>`<tr><td><strong>${a.emp}</strong></td><td>${a.date}</td><td><span class="badge b-success">${a.checkIn}</span></td><td>${a.checkOut}</td><td>${a.lateMins||0} د</td><td>${a.earlyMins||0} د</td><td><small>${a.locationIn||'-'}</small></td></tr>`).join('')||`<tr><td colspan="7" style="text-align:center;padding:20px">لا توجد بصمات</td></tr>`;
-
       document.getElementById('empOnlineBody').innerHTML=onlineData.filter(o=>o.uid===currentUser.uid).map(o=>`<tr><td>${o.emp}</td><td>${o.from}</td><td>${o.to}</td><td>${o.reason}</td><td>${o.note}</td><td>${statusBadge(o.status)}</td></tr>`).join('')||'';
       document.getElementById('mgrOnlineBody').innerHTML=onlineData.map(o=>`<tr><td><strong>${o.emp}</strong></td><td>${o.from}</td><td>${o.to}</td><td>${o.reason}</td><td>${statusBadge(o.status)}</td><td>${o.status==='معلق'?`<button class="btn-anim btn-approve" onclick="decideOnline('${o.id}','موافق')">✓</button> <button class="btn-anim btn-reject" onclick="decideOnline('${o.id}','مرفوض')">✕</button>`:`<small>${o.note}</small>`}</td></tr>`).join('')||'';
       document.getElementById('empOvertimeBody').innerHTML=overtimeData.filter(o=>o.uid===currentUser.uid).map(o=>`<tr><td>${o.emp}</td><td>${o.date}</td><td>${o.hours} س</td><td>${o.reason}</td><td>${statusBadge(o.status)}</td><td>${o.note}</td><td>${o.status==='معلقة'?`<button class="icon-btn del" onclick="deleteDocByCol('overtime_requests','${o.id}')">✕</button>`:'-'}</td></tr>`).join('')||'';
       document.getElementById('mgrOvertimeBody').innerHTML=overtimeData.map(o=>`<tr><td><strong>${o.emp}</strong></td><td>${o.date}</td><td>${o.hours} س</td><td>${o.reason}</td><td>${statusBadge(o.status)}</td><td>${o.status==='معلقة'?`<button class="btn-anim btn-approve" onclick="decideOvertime('${o.id}','مقبولة')">✓</button> <button class="btn-anim btn-reject" onclick="decideOvertime('${o.id}','مرفوضة')">✕</button>`:`<small>${o.note}</small>`}</td></tr>`).join('')||'';
-
-      // السلف والعهدة والمهام
       document.getElementById('empLoansBody').innerHTML=loansData.filter(l=>l.uid===currentUser.uid).map(l=>`<tr><td><strong>${Number(l.amount).toLocaleString()} د.ع</strong></td><td>${l.month}</td><td>${l.reason}</td><td>${statusBadge(l.status)}</td><td>${l.status==='معلقة'?`<button class="icon-btn del" onclick="deleteDocByCol('loans','${l.id}')">✕</button>`:'-'}</td></tr>`).join('')||`<tr><td colspan="5" style="text-align:center">لا توجد سلف</td></tr>`;
       document.getElementById('mgrLoansBody').innerHTML=loansData.map(l=>`<tr><td><strong>${l.emp}</strong></td><td>${Number(l.amount).toLocaleString()} د.ع</td><td>${l.month}</td><td>${l.reason}</td><td>${statusBadge(l.status)}</td><td>${l.status==='معلقة'?`<button class="btn-anim btn-approve" onclick="decideLoan('${l.id}','مقبولة')">✓</button> <button class="btn-anim btn-reject" onclick="decideLoan('${l.id}','مرفوضة')">✕</button>`:'-'}</td></tr>`).join('')||`<tr><td colspan="6" style="text-align:center">لا توجد طلبات</td></tr>`;
-      document.getElementById('empAssetsBody').innerHTML=assetsData.filter(a=>a.uid===currentUser.uid).map(a=>`<tr><td><strong>${a.name}</strong></td><td>${a.note}</td><td>${a.date}</td><td>${statusBadge(a.status)}</td></tr>`).join('')||`<tr><td colspan="4" style="text-align:center">لا توجد عهدة مسجلة</td></tr>`;
-      document.getElementById('mgrAssetsBody').innerHTML=assetsData.map(a=>`<tr><td><strong>${a.emp}</strong></td><td>${a.name}</td><td>${a.note}</td><td>${a.date}</td><td>${statusBadge(a.status)}</td><td>${a.status==='بحوزة الموظف'?`<button class="btn-outline" onclick="returnAsset('${a.id}')">✓ تم الاسترجاع</button>`:`<button class="icon-btn del" onclick="deleteDocByCol('assets','${a.id}')">🗑️</button>`}</td></tr>`).join('')||'';
+      document.getElementById('empAssetsBody').innerHTML=assetsData.filter(a=>a.uid===currentUser.uid).map(a=>`<tr><td><strong>${a.name}</strong></td><td>${a.note}</td><td>${a.date}</td><td>${statusBadge(a.status)}</td></tr>`).join('')||`<tr><td colspan="4" style="text-align:center">لا توجد عهدة</td></tr>`;
+      document.getElementById('mgrAssetsBody').innerHTML=assetsData.map(a=>`<tr><td><strong>${a.emp}</strong></td><td>${a.name}</td><td>${a.note}</td><td>${a.date}</td><td>${statusBadge(a.status)}</td><td>${a.status==='بحوزة الموظف'?`<button class="btn-outline" onclick="returnAsset('${a.id}')">✓ استرجاع</button>`:`<button class="icon-btn del" onclick="deleteDocByCol('assets','${a.id}')">🗑️</button>`}</td></tr>`).join('')||'';
       document.getElementById('empTasksBody').innerHTML=tasksData.filter(t=>t.uid===currentUser.uid).map(t=>`<tr><td><strong>${t.title}</strong></td><td>${t.desc}</td><td><span class="badge ${t.priority.includes('عاجل')?'b-danger':'b-info'}">${t.priority}</span></td><td>${t.due}</td><td>${statusBadge(t.status)}</td><td>${t.status!=='تم الإنجاز'?`<button class="btn-anim btn-approve" onclick="updateTask('${t.id}','تم الإنجاز')">✓ تم الإنجاز</button>`:'-'}</td></tr>`).join('')||`<tr><td colspan="6" style="text-align:center">لا توجد مهام</td></tr>`;
       document.getElementById('mgrTasksBody').innerHTML=tasksData.map(t=>`<tr><td><strong>${t.emp}</strong></td><td>${t.title}<br><small>${t.desc}</small></td><td>${t.priority}</td><td>${t.due}</td><td>${statusBadge(t.status)}</td><td><button class="icon-btn del" onclick="deleteDocByCol('tasks','${t.id}')">🗑️</button></td></tr>`).join('')||'';
       document.getElementById('empHrReqBody').innerHTML=hrReqData.filter(r=>r.uid===currentUser.uid).map(r=>`<tr><td><strong>${r.type}</strong></td><td>${r.details}</td><td>${r.isAnonymous?'🔒':'عادي'}</td><td>${statusBadge(r.status)}</td><td>${r.reply}</td><td>${r.status==='قيد المراجعة'?`<button class="icon-btn del" onclick="deleteDocByCol('hr_requests','${r.id}')">✕</button>`:'-'}</td></tr>`).join('')||'';
       document.getElementById('mgrHrReqBody').innerHTML=hrReqData.map(r=>`<tr><td><strong>${r.isAnonymous?'🔒 مجهول':r.emp}</strong></td><td>${r.type}</td><td>${r.details}</td><td>${statusBadge(r.status)}</td><td>${r.status==='قيد المراجعة'?`<button class="btn-anim btn-approve" onclick="decideHrRequest('${r.id}','تم الإنجاز')">✓</button> <button class="btn-anim btn-reject" onclick="decideHrRequest('${r.id}','مرفوض')">✕</button>`:`<small>${r.reply}</small>`}</td></tr>`).join('')||'';
-
-      let sum=0; document.getElementById('empBonusesBody').innerHTML=bonusesData.filter(b=>b.uid===currentUser.uid||currentUser.role==='manager').map(b=>{sum+=Number(b.amount||0);return `<tr><td><strong>${b.emp}</strong></td><td>+ مكافأة</td><td>موافقة</td><td><strong>${Number(b.amount).toLocaleString()}</strong></td><td>${b.desc}</td><td>${b.by}</td></tr>`;}).join('')||'';
+      let sum=0;document.getElementById('empBonusesBody').innerHTML=bonusesData.filter(b=>b.uid===currentUser.uid||currentUser.role==='manager').map(b=>{sum+=Number(b.amount||0);return `<tr><td><strong>${b.emp}</strong></td><td>+ مكافأة</td><td>موافقة</td><td><strong>${Number(b.amount).toLocaleString()}</strong></td><td>${b.desc}</td><td>${b.by}</td></tr>`;}).join('')||'';
       document.getElementById('empBonusTotal').textContent=`${sum.toLocaleString()} د.ع`;
       document.getElementById('empWarningsBody').innerHTML=warningsData.filter(w=>w.uid===currentUser.uid||currentUser.role==='manager').map(w=>`<tr><td><strong>${w.emp}</strong></td><td><span class="badge b-danger">خصم</span></td><td>${Number(w.amount).toLocaleString()} د.ع</td><td>${w.desc}</td><td>${w.date}</td></tr>`).join('')||'';
       document.getElementById('notificationsList').innerHTML=notificationsData.filter(n=>!n.targetUid||n.targetUid===currentUser.uid||currentUser.role==='manager').map(n=>`<div class="notif-card"><div class="notif-icon">🔔</div><div><strong>${n.title}</strong> <small>• ${n.time}</small><p style="font-size:.86rem">${n.msg}</p></div></div>`).join('')||`<div class="card" style="text-align:center">لا توجد إشعارات</div>`;
-
       document.getElementById('kpiPendingLeaves').textContent=leavesData.filter(x=>x.status==='معلقة').length;
       document.getElementById('kpiPendingLoans').textContent=loansData.filter(x=>x.status==='معلقة').length;
       document.getElementById('kpiPendingOvertime').textContent=overtimeData.filter(x=>x.status==='معلقة').length;
       document.getElementById('kpiPresentToday').textContent=attendanceData.filter(a=>a.date===today).length;
     };
 
-    // دوال الإرسال والموافقات
-    window.publishAnnouncement = async (e) => { e.preventDefault(); await addDoc(collection(db,"announcements"),{title:document.getElementById('annTitle').value,body:document.getElementById('annBody').value,author:currentUser.name,readBy:[],createdAt:Date.now()}); await logAudit('نشر تعميم',document.getElementById('annTitle').value); e.target.reset(); closeModal('announceModal'); showToast('تم النشر ✓'); };
-    window.markAnnouncementRead = async (id) => { await updateDoc(doc(db,"announcements",id),{readBy:arrayUnion(`${currentUser.uid}|${currentUser.name}`)}); showToast('✓'); };
-    window.submitLeave = async (e) => { e.preventDefault(); await addDoc(collection(db,"leaves"),{uid:currentUser.uid,emp:currentUser.name,dept:currentUser.dept,type:document.getElementById('newLeaveType').value,date:document.getElementById('newLeaveDate').value,duration:document.getElementById('newLeaveDuration').value,status:'معلقة',note:'بانتظار المدير',createdAt:Date.now()}); e.target.reset(); closeModal('leaveModal'); showToast('تم الإرسال ✓'); };
-    window.decideLeave = async (id, dec) => {
-      const it = leavesData.find(l=>l.id===id); await updateDoc(doc(db,"leaves",id),{status:dec,note:`${dec} بواسطة ${currentUser.name}`});
-      if(it&&dec==='مقبولة'){ const ur=doc(db,"users",it.uid),us=await getDoc(ur); if(us.exists()){ const ud=us.data(); let lb=ud.leaveBalance??2, tb=ud.timeBalance??6; if(it.type.includes('نصف يوم'))lb=Math.max(0,lb-.5); else if(['اعتيادية مدفوعة','يوم عمل','مرضية','اخرى مدفوعة'].includes(it.type))lb=Math.max(0,lb-1); else if(['زمنية','زمنية عمل'].includes(it.type))tb=Math.max(0,tb-(parseFloat(it.duration)||1)); await updateDoc(ur,{leaveBalance:lb,timeBalance:tb}); } }
-      if(it){ await addDoc(collection(db,"notifications"),{targetUid:it.uid,title:'حالة الإجازة',time:'الآن',msg:`طلب (${it.type}): ${dec}`,createdAt:Date.now()}); await logAudit(`إجازة (${dec})`,it.emp); }
-      showToast('تم التحديث ✓');
-    };
-    window.submitOnline = async (e) => { e.preventDefault(); await addDoc(collection(db,"online_requests"),{uid:currentUser.uid,emp:currentUser.name,from:document.getElementById('newOnlineFrom').value,to:document.getElementById('newOnlineTo').value,reason:document.getElementById('newOnlineReason').value,note:'بانتظار المدير',status:'معلق',createdAt:Date.now()}); closeModal('onlineModal'); showToast('تم الإرسال ✓'); };
-    window.decideOnline = async (id, dec) => { await updateDoc(doc(db,"online_requests",id),{status:dec,note:`${dec} بواسطة ${currentUser.name}`}); await logAudit(`أونلاين (${dec})`,id); showToast('تم التحديث ✓'); };
-    window.submitOvertime = async (e) => { e.preventDefault(); await addDoc(collection(db,"overtime_requests"),{uid:currentUser.uid,emp:currentUser.name,date:document.getElementById('newOtDate').value,hours:Number(document.getElementById('newOtHours').value),reason:document.getElementById('newOtReason').value,status:'معلقة',note:'بانتظار المدير',createdAt:Date.now()}); closeModal('overtimeModal'); showToast('تم الإرسال ✓'); };
-    window.decideOvertime = async (id, dec) => { const it=overtimeData.find(o=>o.id===id); await updateDoc(doc(db,"overtime_requests",id),{status:dec,note:`${dec} بواسطة ${currentUser.name}`}); if(it&&dec==='مقبولة'){const ur=doc(db,"users",it.uid),us=await getDoc(ur);if(us.exists())await updateDoc(ur,{compHours:(us.data().compHours??0)+Number(it.hours||0)});} await logAudit(`ساعات إضافية (${dec})`,it?.emp||''); showToast('تم التحديث ✓'); };
-    window.submitLoan = async (e) => { e.preventDefault(); await addDoc(collection(db,"loans"),{uid:currentUser.uid,emp:currentUser.name,amount:Number(document.getElementById('newLoanAmt').value),reason:document.getElementById('newLoanReason').value,month:curMonth,status:'معلقة',createdAt:Date.now()}); closeModal('loanModal'); showToast('تم إرسال طلب السلفة ✓'); };
-    window.decideLoan = async (id, dec) => { const it=loansData.find(x=>x.id===id); await updateDoc(doc(db,"loans",id),{status:dec}); if(it){await addDoc(collection(db,"notifications"),{targetUid:it.uid,title:'السلفة المالية',time:'الآن',msg:`طلب السلفة ${Number(it.amount).toLocaleString()} د.ع: ${dec}`,createdAt:Date.now()}); await logAudit(`سلفة (${dec})`,it.emp);} showToast('تم التحديث ✓'); };
-    window.submitAsset = async (e) => { e.preventDefault(); const sel=document.getElementById('assetEmp'), uid=sel.value, emp=sel.options[sel.selectedIndex].dataset.name, name=document.getElementById('assetName').value; await addDoc(collection(db,"assets"),{uid,emp,name,note:document.getElementById('assetNote').value,date:new Date().toLocaleDateString('en-CA'),status:'بحوزة الموظف',createdAt:Date.now()}); await logAudit('تسليم عهدة',`${name} -> ${emp}`); closeModal('assetModal'); showToast('تم تسجيل العهدة ✓'); };
-    window.returnAsset = async (id) => { await updateDoc(doc(db,"assets",id),{status:'مُرجع'}); await logAudit('استرجاع عهدة',id); showToast('تم الاسترجاع ✓'); };
-    window.submitTask = async (e) => { e.preventDefault(); const sel=document.getElementById('taskEmp'), uid=sel.value, emp=sel.options[sel.selectedIndex].dataset.name, title=document.getElementById('taskTitle').value; await addDoc(collection(db,"tasks"),{uid,emp,title,desc:document.getElementById('taskDesc').value,priority:document.getElementById('taskPrio').value,due:document.getElementById('taskDue').value,status:'جديدة',createdAt:Date.now()}); await addDoc(collection(db,"notifications"),{targetUid:uid,title:'مهمة جديدة 📋',time:'الآن',msg:title,createdAt:Date.now()}); closeModal('taskModal'); showToast('تم إسناد المهمة ✓'); };
-    window.updateTask = async (id, st) => { await updateDoc(doc(db,"tasks",id),{status:st}); showToast('تم إنجاز المهمة ✓'); };
-    window.submitHrRequest = async (e) => { e.preventDefault(); await addDoc(collection(db,"hr_requests"),{uid:currentUser.uid,emp:currentUser.name,type:document.getElementById('hrReqType').value,details:document.getElementById('hrReqDetails').value,isAnonymous:document.getElementById('hrReqAnon').checked,status:'قيد المراجعة',reply:'-',createdAt:Date.now()}); e.target.reset(); closeModal('hrRequestModal'); showToast('تم الإرسال ✓'); };
-    window.decideHrRequest = async (id, st) => { await updateDoc(doc(db,"hr_requests",id),{status:st,reply:`${st} بواسطة ${currentUser.name}`}); showToast('تم التحديث ✓'); };
-    window.submitMgrBonus = async (e) => { e.preventDefault(); const sel=document.getElementById('mgrTargetEmp'), opt=sel.options[sel.selectedIndex], uid=sel.value, emp=opt.dataset.name, dept=opt.dataset.dept, act=document.getElementById('mgrActionType').value, amt=Number(document.getElementById('mgrAmount').value), desc=document.getElementById('mgrDesc').value; if(act==='bonus'){ await addDoc(collection(db,"bonuses"),{uid,emp,dept,amount:amt,desc,month:curMonth,by:currentUser.name,createdAt:Date.now()}); await logAudit('مكافأة',`${emp}: ${amt}`); } else { await addDoc(collection(db,"warnings"),{uid,emp,amount:amt,desc,month:curMonth,date:new Date().toLocaleDateString('en-CA'),createdAt:Date.now()}); await logAudit('خصم',`${emp}: ${amt}`); } closeModal('mgrBonusModal'); showToast('تم الاعتماد ✓'); };
-    window.deleteDocByCol = async (col, id) => { await deleteDoc(doc(db,col,id)); showToast('تم الحذف'); };
-
-    window.exportExcelReport = () => {
-      const m = document.getElementById('reportMonth')?.value || curMonth;
-      const hdr = ['الاسم','القسم','الراتب الأساسي','المكافآت','الإضافي','الخصومات والسلف','صافي الراتب'];
-      const rows = usersList.map(u=>{ const p=calcPayroll(u,m); return [u.name,u.dept,p.base,p.bSum,p.otPay,p.wSum+p.lSum+p.unpDeduct,p.net]; });
-      const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\uFEFF'+[hdr,...rows].map(r=>r.map(v=>`"${v}"`).join(',')).join('\n')],{type:'text/csv;charset=utf-8;'})); a.download=`MadarNet-Payroll-${m}.csv`; a.click(); showToast('تم التصدير 📊');
-    };
-    window.exportBackupJSON = () => {
-      const dump = { exportedAt:new Date().toISOString(), users:usersList, attendance:attendanceData, leaves:leavesData, loans:loansData, assets:assetsData, tasks:tasksData, bonuses:bonusesData, warnings:warningsData };
-      const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(dump,null,2)],{type:'application/json'})); a.download=`MadarNet-Backup-${curMonth}.json`; a.click(); showToast('تم تنزيل النسخة الاحتياطية 💾');
-    };
-
-    window.logout = async () => { await signOut(auth); showToast('تم الخروج'); };
-    window.closeMobileSidebar = () => { document.getElementById('sidebar').classList.remove('mobile-open'); document.getElementById('sidebarBackdrop').classList.remove('show'); };
-    window.navigateTo = (id) => { document.querySelectorAll('.nav-item').forEach(e=>e.classList.toggle('active',e.dataset.page===id)); document.querySelectorAll('.page-view').forEach(p=>p.classList.toggle('active',p.id==='page-'+id)); if(window.innerWidth<=992)closeMobileSidebar(); window.scrollTo({top:0,behavior:'smooth'}); };
-    document.getElementById('toggleSidebarBtn').addEventListener('click',()=>{ const sb=document.getElementById('sidebar'),mc=document.getElementById('mainContent'),bd=document.getElementById('sidebarBackdrop'); if(window.innerWidth<=992){bd.classList.toggle('show',sb.classList.toggle('mobile-open'));} else{sb.classList.toggle('collapsed');mc.classList.toggle('expanded');} });
-    window.openModal = (id) => document.getElementById(id).classList.add('open'); window.closeModal = (id) => document.getElementById(id).classList.remove('open');
-    window.togglePass = () => { const p=document.getElementById('loginPassword'); p.type=p.type==='password'?'text':'password'; };
-    let tt; window.showToast = (m) => { const t=document.getElementById('toast'); t.textContent=m; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('show'),3200); };
-    document.addEventListener('click', e => { const b=e.target.closest('.btn-anim,.nav-item'); if(!b)return; const c=document.createElement('span'),d=Math.max(b.clientWidth,b.clientHeight),r=b.getBoundingClientRect(); c.style.width=c.style.height=`${d}px`; c.style.left=`${e.clientX-r.left-d/2}px`; c.style.top=`${e.clientY-r.top-d/2}px`; c.classList.add('ripple'); b.querySelectorAll('.ripple').forEach(x=>x.remove()); b.appendChild(c); });
+    window.publishAnnouncement=async(e)=>{e.preventDefault();await addDoc(collection(db,"announcements"),{title:document.getElementById('annTitle').value,body:document.getElementById('annBody').value,author:currentUser.name,readBy:[],createdAt:Date.now()});await logAudit('نشر تعميم',document.getElementById('annTitle').value);e.target.reset();closeModal('announceModal');showToast('تم النشر ✓');};
+    window.markAnnouncementRead=async(id)=>{await updateDoc(doc(db,"announcements",id),{readBy:arrayUnion(`${currentUser.uid}|${currentUser.name}`)});showToast('✓');};
+    window.submitLeave=async(e)=>{e.preventDefault();await addDoc(collection(db,"leaves"),{uid:currentUser.uid,emp:currentUser.name,dept:currentUser.dept,type:document.getElementById('newLeaveType').value,date:document.getElementById('newLeaveDate').value,duration:document.getElementById('newLeaveDuration').value,status:'معلقة',note:'بانتظار المدير',createdAt:Date.now()});e.target.reset();closeModal('leaveModal');showToast('تم الإرسال ✓');};
+    window.decideLeave=async(id,dec)=>{const it=leavesData.find(l=>l.id===id);await updateDoc(doc(db,"leaves",id),{status:dec,note:`${dec} بواسطة ${currentUser.name}`});if(it&&dec==='مقبولة'){const ur=doc(db,"users",it.uid),us=await getDoc(ur);if(us.exists()){const ud=us.data();let lb=ud.leaveBalance??2,tb=ud.timeBalance??6;if(it.type.includes('نصف يوم'))lb=Math.max(0,lb-.5);else if(['اعتيادية مدفوعة','يوم عمل','مرضية','اخرى مدفوعة'].includes(it.type))lb=Math.max(0,lb-1);else if(['زمنية','زمنية عمل'].includes(it.type))tb=Math.max(0,tb-(parseFloat(it.duration)||1));await updateDoc(ur,{leaveBalance:lb,timeBalance:tb});}}if(it){await addDoc(collection(db,"notifications"),{targetUid:it.uid,title:'حالة الإجازة',time:'الآن',msg:`طلب (${it.type}): ${dec}`,createdAt:Date.now()});await logAudit(`إجازة (${dec})`,it.emp);}showToast('تم التحديث ✓');};
+    window.submitOnline=async(e)=>{e.preventDefault();await addDoc(collection(db,"online_requests"),{uid:currentUser.uid,emp:currentUser.name,from:document.getElementById('newOnlineFrom').value,to:document.getElementById('newOnlineTo').value,reason:document.getElementById('newOnlineReason').value,note:'بانتظار المدير',status:'معلق',createdAt:Date.now()});closeModal('onlineModal');showToast('تم الإرسال ✓');};
+    window.decideOnline=async(id,dec)=>{await updateDoc(doc(db,"online_requests",id),{status:dec,note:`${dec} بواسطة ${currentUser.name}`});await logAudit(`أونلاين (${dec})`,id);showToast('تم التحديث ✓');};
+    window.submitOvertime=async(e)=>{e.preventDefault();await addDoc(collection(db,"overtime_requests"),{uid:currentUser.uid,emp:currentUser.name,date:document.getElementById('newOtDate').value,hours:Number(document.getElementById('newOtHours').value),reason:document.getElementById('newOtReason').value,status:'معلقة',note:'بانتظار المدير',createdAt:Date.now()});closeModal('overtimeModal');showToast('تم الإرسال ✓');};
+    window.decideOvertime=async(id,dec)=>{const it=overtimeData.find(o=>o.id===id);await updateDoc(doc(db,"overtime_requests",id),{status:dec,note:`${dec} بواسطة ${currentUser.name}`});if(it&&dec==='مقبولة'){const ur=doc(db,"users",it.uid),us=await getDoc(ur);if(us.exists())await updateDoc(ur,{compHours:(us.data().compHours??0)+Number(it.hours||0)});}await logAudit(`ساعات إضافية (${dec})`,it?.emp||'');showToast('تم التحديث ✓');};
+    window.submitLoan=async(e)=>{e.preventDefault();await addDoc(collection(db,"loans"),{uid:currentUser.uid,emp:currentUser.name,amount:Number(document.getElementById('newLoanAmt').value),reason:document.getElementById('newLoanReason').value,month:curMonth,status:'معلقة',createdAt:Date.now()});closeModal('loanModal');showToast('تم الإرسال ✓');};
+    window.decideLoan=async(id,dec)=>{const it=loansData.find(x=>x.id===id);await updateDoc(doc(db,"loans",id),{status:dec});if(it){await addDoc(collection(db,"notifications"),{targetUid:it.uid,title:'السلفة المالية',time:'الآن',msg:`السلفة ${Number(it.amount).toLocaleString()} د.ع: ${dec}`,createdAt:Date.now()});await logAudit(`سلفة (${dec})`,it.emp);}showToast('تم التحديث ✓');};
+    window.submitAsset=async(e)=>{e.preventDefault();const sel=document.getElementById('assetEmp'),uid=sel.value,emp=sel.options[sel.selectedIndex].dataset.name,name=document.getElementById('assetName').value;await addDoc(collection(db,"assets"),{uid,emp,name,note:document.getElementById('assetNote').value,date:new Date().toLocaleDateString('en-CA'),status:'بحوزة الموظف',createdAt:Date.now()});await logAudit('تسليم عهدة',`${name} -> ${emp}`);closeModal('assetModal');showToast('تم الحفظ ✓');};
+    window.returnAsset=async(id)=>{await updateDoc(doc(db,"assets",id),{status:'مُرجع'});await logAudit('استرجاع عهدة',id);showToast('تم الاسترجاع ✓');};
+    window.submitTask=async(e)=>{e.preventDefault();const sel=document.getElementById('taskEmp'),uid=sel.value,emp=sel.options[sel.selectedIndex].dataset.name,title=document.getElementById('taskTitle').value;await addDoc(collection(db,"tasks"),{uid,emp,title,desc:document.getElementById('taskDesc').value,priority:document.getElementById('taskPrio').value,due:document.getElementById('taskDue').value,status:'جديدة',createdAt:Date.now()});await addDoc(collection(db,"notifications"),{targetUid:uid,title:'مهمة جديدة 📋',time:'الآن',msg:title,createdAt:Date.now()});closeModal('taskModal');showToast('تم الإرسال ✓');};
+    window.updateTask=async(id,st)=>{await updateDoc(doc(db,"tasks",id),{status:st});showToast('تم الإنجاز ✓');};
+    window.submitHrRequest=async(e)=>{e.preventDefault();await addDoc(collection(db,"hr_requests"),{uid:currentUser.uid,emp:currentUser.name,type:document.getElementById('hrReqType').value,details:document.getElementById('hrReqDetails').value,isAnonymous:document.getElementById('hrReqAnon').checked,status:'قيد المراجعة',reply:'-',createdAt:Date.now()});e.target.reset();closeModal('hrRequestModal');showToast('تم الإرسال ✓');};
+    window.decideHrRequest=async(id,st)=>{await updateDoc(doc(db,"hr_requests",id),{status:st,reply:`${st} بواسطة ${currentUser.name}`});showToast('تم التحديث ✓');};
+    window.submitMgrBonus=async(e)=>{e.preventDefault();const sel=document.getElementById('mgrTargetEmp'),opt=sel.options[sel.selectedIndex],uid=sel.value,emp=opt.dataset.name,dept=opt.dataset.dept,act=document.getElementById('mgrActionType').value,amt=Number(document.getElementById('mgrAmount').value),desc=document.getElementById('mgrDesc').value;if(act==='bonus'){await addDoc(collection(db,"bonuses"),{uid,emp,dept,amount:amt,desc,month:curMonth,by:currentUser.name,createdAt:Date.now()});await logAudit('مكافأة',`${emp}: ${amt}`);}else{await addDoc(collection(db,"warnings"),{uid,emp,amount:amt,desc,month:curMonth,date:new Date().toLocaleDateString('en-CA'),createdAt:Date.now()});await logAudit('خصم',`${emp}: ${amt}`);}closeModal('mgrBonusModal');showToast('تم الاعتماد ✓');};
+    window.deleteDocByCol=async(col,id)=>{await deleteDoc(doc(db,col,id));showToast('تم الحذف');};
+    window.exportExcelReport=()=>{const m=document.getElementById('reportMonth')?.value||curMonth,hdr=['الاسم','القسم','الراتب الأساسي','المكافآت','الإضافي','الخصومات والسلف','صافي الراتب'],rows=usersList.map(u=>{const p=calcPayroll(u,m);return[u.name,u.dept,p.base,p.bSum,p.otPay,p.wSum+p.lSum+p.unpDeduct,p.net];});const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+[hdr,...rows].map(r=>r.map(v=>`"${v}"`).join(',')).join('\n')],{type:'text/csv;charset=utf-8;'}));a.download=`MadarNet-Payroll-${m}.csv`;a.click();showToast('تم التصدير 📊');};
+    window.exportBackupJSON=()=>{const dump={exportedAt:new Date().toISOString(),users:usersList,attendance:attendanceData,leaves:leavesData,loans:loansData,assets:assetsData,tasks:tasksData,bonuses:bonusesData,warnings:warningsData};const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(dump,null,2)],{type:'application/json'}));a.download=`MadarNet-Backup-${curMonth}.json`;a.click();showToast('تم تنزيل النسخة الاحتياطية 💾');};
+    window.logout=async()=>{await signOut(auth);showToast('تم الخروج');};
+    window.closeMobileSidebar=()=>{document.getElementById('sidebar').classList.remove('mobile-open');document.getElementById('sidebarBackdrop').classList.remove('show');};
+    window.navigateTo=(id)=>{document.querySelectorAll('.nav-item').forEach(e=>e.classList.toggle('active',e.dataset.page===id));document.querySelectorAll('.page-view').forEach(p=>p.classList.toggle('active',p.id==='page-'+id));if(window.innerWidth<=992)closeMobileSidebar();window.scrollTo({top:0,behavior:'smooth'});};
+    document.getElementById('toggleSidebarBtn').addEventListener('click',()=>{const sb=document.getElementById('sidebar'),mc=document.getElementById('mainContent'),bd=document.getElementById('sidebarBackdrop');if(window.innerWidth<=992){bd.classList.toggle('show',sb.classList.toggle('mobile-open'));}else{sb.classList.toggle('collapsed');mc.classList.toggle('expanded');}});
+    window.openModal=(id)=>document.getElementById(id).classList.add('open'); window.closeModal=(id)=>document.getElementById(id).classList.remove('open');
+    window.togglePass=()=>{const p=document.getElementById('loginPassword');p.type=p.type==='password'?'text':'password';};
+    let tt;window.showToast=(m)=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),3200);};
+    document.addEventListener('click',e=>{const b=e.target.closest('.btn-anim,.nav-item');if(!b)return;const c=document.createElement('span'),d=Math.max(b.clientWidth,b.clientHeight),r=b.getBoundingClientRect();c.style.width=c.style.height=`${d}px`;c.style.left=`${e.clientX-r.left-d/2}px`;c.style.top=`${e.clientY-r.top-d/2}px`;c.classList.add('ripple');b.querySelectorAll('.ripple').forEach(x=>x.remove());b.appendChild(c);});
   </script>
 </body>
 </html>
