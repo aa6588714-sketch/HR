@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#070d1f" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Madar net" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
   <title>Madar net | نظام إدارة الموارد البشرية</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -103,7 +106,6 @@
     .perf-badge { background: linear-gradient(135deg,#2563eb,#06b6d4); color: #fff; padding: 5px 15px; border-radius: 50px; font-weight: 800; font-size: .92rem; }
     .announce-banner { background: linear-gradient(135deg,rgba(245,158,11,.12),rgba(37,99,235,.08)); border: 1.5px solid rgba(245,158,11,.4); border-radius: 15px; padding: 14px 18px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
 
-    /* التقويم وشريط التقدم والرسوم البيانية */
     .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
     .cal-head { text-align: center; font-weight: 800; font-size: .78rem; color: var(--text-muted); padding: 6px 0; }
     .cal-day { min-height: 62px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg-soft); padding: 6px; display: flex; flex-direction: column; justify-content: space-between; font-size: .82rem; font-weight: 800; }
@@ -118,7 +120,6 @@
     .bar-meta { display: flex; justify-content: space-between; font-size: .84rem; font-weight: 700; margin-bottom: 5px; }
     .bar-track { height: 10px; background: var(--bg-soft); border-radius: 50px; overflow: hidden; border: 1px solid var(--border); }
     .bar-fill { height: 100%; border-radius: 50px; background: linear-gradient(90deg,#2563eb,#06b6d4); transition: width .8s ease; }
-
     .mvp-card { background: linear-gradient(135deg,#070d1f 0%,#1e3a8a 60%,#0891b2 100%); color: #fff; border: none; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
 
     .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(195px,1fr)); gap: 14px; margin-bottom: 18px; }
@@ -308,19 +309,14 @@
           </div>
         </div>
 
-        <!-- أرشيف تقييم الأشهر السابقة (الميزة 6) -->
         <div class="card">
           <h3 style="color:var(--primary); font-size:1rem; margin-bottom:12px;">📊 أرشيف تقييم الأداء للأشهر السابقة</h3>
           <div id="perfArchiveBox"></div>
         </div>
       </section>
 
-      <!-- التقويم الشهري المرئي -->
       <section class="page-view" id="page-emp-calendar">
-        <div class="page-header-bar">
-          <div class="page-header-title"><div class="title-icon">📆</div><span>تقويم الدوام الشهري</span></div>
-          <input type="month" class="form-control" id="calMonthPicker" onchange="renderCalendar()">
-        </div>
+        <div class="page-header-bar"><div class="page-header-title"><div class="title-icon">📆</div><span>تقويم الدوام الشهري</span></div><input type="month" class="form-control" id="calMonthPicker" onchange="renderCalendar()"></div>
         <div class="card">
           <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px; font-size:.78rem; font-weight:700;">
             <span class="badge b-success">🟢 حاضر</span><span class="badge b-warning">🟡 تأخير</span>
@@ -330,43 +326,19 @@
         </div>
       </section>
 
-      <!-- صندوق الطلبات الإدارية والمقترحات السرية (الميزة 6) -->
       <section class="page-view" id="page-emp-hr-requests">
-        <div class="page-header-bar">
-          <div class="page-header-title"><div class="title-icon">✉️</div><span>الطلبات الإدارية والمقترحات السرية</span></div>
-          <button class="btn-anim" onclick="openModal('hrRequestModal')"><span>+ طلب أو مقترح جديد</span></button>
-        </div>
-        <div class="card"><div class="table-responsive"><table>
-          <thead><tr><th>النوع</th><th>التفاصيل</th><th>الخصوصية</th><th>الحالة</th><th>رد الإدارة</th><th>إلغاء</th></tr></thead>
-          <tbody id="empHrReqBody"></tbody>
-        </table></div></div>
+        <div class="page-header-bar"><div class="page-header-title"><div class="title-icon">✉️</div><span>الطلبات الإدارية والمقترحات السرية</span></div><button class="btn-anim" onclick="openModal('hrRequestModal')"><span>+ طلب أو مقترح جديد</span></button></div>
+        <div class="card"><div class="table-responsive"><table><thead><tr><th>النوع</th><th>التفاصيل</th><th>الخصوصية</th><th>الحالة</th><th>رد الإدارة</th><th>إلغاء</th></tr></thead><tbody id="empHrReqBody"></tbody></table></div></div>
       </section>
 
       <section class="page-view" id="page-emp-fingerprints">
-        <div class="page-header-bar">
-          <div class="page-header-title"><div class="title-icon">👆</div><span>سجل بصماتي</span></div>
-          <div class="filters-bar" style="margin:0;">
-            <input type="month" class="form-control" id="empAttMonthFilter" onchange="renderAll()">
-            <button class="btn-outline" onclick="document.getElementById('empAttMonthFilter').value=''; renderAll()">كل الأشهر</button>
-            <button class="btn-anim btn-approve" onclick="recordFingerprint('in')">📍 دخول</button>
-            <button class="btn-anim btn-reject" onclick="recordFingerprint('out')">👋 خروج</button>
-          </div>
-        </div>
-        <div class="card"><div class="table-responsive"><table>
-          <thead><tr><th>التاريخ</th><th>بصمة الدخول</th><th>موقع الدخول (GPS)</th><th>بصمة الخروج</th><th>موقع الخروج</th><th>دقائق التأخير</th></tr></thead>
-          <tbody id="empAttBody"></tbody>
-        </table></div></div>
+        <div class="page-header-bar"><div class="page-header-title"><div class="title-icon">👆</div><span>سجل بصماتي</span></div><div class="filters-bar" style="margin:0;"><input type="month" class="form-control" id="empAttMonthFilter" onchange="renderAll()"><button class="btn-outline" onclick="document.getElementById('empAttMonthFilter').value=''; renderAll()">كل الأشهر</button><button class="btn-anim btn-approve" onclick="recordFingerprint('in')">📍 دخول</button><button class="btn-anim btn-reject" onclick="recordFingerprint('out')">👋 خروج</button></div></div>
+        <div class="card"><div class="table-responsive"><table><thead><tr><th>التاريخ</th><th>بصمة الدخول</th><th>موقع الدخول (GPS)</th><th>بصمة الخروج</th><th>موقع الخروج</th><th>دقائق التأخير</th></tr></thead><tbody id="empAttBody"></tbody></table></div></div>
       </section>
 
       <section class="page-view" id="page-emp-leaves">
         <div class="page-header-bar"><div class="page-header-title"><div class="title-icon">📅</div><span>الأجازات</span></div><button class="btn-anim" onclick="openModal('leaveModal')"><span>+ إضافة إجازة</span></button></div>
-        <div class="card">
-          <div class="filters-bar">
-            <select class="form-control" id="empLeaveStatusFilter" onchange="renderEmpLeaves()"><option value="all">الحالة: الكل</option><option value="معلقة">معلقة</option><option value="مقبولة">مقبولة</option><option value="مرفوضة">مرفوضة</option></select>
-            <select class="form-control" id="empLeaveTypeFilter" onchange="renderEmpLeaves()"><option value="all">نوع الإجازة: الكل</option></select>
-          </div>
-          <div class="table-responsive"><table><thead><tr><th>الموظف</th><th>القسم</th><th>نوع الإجازة</th><th>المدة</th><th>التاريخ</th><th>الحالة</th><th>ملاحظة المدير</th><th>إلغاء</th></tr></thead><tbody id="empLeavesBody"></tbody></table></div>
-        </div>
+        <div class="card"><div class="filters-bar"><select class="form-control" id="empLeaveStatusFilter" onchange="renderEmpLeaves()"><option value="all">الحالة: الكل</option><option value="معلقة">معلقة</option><option value="مقبولة">مقبولة</option><option value="مرفوضة">مرفوضة</option></select><select class="form-control" id="empLeaveTypeFilter" onchange="renderEmpLeaves()"><option value="all">نوع الإجازة: الكل</option></select></div><div class="table-responsive"><table><thead><tr><th>الموظف</th><th>القسم</th><th>نوع الإجازة</th><th>المدة</th><th>التاريخ</th><th>الحالة</th><th>ملاحظة المدير</th><th>إلغاء</th></tr></thead><tbody id="empLeavesBody"></tbody></table></div></div>
       </section>
 
       <section class="page-view" id="page-emp-online">
@@ -392,23 +364,8 @@
       <section class="page-view" id="page-profile">
         <div class="page-header-bar"><div class="page-header-title"><div class="title-icon">👤</div><span>ملفي الشخصي والأمان</span></div></div>
         <div class="dashboard-split">
-          <div class="card">
-            <h3 style="color:var(--primary); margin-bottom:14px;">البيانات الوظيفية</h3>
-            <div style="display:grid; gap:10px; font-size:.92rem;">
-              <div><strong>الاسم الكامل:</strong> <span id="profName">-</span></div>
-              <div><strong>البريد الإلكتروني:</strong> <span id="profEmail">-</span></div>
-              <div><strong>القسم:</strong> <span id="profDept">-</span></div>
-              <div><strong>نوع الشفت والعطلة:</strong> <span id="profShift">-</span></div>
-            </div>
-          </div>
-          <div class="card">
-            <h3 style="color:var(--primary); margin-bottom:14px;">🔐 تغيير كلمة المرور</h3>
-            <form onsubmit="changeMyPassword(event)">
-              <div class="form-group"><label>كلمة المرور الجديدة (6 أحرف فأكثر)</label><input type="password" class="form-control" id="newPass1" minlength="6" required></div>
-              <div class="form-group"><label>تأكيد كلمة المرور</label><input type="password" class="form-control" id="newPass2" minlength="6" required></div>
-              <button type="submit" class="btn-anim" style="width:100%">حفظ كلمة المرور ✓</button>
-            </form>
-          </div>
+          <div class="card"><h3 style="color:var(--primary); margin-bottom:14px;">البيانات الوظيفية</h3><div style="display:grid; gap:10px; font-size:.92rem;"><div><strong>الاسم الكامل:</strong> <span id="profName">-</span></div><div><strong>البريد الإلكتروني:</strong> <span id="profEmail">-</span></div><div><strong>القسم:</strong> <span id="profDept">-</span></div><div><strong>نوع الشفت والعطلة:</strong> <span id="profShift">-</span></div></div></div>
+          <div class="card"><h3 style="color:var(--primary); margin-bottom:14px;">🔐 تغيير كلمة المرور</h3><form onsubmit="changeMyPassword(event)"><div class="form-group"><label>كلمة المرور الجديدة (6 أحرف فأكثر)</label><input type="password" class="form-control" id="newPass1" minlength="6" required></div><div class="form-group"><label>تأكيد كلمة المرور</label><input type="password" class="form-control" id="newPass2" minlength="6" required></div><button type="submit" class="btn-anim" style="width:100%">حفظ كلمة المرور ✓</button></form></div>
         </div>
       </section>
 
@@ -431,13 +388,9 @@
           <div class="kpi-card" onclick="navigateTo('mgr-overtime')"><div><div class="kpi-label">إضافي معلق</div><div class="kpi-value" id="kpiPendingOvertime">0</div></div><div class="kpi-icon g-violet">⏱️</div></div>
           <div class="kpi-card" onclick="navigateTo('mgr-attendance')"><div><div class="kpi-label">حاضرون اليوم</div><div class="kpi-value" id="kpiPresentToday">0</div></div><div class="kpi-icon g-emerald">👆</div></div>
         </div>
-        <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;"><h3 style="color:var(--navy-deep); font-size:1rem">⚡ أحدث طلبات الإجازات المعلقة</h3><button class="btn-outline" onclick="navigateTo('mgr-leaves')">الكل ←</button></div>
-          <div class="table-responsive"><table><thead><tr><th>الموظف</th><th>القسم</th><th>نوع الإجازة</th><th>المدة</th><th>التاريخ</th><th>الإجراء</th></tr></thead><tbody id="mgrQuickLeavesBody"></tbody></table></div>
-        </div>
+        <div class="card"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;"><h3 style="color:var(--navy-deep); font-size:1rem">⚡ أحدث طلبات الإجازات المعلقة</h3><button class="btn-outline" onclick="navigateTo('mgr-leaves')">الكل ←</button></div><div class="table-responsive"><table><thead><tr><th>الموظف</th><th>القسم</th><th>نوع الإجازة</th><th>المدة</th><th>التاريخ</th><th>الإجراء</th></tr></thead><tbody id="mgrQuickLeavesBody"></tbody></table></div></div>
       </section>
 
-      <!-- التحليلات والأداء للمدير (الميزة 4) -->
       <section class="page-view" id="page-mgr-analytics">
         <div class="page-header-bar"><div class="page-header-title"><div class="title-icon">📈</div><span>التحليلات وإحصائيات الشركة</span></div></div>
         <div class="card mvp-card" id="mvpCard"></div>
@@ -447,22 +400,14 @@
         </div>
       </section>
 
-      <!-- جدول المناوبات الأسبوعي والعطل المتغيرة (الميزة 5) -->
       <section class="page-view" id="page-mgr-roster">
         <div class="page-header-bar"><div class="page-header-title"><div class="title-icon">🗓️</div><span>جدول المناوبات والعطل الأسبوعية</span></div></div>
-        <div class="card"><div class="table-responsive"><table>
-          <thead><tr><th>الموظف</th><th>القسم</th><th>الشفت</th><th>أحد</th><th>إثنين</th><th>ثلاثاء</th><th>أربعاء</th><th>خميس</th><th>جمعة</th><th>سبت</th><th>تعديل</th></tr></thead>
-          <tbody id="mgrRosterBody"></tbody>
-        </table></div></div>
+        <div class="card"><div class="table-responsive"><table><thead><tr><th>الموظف</th><th>القسم</th><th>الشفت</th><th>أحد</th><th>إثنين</th><th>ثلاثاء</th><th>أربعاء</th><th>خميس</th><th>جمعة</th><th>سبت</th><th>تعديل</th></tr></thead><tbody id="mgrRosterBody"></tbody></table></div></div>
       </section>
 
-      <!-- الطلبات الإدارية والمقترحات للمدير (الميزة 6) -->
       <section class="page-view" id="page-mgr-hr-requests">
         <div class="page-header-bar"><div class="page-header-title"><div class="title-icon">✉️</div><span>الطلبات الإدارية والمقترحات الواردة</span></div></div>
-        <div class="card"><div class="table-responsive"><table>
-          <thead><tr><th>المرسل</th><th>النوع</th><th>التفاصيل</th><th>الحالة</th><th>إجراء المدير</th></tr></thead>
-          <tbody id="mgrHrReqBody"></tbody>
-        </table></div></div>
+        <div class="card"><div class="table-responsive"><table><thead><tr><th>المرسل</th><th>النوع</th><th>التفاصيل</th><th>الحالة</th><th>إجراء المدير</th></tr></thead><tbody id="mgrHrReqBody"></tbody></table></div></div>
       </section>
 
       <section class="page-view" id="page-announcements">
@@ -480,101 +425,20 @@
         <div class="card"><div class="table-responsive"><table><thead><tr><th>الموظف</th><th>القسم</th><th>نوع الإجازة</th><th>المدة</th><th>التاريخ والتداخل</th><th>الحالة</th><th>إجراء المدير</th></tr></thead><tbody id="mgrLeavesBody"></tbody></table></div></div>
       </section>
 
-      <section class="page-view" id="page-mgr-online">
-        <div class="page-header-bar"><div class="page-header-title"><div class="title-icon">🌐</div><span>موافقات الدوام الأونلاين</span></div></div>
-        <div class="card"><div class="table-responsive"><table><thead><tr><th>الموظف</th><th>من تاريخ</th><th>إلى تاريخ</th><th>السبب</th><th>الحالة</th><th>إجراء المدير</th></tr></thead><tbody id="mgrOnlineBody"></tbody></table></div></div>
-      </section>
-
-      <section class="page-view" id="page-mgr-overtime">
-        <div class="page-header-bar"><div class="page-header-title"><div class="title-icon">⏱️</div><span>موافقات الساعات الإضافية</span></div></div>
-        <div class="card"><div class="table-responsive"><table><thead><tr><th>الموظف</th><th>التاريخ</th><th>الساعات</th><th>السبب</th><th>الحالة</th><th>إجراء المدير</th></tr></thead><tbody id="mgrOvertimeBody"></tbody></table></div></div>
-      </section>
-
-      <section class="page-view" id="page-mgr-employees">
-        <div class="page-header-bar"><div class="page-header-title"><div class="title-icon">👥</div><span>الموظفون المسجلون</span></div><div class="filters-bar" style="margin:0;"><input type="text" class="form-control" id="mgrEmpSearch" placeholder="🔍 بحث..." oninput="renderUsersTable()"><button class="btn-anim btn-excel" onclick="exportExcelReport()"><span>📊 Excel</span></button><button class="btn-anim" onclick="openModal('addEmployeeModal')"><span>+ إضافة موظف</span></button></div></div>
-        <div class="card"><div class="table-responsive"><table><thead><tr><th>الاسم</th><th>البريد الإلكتروني</th><th>القسم</th><th>الشفت والأرصدة</th><th>الصلاحية</th><th>الإجراءات</th></tr></thead><tbody id="mgrUsersBody"></tbody></table></div></div>
-      </section>
-
-      <section class="page-view" id="page-notifications">
-        <div class="page-header-bar"><div class="page-header-title"><div class="title-icon">🔔</div><span>التبليغات والأشعارات</span></div></div>
-        <div id="notificationsList"></div>
-      </section>
+      <section class="page-view" id="page-mgr-online"><div class="page-header-bar"><div class="page-header-title"><div class="title-icon">🌐</div><span>موافقات الدوام الأونلاين</span></div></div><div class="card"><div class="table-responsive"><table><thead><tr><th>الموظف</th><th>من تاريخ</th><th>إلى تاريخ</th><th>السبب</th><th>الحالة</th><th>إجراء المدير</th></tr></thead><tbody id="mgrOnlineBody"></tbody></table></div></div></section>
+      <section class="page-view" id="page-mgr-overtime"><div class="page-header-bar"><div class="page-header-title"><div class="title-icon">⏱️</div><span>موافقات الساعات الإضافية</span></div></div><div class="card"><div class="table-responsive"><table><thead><tr><th>الموظف</th><th>التاريخ</th><th>الساعات</th><th>السبب</th><th>الحالة</th><th>إجراء المدير</th></tr></thead><tbody id="mgrOvertimeBody"></tbody></table></div></div></section>
+      <section class="page-view" id="page-mgr-employees"><div class="page-header-bar"><div class="page-header-title"><div class="title-icon">👥</div><span>الموظفون المسجلون</span></div><div class="filters-bar" style="margin:0;"><input type="text" class="form-control" id="mgrEmpSearch" placeholder="🔍 بحث..." oninput="renderUsersTable()"><button class="btn-anim btn-excel" onclick="exportExcelReport()"><span>📊 Excel</span></button><button class="btn-anim" onclick="openModal('addEmployeeModal')"><span>+ إضافة موظف</span></button></div></div><div class="card"><div class="table-responsive"><table><thead><tr><th>الاسم</th><th>البريد الإلكتروني</th><th>القسم</th><th>الشفت والأرصدة</th><th>الصلاحية</th><th>الإجراءات</th></tr></thead><tbody id="mgrUsersBody"></tbody></table></div></div></section>
+      <section class="page-view" id="page-notifications"><div class="page-header-bar"><div class="page-header-title"><div class="title-icon">🔔</div><span>التبليغات والأشعارات</span></div></div><div id="notificationsList"></div></section>
     </main>
   </div>
 
   <!-- MODALS -->
-  <div class="modal-overlay" id="hrRequestModal">
-    <div class="modal-box">
-      <div class="modal-header"><h3 style="color:var(--primary)">✉️ طلب إداري أو مقترح سري</h3><button class="icon-btn del" onclick="closeModal('hrRequestModal')">✕</button></div>
-      <form onsubmit="submitHrRequest(event)">
-        <div class="form-group"><label>نوع الطلب</label><select class="form-control" id="hrReqType"><option>كتاب تأييد استمرار بالخدمة</option><option>إصدار هوية شركة</option><option>مقترح تطويري</option><option>شكوى / ملاحظة سرية</option></select></div>
-        <div class="form-group"><label>التفاصيل</label><textarea class="form-control" id="hrReqDetails" rows="3" required placeholder="اكتب التفاصيل..."></textarea></div>
-        <div class="form-group" style="display:flex;align-items:center;gap:8px;"><input type="checkbox" id="hrReqAnon" style="width:17px;height:17px"><label for="hrReqAnon" style="margin:0;cursor:pointer">🔒 إرسال كمجهول الهوية (للمقترحات والشكاوى)</label></div>
-        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px;"><button type="button" class="btn-outline" onclick="closeModal('hrRequestModal')">إلغاء</button><button type="submit" class="btn-anim">إرسال للإدارة ✓</button></div>
-      </form>
-    </div>
-  </div>
-
-  <div class="modal-overlay" id="announceModal">
-    <div class="modal-box">
-      <div class="modal-header"><h3 style="color:var(--primary)">📢 نشر تعميم رسمي</h3><button class="icon-btn del" onclick="closeModal('announceModal')">✕</button></div>
-      <form onsubmit="publishAnnouncement(event)">
-        <div class="form-group"><label>عنوان التعميم</label><input type="text" class="form-control" id="annTitle" required></div>
-        <div class="form-group"><label>النص</label><textarea class="form-control" id="annBody" rows="3" required></textarea></div>
-        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px;"><button type="button" class="btn-outline" onclick="closeModal('announceModal')">إلغاء</button><button type="submit" class="btn-anim">نشر ✓</button></div>
-      </form>
-    </div>
-  </div>
-
-  <div class="modal-overlay" id="addEmployeeModal">
-    <div class="modal-box">
-      <div class="modal-header"><h3 style="color:var(--primary)">إضافة موظف جديد</h3><button class="icon-btn del" onclick="closeModal('addEmployeeModal')">✕</button></div>
-      <form onsubmit="addNewEmployee(event)">
-        <div class="form-group"><label>الاسم الكامل</label><input type="text" class="form-control" id="newEmpName" required></div>
-        <div class="form-group"><label>البريد الإلكتروني</label><input type="email" class="form-control" id="newEmpEmail" required></div>
-        <div class="grid-2"><div class="form-group"><label>القسم</label><input type="text" class="form-control" id="newEmpDept" required value="Technical Support FTTH"></div><div class="form-group"><label>نوع الشفت</label><select class="form-control" id="newEmpShiftType"><option value="صباحي">صباحي</option><option value="مسائي">مسائي</option></select></div></div>
-        <div class="grid-2"><div class="form-group"><label>بداية الشفت</label><input type="time" class="form-control" id="newEmpShift" required value="08:30"></div><div class="form-group"><label>يوم العطلة الأسبوعي</label><select class="form-control" id="newEmpOffDay"><option value="5">الجمعة</option><option value="6">السبت</option><option value="0">الأحد</option><option value="1">الإثنين</option><option value="2">الثلاثاء</option><option value="3">الأربعاء</option><option value="4">الخميس</option></select></div></div>
-        <div class="form-group"><label>الصلاحية</label><select class="form-control" id="newEmpRole"><option value="employee">موظف</option><option value="manager">مدير</option></select></div>
-        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px;"><button type="button" class="btn-outline" onclick="closeModal('addEmployeeModal')">إلغاء</button><button type="submit" id="addEmpSubmitBtn" class="btn-anim">إضافة وإرسال الدعوة ✉️</button></div>
-      </form>
-    </div>
-  </div>
-
-  <div class="modal-overlay" id="editEmployeeModal">
-    <div class="modal-box">
-      <div class="modal-header"><h3 style="color:var(--primary)">✏️ تعديل بيانات ومناوبة الموظف</h3><button class="icon-btn del" onclick="closeModal('editEmployeeModal')">✕</button></div>
-      <form onsubmit="saveEditEmployee(event)">
-        <input type="hidden" id="editEmpUid">
-        <div class="grid-2"><div class="form-group"><label>الاسم</label><input type="text" class="form-control" id="editEmpName" required></div><div class="form-group"><label>القسم</label><input type="text" class="form-control" id="editEmpDept" required></div></div>
-        <div class="grid-2"><div class="form-group"><label>الشفت</label><select class="form-control" id="editEmpShiftType"><option value="صباحي">صباحي</option><option value="مسائي">مسائي</option></select></div><div class="form-group"><label>بداية الشفت</label><input type="time" class="form-control" id="editEmpShift" required></div></div>
-        <div class="grid-2"><div class="form-group"><label>يوم العطلة الأسبوعي</label><select class="form-control" id="editEmpOffDay"><option value="5">الجمعة</option><option value="6">السبت</option><option value="0">الأحد</option><option value="1">الإثنين</option><option value="2">الثلاثاء</option><option value="3">الأربعاء</option><option value="4">الخميس</option></select></div><div class="form-group"><label>الصلاحية</label><select class="form-control" id="editEmpRole"><option value="employee">موظف</option><option value="manager">مدير</option></select></div></div>
-        <div class="grid-2"><div class="form-group"><label>رصيد الإجازات</label><input type="number" step="0.5" min="0" class="form-control" id="editEmpLeaveBal" required></div><div class="form-group"><label>الزمنيات (ساعة)</label><input type="number" step="0.5" min="0" class="form-control" id="editEmpTimeBal" required></div></div>
-        <div class="form-group"><label>الساعات التعويضية</label><input type="number" step="0.5" min="0" class="form-control" id="editEmpCompHours" required></div>
-        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px;"><button type="button" class="btn-outline" onclick="closeModal('editEmployeeModal')">إلغاء</button><button type="submit" class="btn-anim">حفظ التعديلات ✓</button></div>
-      </form>
-    </div>
-  </div>
-
-  <div class="modal-overlay" id="workPolicyModal">
-    <div class="modal-box">
-      <div class="modal-header"><h3 style="color:var(--primary)">⚙️ سياسة الدوام العامة</h3><button class="icon-btn del" onclick="closeModal('workPolicyModal')">✕</button></div>
-      <form onsubmit="saveWorkPolicy(event)">
-        <div class="form-group"><label>وقت بدء الدوام الافتراضي</label><input type="time" class="form-control" id="policyStartTime" value="08:30" required></div>
-        <div class="form-group"><label>الدقائق المسموحة للتأخير شهرياً</label><input type="number" min="0" class="form-control" id="policyMonthlyMins" value="100" required></div>
-        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px;"><button type="button" class="btn-outline" onclick="closeModal('workPolicyModal')">إلغاء</button><button type="submit" class="btn-anim">حفظ ✓</button></div>
-      </form>
-    </div>
-  </div>
-
-  <div class="modal-overlay" id="confirmRemoveModal">
-    <div class="modal-box" style="max-width:400px;text-align:center;">
-      <div style="font-size:2.5rem;margin-bottom:10px;">🗑️</div>
-      <h3 style="color:var(--coral);margin-bottom:8px;">تأكيد إزالة الموظف</h3>
-      <p style="font-size:.9rem;color:var(--text-muted);margin-bottom:18px;" id="confirmRemoveText"></p>
-      <div style="display:flex;justify-content:center;gap:10px;"><button type="button" class="btn-outline" onclick="closeModal('confirmRemoveModal')">إلغاء</button><button type="button" class="btn-anim btn-reject" style="padding:10px 20px;" onclick="confirmRemoveEmployee()">نعم، إزالة</button></div>
-    </div>
-  </div>
-
+  <div class="modal-overlay" id="hrRequestModal"><div class="modal-box"><div class="modal-header"><h3 style="color:var(--primary)">✉️ طلب إداري أو مقترح سري</h3><button class="icon-btn del" onclick="closeModal('hrRequestModal')">✕</button></div><form onsubmit="submitHrRequest(event)"><div class="form-group"><label>نوع الطلب</label><select class="form-control" id="hrReqType"><option>كتاب تأييد استمرار بالخدمة</option><option>إصدار هوية شركة</option><option>مقترح تطويري</option><option>شكوى / ملاحظة سرية</option></select></div><div class="form-group"><label>التفاصيل</label><textarea class="form-control" id="hrReqDetails" rows="3" required placeholder="اكتب التفاصيل..."></textarea></div><div class="form-group" style="display:flex;align-items:center;gap:8px;"><input type="checkbox" id="hrReqAnon" style="width:17px;height:17px"><label for="hrReqAnon" style="margin:0;cursor:pointer">🔒 إرسال كمجهول الهوية (للمقترحات والشكاوى)</label></div><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px;"><button type="button" class="btn-outline" onclick="closeModal('hrRequestModal')">إلغاء</button><button type="submit" class="btn-anim">إرسال للإدارة ✓</button></div></form></div></div>
+  <div class="modal-overlay" id="announceModal"><div class="modal-box"><div class="modal-header"><h3 style="color:var(--primary)">📢 نشر تعميم رسمي</h3><button class="icon-btn del" onclick="closeModal('announceModal')">✕</button></div><form onsubmit="publishAnnouncement(event)"><div class="form-group"><label>عنوان التعميم</label><input type="text" class="form-control" id="annTitle" required></div><div class="form-group"><label>النص</label><textarea class="form-control" id="annBody" rows="3" required></textarea></div><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px;"><button type="button" class="btn-outline" onclick="closeModal('announceModal')">إلغاء</button><button type="submit" class="btn-anim">نشر ✓</button></div></form></div></div>
+  <div class="modal-overlay" id="addEmployeeModal"><div class="modal-box"><div class="modal-header"><h3 style="color:var(--primary)">إضافة موظف جديد</h3><button class="icon-btn del" onclick="closeModal('addEmployeeModal')">✕</button></div><form onsubmit="addNewEmployee(event)"><div class="form-group"><label>الاسم الكامل</label><input type="text" class="form-control" id="newEmpName" required></div><div class="form-group"><label>البريد الإلكتروني</label><input type="email" class="form-control" id="newEmpEmail" required></div><div class="grid-2"><div class="form-group"><label>القسم</label><input type="text" class="form-control" id="newEmpDept" required value="Technical Support FTTH"></div><div class="form-group"><label>نوع الشفت</label><select class="form-control" id="newEmpShiftType"><option value="صباحي">صباحي</option><option value="مسائي">مسائي</option></select></div></div><div class="grid-2"><div class="form-group"><label>بداية الشفت</label><input type="time" class="form-control" id="newEmpShift" required value="08:30"></div><div class="form-group"><label>يوم العطلة الأسبوعي</label><select class="form-control" id="newEmpOffDay"><option value="5">الجمعة</option><option value="6">السبت</option><option value="0">الأحد</option><option value="1">الإثنين</option><option value="2">الثلاثاء</option><option value="3">الأربعاء</option><option value="4">الخميس</option></select></div></div><div class="form-group"><label>الصلاحية</label><select class="form-control" id="newEmpRole"><option value="employee">موظف</option><option value="manager">مدير</option></select></div><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px;"><button type="button" class="btn-outline" onclick="closeModal('addEmployeeModal')">إلغاء</button><button type="submit" id="addEmpSubmitBtn" class="btn-anim">إضافة وإرسال الدعوة ✉️</button></div></form></div></div>
+  <div class="modal-overlay" id="editEmployeeModal"><div class="modal-box"><div class="modal-header"><h3 style="color:var(--primary)">✏️ تعديل بيانات ومناوبة الموظف</h3><button class="icon-btn del" onclick="closeModal('editEmployeeModal')">✕</button></div><form onsubmit="saveEditEmployee(event)"><input type="hidden" id="editEmpUid"><div class="grid-2"><div class="form-group"><label>الاسم</label><input type="text" class="form-control" id="editEmpName" required></div><div class="form-group"><label>القسم</label><input type="text" class="form-control" id="editEmpDept" required></div></div><div class="grid-2"><div class="form-group"><label>الشفت</label><select class="form-control" id="editEmpShiftType"><option value="صباحي">صباحي</option><option value="مسائي">مسائي</option></select></div><div class="form-group"><label>بداية الشفت</label><input type="time" class="form-control" id="editEmpShift" required></div></div><div class="grid-2"><div class="form-group"><label>يوم العطلة الأسبوعي</label><select class="form-control" id="editEmpOffDay"><option value="5">الجمعة</option><option value="6">السبت</option><option value="0">الأحد</option><option value="1">الإثنين</option><option value="2">الثلاثاء</option><option value="3">الأربعاء</option><option value="4">الخميس</option></select></div><div class="form-group"><label>الصلاحية</label><select class="form-control" id="editEmpRole"><option value="employee">موظف</option><option value="manager">مدير</option></select></div></div><div class="grid-2"><div class="form-group"><label>رصيد الإجازات</label><input type="number" step="0.5" min="0" class="form-control" id="editEmpLeaveBal" required></div><div class="form-group"><label>الزمنيات (ساعة)</label><input type="number" step="0.5" min="0" class="form-control" id="editEmpTimeBal" required></div></div><div class="form-group"><label>الساعات التعويضية</label><input type="number" step="0.5" min="0" class="form-control" id="editEmpCompHours" required></div><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px;"><button type="button" class="btn-outline" onclick="closeModal('editEmployeeModal')">إلغاء</button><button type="submit" class="btn-anim">حفظ التعديلات ✓</button></div></form></div></div>
+  <div class="modal-overlay" id="workPolicyModal"><div class="modal-box"><div class="modal-header"><h3 style="color:var(--primary)">⚙️ سياسة الدوام العامة</h3><button class="icon-btn del" onclick="closeModal('workPolicyModal')">✕</button></div><form onsubmit="saveWorkPolicy(event)"><div class="form-group"><label>وقت بدء الدوام الافتراضي</label><input type="time" class="form-control" id="policyStartTime" value="08:30" required></div><div class="form-group"><label>الدقائق المسموحة للتأخير شهرياً</label><input type="number" min="0" class="form-control" id="policyMonthlyMins" value="100" required></div><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px;"><button type="button" class="btn-outline" onclick="closeModal('workPolicyModal')">إلغاء</button><button type="submit" class="btn-anim">حفظ ✓</button></div></form></div></div>
+  <div class="modal-overlay" id="confirmRemoveModal"><div class="modal-box" style="max-width:400px;text-align:center;"><div style="font-size:2.5rem;margin-bottom:10px;">🗑️</div><h3 style="color:var(--coral);margin-bottom:8px;">تأكيد إزالة الموظف</h3><p style="font-size:.9rem;color:var(--text-muted);margin-bottom:18px;" id="confirmRemoveText"></p><div style="display:flex;justify-content:center;gap:10px;"><button type="button" class="btn-outline" onclick="closeModal('confirmRemoveModal')">إلغاء</button><button type="button" class="btn-anim btn-reject" style="padding:10px 20px;" onclick="confirmRemoveEmployee()">نعم، إزالة</button></div></div></div>
   <div class="modal-overlay" id="leaveModal"><div class="modal-box"><div class="modal-header"><h3 style="color:var(--primary)">تقديم طلب إجازة</h3><button class="icon-btn del" onclick="closeModal('leaveModal')">✕</button></div><form onsubmit="submitLeave(event)"><div class="form-group"><label>نوع الإجازة</label><select class="form-control" id="newLeaveType" required></select></div><div class="form-group"><label>التاريخ</label><input type="date" class="form-control" id="newLeaveDate" required value="2026-12-17"></div><div class="form-group"><label>المدة</label><input type="text" class="form-control" id="newLeaveDuration" placeholder="مثال: 1 يوم أو 2 ساعة" required></div><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px;"><button type="button" class="btn-outline" onclick="closeModal('leaveModal')">إلغاء</button><button type="submit" class="btn-anim">إرسال ✓</button></div></form></div></div>
   <div class="modal-overlay" id="onlineModal"><div class="modal-box"><div class="modal-header"><h3 style="color:var(--primary)">طلب دوام أونلاين</h3><button class="icon-btn del" onclick="closeModal('onlineModal')">✕</button></div><form onsubmit="submitOnline(event)"><div class="form-group"><label>من تاريخ</label><input type="date" class="form-control" id="newOnlineFrom" required value="2026-12-17"></div><div class="form-group"><label>إلى تاريخ</label><input type="date" class="form-control" id="newOnlineTo" required value="2026-12-18"></div><div class="form-group"><label>السبب</label><input type="text" class="form-control" id="newOnlineReason" required></div><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px;"><button type="button" class="btn-outline" onclick="closeModal('onlineModal')">إلغاء</button><button type="submit" class="btn-anim">إرسال ✓</button></div></form></div></div>
   <div class="modal-overlay" id="overtimeModal"><div class="modal-box"><div class="modal-header"><h3 style="color:var(--primary)">طلب ساعات إضافية</h3><button class="icon-btn del" onclick="closeModal('overtimeModal')">✕</button></div><form onsubmit="submitOvertime(event)"><div class="form-group"><label>التاريخ</label><input type="date" class="form-control" id="newOtDate" required value="2026-12-17"></div><div class="form-group"><label>عدد الساعات</label><input type="number" step="0.5" min="0.5" class="form-control" id="newOtHours" required value="2"></div><div class="form-group"><label>التفاصيل</label><input type="text" class="form-control" id="newOtReason" required></div><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px;"><button type="button" class="btn-outline" onclick="closeModal('overtimeModal')">إلغاء</button><button type="submit" class="btn-anim">إرسال ✓</button></div></form></div></div>
@@ -799,7 +663,6 @@
 
     function renderAnalytics() {
       if (currentUser?.role !== 'manager') return;
-      // 1. الموظف المثالي للشهر
       const scored = usersList.filter(u => u.role !== 'manager').map(u => {
         const att = attendanceData.filter(a => a.uid === u.uid && (a.date || '').startsWith(curMonth));
         const late = att.reduce((s, a) => s + Number(a.lateMins || 0), 0);
@@ -813,14 +676,12 @@
         ? `<div><div style="font-size:.82rem;opacity:.85">🏆 الموظف المثالي لشهر ${curMonth}</div><h2 style="font-size:1.4rem;margin:4px 0">${mvp.name}</h2><small>${mvp.dept} • حضور: ${mvp.attCount} يوم • تأخير: ${mvp.late} دقيقة</small></div><div class="perf-badge" style="font-size:1.2rem;padding:10px 20px">${mvp.score} %</div>`
         : `<div>🏆 الموظف المثالي للشهر</div><small>سيتم احتسابه تلقائياً عند تسجيل بصمات الموظفين</small>`;
 
-      // 2. أكثر أنواع الإجازات طلباً
       const counts = {}; leavesData.forEach(l => counts[l.type] = (counts[l.type] || 0) + 1);
       const maxL = Math.max(1, ...Object.values(counts));
       document.getElementById('chartLeaveTypes').innerHTML = Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([tp, c]) =>
         `<div class="bar-row"><div class="bar-meta"><span>${tp}</span><span>${c} طلب</span></div><div class="bar-track"><div class="bar-fill" style="width:${(c/maxL*100).toFixed(0)}%"></div></div></div>`
       ).join('') || `<small style="color:var(--text-muted)">لا توجد إجازات كافية للتحليل</small>`;
 
-      // 3. الالتزام حسب القسم
       const depts = {};
       usersList.forEach(u => {
         const d = u.dept || 'عام'; if (!depts[d]) depts[d] = { att: 0, users: 0 };
@@ -834,11 +695,9 @@
 
     function renderPerfArchive() {
       if (!currentUser) return;
-      const now = new Date();
-      let html = '';
+      const now = new Date(); let html = '';
       for (let i = 0; i < 3; i++) {
-        const dt = new Date(now.getFullYear(), now.getMonth() - i, 1);
-        const ym = dt.toLocaleDateString('en-CA').slice(0, 7);
+        const dt = new Date(now.getFullYear(), now.getMonth() - i, 1), ym = dt.toLocaleDateString('en-CA').slice(0, 7);
         const late = attendanceData.filter(a => a.uid === currentUser.uid && (a.date || '').startsWith(ym)).reduce((s, a) => s + Number(a.lateMins || 0), 0);
         const warns = warningsData.filter(w => w.uid === currentUser.uid && (w.date || '').startsWith(ym)).length;
         const pct = Math.max(50, 100 - late * 0.25 - warns * 5).toFixed(1);
@@ -850,9 +709,8 @@
     window.renderCalendar = () => {
       if (!currentUser) return;
       const val = document.getElementById('calMonthPicker').value || curMonth, [y, m] = val.split('-').map(Number);
-      const firstDay = new Date(y, m - 1, 1).getDay(), daysInMonth = new Date(y, m, 0).getDate();
-      const myOff = currentUser.offDay ?? 5;
-      let html = ['أحد','إثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'].map(n => `<div class="cal-head">${n}</div>`).join('');
+      const firstDay = new Date(y, m - 1, 1).getDay(), daysInMonth = new Date(y, m, 0).getDate(), myOff = currentUser.offDay ?? 5;
+      let html = DAYS_AR.map(n => `<div class="cal-head">${n}</div>`).join('');
       for (let i = 0; i < firstDay; i++) html += `<div class="cal-day empty"></div>`;
       for (let d = 1; d <= daysInMonth; d++) {
         const ds = `${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`, dow = new Date(y, m - 1, d).getDay();
