@@ -27,12 +27,12 @@ jobs:
       - name: Setup Gradle Cache
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Build Auto-Updating Android Project
+      - name: Build Official Branded Android App
         run: |
           mkdir -p www
           cp index.html www/index.html
           npm init -y
-          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/assets
           npx cap init "Madar net" "com.madarnet.hr" --web-dir www
           node << 'EOF'
           const fs = require('fs');
@@ -44,6 +44,38 @@ jobs:
           fs.writeFileSync('capacitor.config.json', JSON.stringify(cfg, null, 2));
           EOF
           npx cap add android
+          node << 'EOF'
+          const fs = require('fs');
+          const sharp = require('sharp');
+          fs.mkdirSync('assets', { recursive: true });
+
+          const defaultSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+            <rect width="1024" height="1024" fill="#070d1f"/>
+            <circle cx="512" cy="512" r="340" fill="none" stroke="#38bdf8" stroke-width="28" stroke-dasharray="150 55"/>
+            <circle cx="852" cy="512" r="38" fill="#22d3ee"/>
+            <circle cx="512" cy="512" r="220" fill="none" stroke="#818cf8" stroke-width="22" stroke-dasharray="95 45"/>
+            <circle cx="292" cy="512" r="28" fill="#38bdf8"/>
+            <circle cx="512" cy="512" r="105" fill="#06b6d4"/>
+          </svg>`;
+
+          (async () => {
+            const src = fs.existsSync('logo.png') ? 'logo.png' : Buffer.from(defaultSvg);
+            const fgBuf = await sharp(src).resize(640, 640, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer();
+
+            await sharp({ create: { width: 1024, height: 1024, channels: 4, background: '#070d1f' } })
+              .composite([{ input: fgBuf, gravity: 'center' }]).png().toFile('assets/icon-only.png');
+
+            await sharp({ create: { width: 1024, height: 1024, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
+              .composite([{ input: fgBuf, gravity: 'center' }]).png().toFile('assets/icon-foreground.png');
+
+            await sharp({ create: { width: 1024, height: 1024, channels: 4, background: '#070d1f' } })
+              .png().toFile('assets/icon-background.png');
+
+            await sharp({ create: { width: 2732, height: 2732, channels: 4, background: '#070d1f' } })
+              .composite([{ input: fgBuf, gravity: 'center' }]).png().toFile('assets/splash.png');
+          })().catch(e => { console.error(e); process.exit(1); });
+          EOF
+          npx capacitor-assets generate --android
           node << 'EOF'
           const fs = require('fs');
           const p = 'android/app/src/main/AndroidManifest.xml';
@@ -64,9 +96,10 @@ jobs:
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug || ./gradlew assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk ../Madar-net.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Madar-net-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: Madar-net.apk
