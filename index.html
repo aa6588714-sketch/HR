@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#070d1f" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Madar net" />
   <link rel="icon" type="image/png" href="logo.png" />
   <link rel="apple-touch-icon" href="logo.png" />
@@ -28,10 +30,10 @@
     .icon-btn{width:33px;height:33px;border-radius:10px;border:none;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--transition);flex-shrink:0}
     .icon-btn.del{background:#ffe4e6;color:#e11d48}.icon-btn.del:hover{background:#e11d48;color:#fff}.icon-btn.edit{background:#e0f2fe;color:#0284c7}.icon-btn.edit:hover{background:#0284c7;color:#fff}
     .ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.48);transform:scale(0);animation:rippleAnim .6s linear;pointer-events:none}@keyframes rippleAnim{to{transform:scale(4);opacity:0}}
-    #offlineBanner{position:fixed;top:0;left:0;right:0;z-index:7000;background:#e11d48;color:#fff;text-align:center;padding:8px 14px;font-size:.84rem;font-weight:800;display:none}#offlineBanner.show{display:block}
+    #offlineBanner{position:fixed;top:0;left:0;right:0;z-index:7000;background:#e11d48;color:#fff;text-align:center;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;font-size:.84rem;font-weight:800;display:none}#offlineBanner.show{display:block}
 
-    /* === بوابة المصادقة المطورة (تسجيل الدخول / إنشاء حساب / استرداد كلمة المرور) === */
-    #loginView{position:fixed;inset:0;z-index:5000;display:flex;align-items:center;justify-content:center;padding:20px 14px;background:radial-gradient(circle at 85% 15%,#1e1b4b 0%,#070d1f 52%,#040814 100%);overflow-y:auto}
+    /* === بوابة المصادقة المطورة (ويب + تطبيق موبايل) === */
+    #loginView{position:fixed;inset:0;z-index:5000;display:flex;align-items:center;justify-content:center;padding:calc(20px + env(safe-area-inset-top)) 14px calc(20px + env(safe-area-inset-bottom));background:radial-gradient(circle at 85% 15%,#1e1b4b 0%,#070d1f 52%,#040814 100%);overflow-y:auto;-webkit-overflow-scrolling:touch}
     .auth-grid-bg{position:fixed;inset:0;background-image:linear-gradient(rgba(56,189,248,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(56,189,248,.05) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(circle at center,black 30%,transparent 80%);pointer-events:none}
     .aurora-orb{position:fixed;border-radius:50%;filter:blur(85px);opacity:.45;animation:floatOrb 10s ease-in-out infinite alternate;pointer-events:none}
     .orb-1{width:340px;height:340px;background:#2563eb;top:-90px;right:-70px}
@@ -51,9 +53,21 @@
     .auth-hero p{font-size:.82rem;color:#cbd5e1;font-weight:600;margin-top:2px}
 
     .auth-body{padding:22px 24px 24px}
-    .auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#eef4fc;padding:5px;border-radius:14px;margin-bottom:18px;border:1px solid #dbe7f6}
+    .auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#eef4fc;padding:5px;border-radius:14px;margin-bottom:16px;border:1px solid #dbe7f6}
     .auth-tab-btn{border:none;background:transparent;padding:9px 10px;border-radius:10px;font-size:.86rem;font-weight:800;color:#64748b;cursor:pointer;transition:var(--transition);display:flex;align-items:center;justify-content:center;gap:6px}
     .auth-tab-btn.active{background:#fff;color:#1d4ed8;box-shadow:0 4px 12px rgba(37,99,235,.14)}
+
+    /* شريط التنبيه التفاعلي داخل بطاقة الدخول */
+    .auth-alert{display:none;border-radius:14px;padding:12px 13px;margin-bottom:14px;font-size:.82rem;font-weight:700;line-height:1.55;animation:authSlide .25s ease forwards}
+    .auth-alert.show{display:block}
+    .auth-alert.err{background:#fff1f2;border:1.5px solid #fda4af;color:#9f1239}
+    .auth-alert.warn{background:#fffbeb;border:1.5px solid #fcd34d;color:#92400e}
+    .auth-alert.ok{background:#ecfdf5;border:1.5px solid #6ee7b7;color:#065f46}
+    .auth-alert-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+    .auth-mini-btn{border:none;padding:6px 11px;border-radius:9px;font-size:.76rem;font-weight:800;cursor:pointer;background:#1d4ed8;color:#fff;transition:.2s}
+    .auth-mini-btn:hover{background:#1e40af}
+    .auth-mini-btn.alt{background:#fff;color:#1e293b;border:1px solid #cbd5e1}
+    .auth-mini-btn.alt:hover{background:#f1f5f9}
 
     .auth-panel{display:none;animation:authSlide .32s cubic-bezier(.4,0,.2,1) forwards}
     .auth-panel.active{display:block}
@@ -198,6 +212,9 @@
             </button>
           </div>
 
+          <!-- شريط التنبيه التفاعلي (يظهر أزرار حل سريع لمشكلة البريد المسجل مسبقاً أو أي خطأ) -->
+          <div class="auth-alert" id="authAlert"></div>
+
           <!-- 1) لوحة تسجيل الدخول -->
           <div class="auth-panel active" id="auth-panel-login">
             <form onsubmit="handleLogin(event)">
@@ -205,7 +222,7 @@
                 <label>البريد الإلكتروني</label>
                 <div class="input-wrap">
                   <svg class="input-icon-r" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                  <input type="email" id="loginEmail" required placeholder="name@company.com" autocomplete="email">
+                  <input type="email" id="loginEmail" required placeholder="name@company.com" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false">
                 </div>
               </div>
 
@@ -254,7 +271,7 @@
                 <label>البريد الإلكتروني</label>
                 <div class="input-wrap">
                   <svg class="input-icon-r" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                  <input type="email" id="regEmail" required placeholder="name@gmail.com" autocomplete="email">
+                  <input type="email" id="regEmail" required placeholder="name@gmail.com" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false">
                 </div>
               </div>
 
@@ -290,7 +307,7 @@
                 <label>كلمة المرور</label>
                 <div class="input-wrap">
                   <svg class="input-icon-r" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                  <input type="password" id="regPassword" required minlength="6" placeholder="6 أحرف على الأقل" oninput="updatePassStrength()">
+                  <input type="password" id="regPassword" required minlength="6" placeholder="6 أحرف على الأقل" autocomplete="new-password" oninput="updatePassStrength()">
                   <button type="button" class="toggle-pass" onclick="toggleAuthPass('regPassword', this)" title="إظهار / إخفاء">
                     <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
                   </button>
@@ -305,7 +322,7 @@
                 <label>تأكيد كلمة المرور</label>
                 <div class="input-wrap">
                   <svg class="input-icon-r" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                  <input type="password" id="regPasswordConfirm" required minlength="6" placeholder="أعد كتابة كلمة المرور">
+                  <input type="password" id="regPasswordConfirm" required minlength="6" placeholder="أعد كتابة كلمة المرور" autocomplete="new-password">
                   <button type="button" class="toggle-pass" onclick="toggleAuthPass('regPasswordConfirm', this)" title="إظهار / إخفاء">
                     <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
                   </button>
@@ -348,7 +365,7 @@
                 <label>البريد الإلكتروني المسجل</label>
                 <div class="input-wrap">
                   <svg class="input-icon-r" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                  <input type="email" id="resetEmail" required placeholder="name@company.com" autocomplete="email" style="padding-left:14px">
+                  <input type="email" id="resetEmail" required placeholder="name@company.com" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" style="padding-left:14px">
                 </div>
               </div>
 
@@ -462,7 +479,6 @@
       <section class="page-view" id="page-notifications"><div class="page-header-bar"><div class="page-header-title"><div class="title-icon">🔔</div><span>الإشعارات</span></div></div><div id="notificationsList"></div></section>
     </main>
   </div>
-  
   <div class="modal-overlay" id="payslipModal"><div class="modal-box"><div class="modal-header no-print"><h3 style="color:var(--primary)">🖨️ كشف الراتب الشهري</h3><button class="icon-btn del" onclick="closeModal('payslipModal')">✕</button></div><div id="payslipPrintContent"></div><div class="no-print" style="display:flex;justify-content:flex-end;gap:10px;margin-top:16px"><button class="btn-outline" onclick="closeModal('payslipModal')">إغلاق</button><button class="btn-anim" onclick="window.print()">🖨️ طباعة / PDF</button></div></div></div>
   <div class="modal-overlay" id="workPolicyModal"><div class="modal-box"><div class="modal-header"><h3 style="color:var(--primary)">⚙️ سياسة الدوام (التجديد يوم 25)</h3><button class="icon-btn del" onclick="closeModal('workPolicyModal')">✕</button></div><form onsubmit="saveWorkPolicy(event)"><div class="grid-2"><div class="form-group"><label>☀️ الصباحي من</label><input type="time" class="form-control" id="polMornStart" value="08:30" required></div><div class="form-group"><label>☀️ الصباحي إلى</label><input type="time" class="form-control" id="polMornEnd" value="16:00" required></div></div><div class="grid-2"><div class="form-group"><label>🌙 المسائي من</label><input type="time" class="form-control" id="polEveStart" value="15:00" required></div><div class="form-group"><label>🌙 المسائي إلى</label><input type="time" class="form-control" id="polEveEnd" value="22:30" required></div></div><div class="grid-2"><div class="form-group"><label>📅 إجازات الدورة (ثابت 2)</label><input type="number" min="0" class="form-control" id="polLeaves" value="2" required></div><div class="form-group"><label>⏰ زمنيات الدورة (ثابت 6)</label><input type="number" min="0" class="form-control" id="polHours" value="6" required></div></div><div class="form-group"><label>⏱️ دقائق السماح (تأخير + خروج مبكر)</label><input type="number" min="0" class="form-control" id="polMins" value="100" required></div><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px"><button type="button" class="btn-outline" onclick="closeModal('workPolicyModal')">إلغاء</button><button type="submit" class="btn-anim">حفظ السياسة ✓</button></div></form></div></div>
   <div class="modal-overlay" id="addEmployeeModal"><div class="modal-box"><div class="modal-header"><h3 style="color:var(--primary)">إضافة موظف جديد</h3><button class="icon-btn del" onclick="closeModal('addEmployeeModal')">✕</button></div><form onsubmit="addNewEmployee(event)"><div class="grid-2"><div class="form-group"><label>الاسم</label><input type="text" class="form-control" id="newEmpName" required></div><div class="form-group"><label>البريد</label><input type="email" class="form-control" id="newEmpEmail" required></div></div><div class="grid-2"><div class="form-group"><label>القسم</label><input type="text" class="form-control" id="newEmpDept" required value="Technical Support FTTH"></div><div class="form-group"><label>الراتب الأساسي</label><input type="number" min="0" class="form-control" id="newEmpSalary" value="600000" required></div></div><div class="grid-2"><div class="form-group"><label>الشفت</label><select class="form-control" id="newEmpShiftType"><option value="صباحي">صباحي</option><option value="مسائي">مسائي</option></select></div><div class="form-group"><label>العطلة الأسبوعية</label><select class="form-control" id="newEmpOffDay"><option value="5">الجمعة</option><option value="6">السبت</option><option value="0">الأحد</option><option value="1">الإثنين</option><option value="2">الثلاثاء</option><option value="3">الأربعاء</option><option value="4">الخميس</option></select></div></div><div class="form-group"><label>الصلاحية</label><select class="form-control" id="newEmpRole"><option value="employee">موظف</option><option value="manager">مدير</option></select></div><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px"><button type="button" class="btn-outline" onclick="closeModal('addEmployeeModal')">إلغاء</button><button type="submit" id="addEmpSubmitBtn" class="btn-anim">إضافة وإرسال الدعوة ✉️</button></div></form></div></div>
@@ -472,7 +488,7 @@
   <div class="modal-overlay" id="taskModal"><div class="modal-box"><div class="modal-header"><h3 style="color:var(--primary)">📋 إسناد مهمة</h3><button class="icon-btn del" onclick="closeModal('taskModal')">✕</button></div><form onsubmit="submitTask(event)"><div class="form-group"><label>الموظف</label><select class="form-control" id="taskEmp" required></select></div><div class="form-group"><label>العنوان</label><input type="text" class="form-control" id="taskTitle" required></div><div class="form-group"><label>التفاصيل</label><textarea class="form-control" id="taskDesc" rows="2" required></textarea></div><div class="grid-2"><div class="form-group"><label>الأولوية</label><select class="form-control" id="taskPrio"><option>عادي</option><option>عاجل 🔥</option></select></div><div class="form-group"><label>الموعد</label><input type="date" class="form-control" id="taskDue" required value="2026-12-18"></div></div><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px"><button type="button" class="btn-outline" onclick="closeModal('taskModal')">إلغاء</button><button type="submit" class="btn-anim">إرسال ✓</button></div></form></div></div>
   <div class="modal-overlay" id="hrRequestModal"><div class="modal-box"><div class="modal-header"><h3 style="color:var(--primary)">✉️ طلب إداري / مقترح</h3><button class="icon-btn del" onclick="closeModal('hrRequestModal')">✕</button></div><form onsubmit="submitHrRequest(event)"><div class="form-group"><label>النوع</label><select class="form-control" id="hrReqType"><option>كتاب تأييد استمرار بالخدمة</option><option>إصدار هوية شركة</option><option>مقترح تطويري</option><option>شكوى / ملاحظة سرية</option></select></div><div class="form-group"><label>التفاصيل</label><textarea class="form-control" id="hrReqDetails" rows="3" required></textarea></div><div class="form-group" style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="hrReqAnon" style="width:17px;height:17px"><label for="hrReqAnon" style="margin:0;cursor:pointer">🔒 إرسال كمجهول</label></div><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px"><button type="button" class="btn-outline" onclick="closeModal('hrRequestModal')">إلغاء</button><button type="submit" class="btn-anim">إرسال ✓</button></div></form></div></div>
   <div class="modal-overlay" id="announceModal"><div class="modal-box"><div class="modal-header"><h3 style="color:var(--primary)">📢 نشر تعميم</h3><button class="icon-btn del" onclick="closeModal('announceModal')">✕</button></div><form onsubmit="publishAnnouncement(event)"><div class="form-group"><label>العنوان</label><input type="text" class="form-control" id="annTitle" required></div><div class="form-group"><label>النص</label><textarea class="form-control" id="annBody" rows="3" required></textarea></div><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px"><button type="button" class="btn-outline" onclick="closeModal('announceModal')">إلغاء</button><button type="submit" class="btn-anim">نشر ✓</button></div></form></div></div>
-  <div class="modal-overlay" id="confirmRemoveModal"><div class="modal-box" style="max-width:400px;text-align:center"><div style="font-size:2.5rem;margin-bottom:10px">🗑️</div><h3 style="color:var(--coral);margin-bottom:8px">تأكيد الإزالة</h3><p style="font-size:.9rem;color:var(--text-muted);margin-bottom:18px" id="confirmRemoveText"></p><div style="display:flex;justify-content:center;gap:10px"><button type="button" class="btn-outline" onclick="closeModal('confirmRemoveModal')">إلغاء</button><button type="button" class="btn-anim btn-reject" style="padding:10px 20px" onclick="confirmRemoveEmployee()">نعم، إزالة</button></div></div></div>
+  <div class="modal-overlay" id="confirmRemoveModal"><div class="modal-box" style="max-width:410px;text-align:center"><div style="font-size:2.5rem;margin-bottom:10px">⛔</div><h3 style="color:var(--coral);margin-bottom:8px">إيقاف حساب الموظف</h3><p style="font-size:.9rem;color:var(--text-muted);margin-bottom:18px" id="confirmRemoveText"></p><div style="display:flex;justify-content:center;gap:10px"><button type="button" class="btn-outline" onclick="closeModal('confirmRemoveModal')">إلغاء</button><button type="button" class="btn-anim btn-reject" style="padding:10px 20px" onclick="confirmRemoveEmployee()">نعم، إيقاف الحساب</button></div></div></div>
   <div class="modal-overlay" id="leaveModal"><div class="modal-box"><div class="modal-header"><h3 style="color:var(--primary)">طلب إجازة</h3><button class="icon-btn del" onclick="closeModal('leaveModal')">✕</button></div><form onsubmit="submitLeave(event)"><div class="form-group"><label>النوع</label><select class="form-control" id="newLeaveType" required></select></div><div class="form-group"><label>التاريخ</label><input type="date" class="form-control" id="newLeaveDate" required value="2026-12-17"></div><div class="form-group"><label>المدة</label><input type="text" class="form-control" id="newLeaveDuration" placeholder="1 يوم أو 2 ساعة" required></div><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px"><button type="button" class="btn-outline" onclick="closeModal('leaveModal')">إلغاء</button><button type="submit" class="btn-anim">إرسال ✓</button></div></form></div></div>
   <div class="modal-overlay" id="onlineModal"><div class="modal-box"><div class="modal-header"><h3 style="color:var(--primary)">دوام أونلاين</h3><button class="icon-btn del" onclick="closeModal('onlineModal')">✕</button></div><form onsubmit="submitOnline(event)"><div class="form-group"><label>من</label><input type="date" class="form-control" id="newOnlineFrom" required value="2026-12-17"></div><div class="form-group"><label>إلى</label><input type="date" class="form-control" id="newOnlineTo" required value="2026-12-18"></div><div class="form-group"><label>السبب</label><input type="text" class="form-control" id="newOnlineReason" required></div><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px"><button type="button" class="btn-outline" onclick="closeModal('onlineModal')">إلغاء</button><button type="submit" class="btn-anim">إرسال ✓</button></div></form></div></div>
   <div class="modal-overlay" id="overtimeModal"><div class="modal-box"><div class="modal-header"><h3 style="color:var(--primary)">ساعات إضافية</h3><button class="icon-btn del" onclick="closeModal('overtimeModal')">✕</button></div><form onsubmit="submitOvertime(event)"><div class="form-group"><label>التاريخ</label><input type="date" class="form-control" id="newOtDate" required value="2026-12-17"></div><div class="form-group"><label>الساعات</label><input type="number" step="0.5" min="0.5" class="form-control" id="newOtHours" required value="2"></div><div class="form-group"><label>التفاصيل</label><input type="text" class="form-control" id="newOtReason" required></div><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px"><button type="button" class="btn-outline" onclick="closeModal('overtimeModal')">إلغاء</button><button type="submit" class="btn-anim">إرسال ✓</button></div></form></div></div>
@@ -481,13 +497,17 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-    import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, updatePassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+    import { getAuth, setPersistence, browserLocalPersistence, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, updatePassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
     import { getFirestore, collection, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, query, where, arrayUnion } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
     const firebaseConfig = { apiKey: "AIzaSyDjM8g_rEL_qFxeaQED_WI0zrcA8MjxaD8", authDomain: "hr01-418c5.firebaseapp.com", projectId: "hr01-418c5", storageBucket: "hr01-418c5.firebasestorage.app", messagingSenderId: "826053020125", appId: "1:826053020125:web:b266da56952aeb195bce34", measurementId: "G-V8P4PPRM2Y" };
     const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app);
     const secondaryApp = initializeApp(firebaseConfig, "Secondary"), secondaryAuth = getAuth(secondaryApp);
 
+    // حفظ جلسة الدخول بشكل دائم على الموقع وتطبيق الهاتف (PWA / WebView)
+    setPersistence(auth, browserLocalPersistence).catch(() => {});
+
+    const normEmail = (v) => (v || '').trim().toLowerCase();
     const syncOnlineUI = () => document.getElementById('offlineBanner').classList.toggle('show', !navigator.onLine);
     window.addEventListener('online', syncOnlineUI); window.addEventListener('offline', syncOnlineUI); syncOnlineUI();
     if (localStorage.getItem('hr_theme') === 'dark') { document.body.classList.add('dark'); document.getElementById('themeToggleBtn').textContent = '☀️'; }
@@ -496,14 +516,38 @@
     const savedEmail = localStorage.getItem('madar_saved_email');
     if (savedEmail) document.getElementById('loginEmail').value = savedEmail;
 
+    // شريط التنبيه التفاعلي داخل بطاقة المصادقة
+    window.hideAuthAlert = () => {
+      const box = document.getElementById('authAlert');
+      if (!box) return;
+      box.className = 'auth-alert';
+      box.innerHTML = '';
+    };
+    window.showAuthAlert = (type, message, actionsHtml = '') => {
+      const box = document.getElementById('authAlert');
+      if (!box) return;
+      box.className = `auth-alert show ${type}`;
+      box.innerHTML = `<div>${message}</div>${actionsHtml ? `<div class="auth-alert-actions">${actionsHtml}</div>` : ''}`;
+    };
+    window.quickGoLogin = (email) => {
+      if (email) document.getElementById('loginEmail').value = normEmail(email);
+      switchAuthTab('login');
+      document.getElementById('loginPassword').focus();
+    };
+    window.quickGoReset = (email) => {
+      if (email) document.getElementById('resetEmail').value = normEmail(email);
+      switchAuthTab('reset');
+    };
+
     window.switchAuthTab = (tab) => {
+      hideAuthAlert();
       const tabsBar = document.getElementById('authTabs');
       tabsBar.style.display = (tab === 'reset') ? 'none' : 'grid';
       document.querySelectorAll('.auth-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
       document.querySelectorAll('.auth-panel').forEach(p => p.classList.toggle('active', p.id === `auth-panel-${tab}`));
       if (tab === 'reset') {
         document.getElementById('resetSuccessBox').classList.remove('show');
-        const le = document.getElementById('loginEmail').value.trim();
+        const le = normEmail(document.getElementById('loginEmail').value) || normEmail(document.getElementById('regEmail').value);
         if (le && !document.getElementById('resetEmail').value) document.getElementById('resetEmail').value = le;
       }
     };
@@ -561,7 +605,7 @@
     const LEAVE_TYPES = ["اعتيادية مدفوعة","نسيان بصمة الدخول","نسيان بصمة الخروج","زمنية عمل","زمنية","ساعات تعويضية","نصف يوم عمل","غير مدفوعة","مرضية","يوم عمل","يوم تعويضي","اخرى مدفوعة"];
     ['newLeaveType','empLeaveTypeFilter','mgrLeaveTypeFilter'].forEach(id => { const el = document.getElementById(id); LEAVE_TYPES.forEach(t => { const o = document.createElement('option'); o.value = t; o.textContent = t; el.appendChild(o); }); });
 
-    let currentUser = null, pendingRemoveUid = null, resettingSelf = false, isRegistering = false;
+    let currentUser = null, pendingRemoveUid = null, resettingSelf = false, isAuthBusy = false;
     let workPolicy = { morningStart:'08:30', morningEnd:'16:00', eveningStart:'15:00', eveningEnd:'22:30', monthlyLeaves:2, monthlyHours:6, monthlyMins:100 };
     let leavesData=[], onlineData=[], overtimeData=[], attendanceData=[], bonusesData=[], warningsData=[], notificationsData=[], announcementsData=[], hrReqData=[], loansData=[], assetsData=[], tasksData=[], auditData=[], usersList=[], unsubs=[];
 
@@ -579,46 +623,149 @@
       return true;
     }
 
+    // مزامنة وإنشاء ملف الموظف في Firestore تلقائياً إذا كان موجوداً في Auth بدون مستند (يحل مشكلة البريد المسجل مسبقاً / الحساب المعلق)
+    async function loadUserAndEnterApp(user, fallbackProfile = {}) {
+      const userRef = doc(db, "users", user.uid);
+      let snap;
+      try {
+        snap = await getDoc(userRef);
+      } catch (err) {
+        if (err.code === 'permission-denied') {
+          showAuthAlert('err', '⚠️ تعذر قراءة بيانات الحساب من قاعدة البيانات (صلاحيات Firestore Rules تحتاج تحديث).');
+        } else {
+          showAuthAlert('err', 'تعذر الاتصال بقاعدة البيانات، تحقق من الإنترنت ثم أعد المحاولة.');
+        }
+        await signOut(auth).catch(() => {});
+        return false;
+      }
+
+      if (!snap.exists()) {
+        // إصلاح تلقائي: الحساب موجود في Firebase Auth لكن لا يوجد له مستند في Firestore
+        const email = normEmail(user.email || fallbackProfile.email);
+        const autoProfile = {
+          name: (fallbackProfile.name || user.displayName || email.split('@')[0] || 'موظف Madar net').trim(),
+          email,
+          role: 'employee',
+          active: true,
+          dept: (fallbackProfile.dept || 'Technical Support FTTH').trim(),
+          baseSalary: 600000,
+          shiftType: fallbackProfile.shiftType || 'صباحي',
+          offDay: 5,
+          leaveBalance: Number(workPolicy.monthlyLeaves ?? 2),
+          timeBalance: Number(workPolicy.monthlyHours ?? 6),
+          compHours: 0,
+          lastResetCycle: getCycleInfo().cycleId,
+          createdAt: Date.now(),
+          syncedAt: Date.now()
+        };
+        try {
+          await setDoc(userRef, autoProfile);
+          snap = await getDoc(userRef);
+        } catch (err) {
+          showAuthAlert('err', '⚠️ الحساب موجود في المصادقة لكن تعذر إنشاء ملفه في قاعدة البيانات. تأكد من تحديث Firestore Rules.');
+          await signOut(auth).catch(() => {});
+          return false;
+        }
+      }
+
+      const i = snap.data();
+      // التحقق من الإيقاف الإداري الحقيقي (فقط إذا أوقفه المدير يدوياً active === false)
+      if (i.active === false) {
+        await signOut(auth).catch(() => {});
+        showAuthAlert('err', '⛔ تم إيقاف هذا الحساب من قبل الإدارة. يرجى مراجعة المدير لإعادة تفعيله.');
+        return false;
+      }
+
+      // تحديث البريد المخزن إذا تغيرت حالته (حروف كبيرة/صغيرة)
+      const normalized = normEmail(user.email || i.email);
+      if (i.email !== normalized || i.active === undefined) {
+        updateDoc(userRef, { email: normalized, active: true }).catch(() => {});
+      }
+
+      currentUser = {
+        uid: user.uid,
+        name: i.name || normalized,
+        email: normalized,
+        role: i.role || 'employee',
+        active: true,
+        dept: i.dept || 'FTTH',
+        baseSalary: i.baseSalary ?? 600000,
+        shiftType: i.shiftType || 'صباحي',
+        offDay: i.offDay ?? 5,
+        leaveBalance: i.leaveBalance ?? 2,
+        timeBalance: i.timeBalance ?? 6,
+        compHours: i.compHours ?? 0,
+        lastResetCycle: i.lastResetCycle || 0,
+        initials: (i.name || 'MN').trim().slice(0, 2)
+      };
+
+      hideAuthAlert();
+      document.getElementById('loginView').style.display = 'none';
+      document.getElementById('appView').style.display = 'block';
+      document.getElementById('btnNewAnnounce').style.display = currentUser.role === 'manager' ? 'inline-flex' : 'none';
+      syncHeaderAndSidebar();
+      startRealtimeListeners();
+      navigateTo(currentUser.role === 'manager' ? 'mgr-home' : 'emp-home');
+      return true;
+    }
+
+    // تسجيل الدخول
     window.handleLogin = async (e) => {
       e.preventDefault();
+      hideAuthAlert();
+      if (!navigator.onLine) return showAuthAlert('err', 'لا يوجد اتصال بالإنترنت حالياً.');
       const btn = document.getElementById('loginBtn');
-      const email = document.getElementById('loginEmail').value.trim();
+      const email = normEmail(document.getElementById('loginEmail').value);
       const pass = document.getElementById('loginPassword').value;
-      btn.disabled = true; btn.textContent = 'جاري التحقق...';
+      btn.disabled = true; btn.textContent = 'جاري التحقق والدخول...';
+      isAuthBusy = true;
       try {
         if (document.getElementById('rememberEmail').checked) localStorage.setItem('madar_saved_email', email);
         else localStorage.removeItem('madar_saved_email');
-        await signInWithEmailAndPassword(auth, email, pass);
+        const cred = await signInWithEmailAndPassword(auth, email, pass);
+        const ok = await loadUserAndEnterApp(cred.user);
+        if (ok) showToast(`أهلاً بك يا ${currentUser.name} ✓`);
       } catch (err) {
-        if (err.code === 'auth/too-many-requests') showToast('تم حظر المحاولات مؤقتاً لكثرتها، انتظر قليلاً');
-        else if (err.code === 'auth/network-request-failed') showToast('تحقق من اتصال الإنترنت');
-        else showToast('البريد الإلكتروني أو كلمة المرور غير صحيحة');
+        if (err.code === 'auth/too-many-requests') {
+          showAuthAlert('err', 'تم حظر المحاولات مؤقتاً لكثرتها. انتظر دقيقة أو استعد كلمة المرور.', `<button type="button" class="auth-mini-btn" onclick="quickGoReset('${email}')">استرداد كلمة المرور</button>`);
+        } else if (err.code === 'auth/network-request-failed') {
+          showAuthAlert('err', 'تعذر الاتصال بالخادم، تحقق من اتصال الإنترنت.');
+        } else if (err.code === 'auth/invalid-email') {
+          showAuthAlert('err', 'صيغة البريد الإلكتروني غير صحيحة.');
+        } else {
+          showAuthAlert('err', 'البريد الإلكتروني أو كلمة المرور غير صحيحة.', `<button type="button" class="auth-mini-btn" onclick="quickGoReset('${email}')">نسيت كلمة المرور؟</button><button type="button" class="auth-mini-btn alt" onclick="switchAuthTab('register')">إنشاء حساب جديد</button>`);
+        }
       } finally {
+        isAuthBusy = false;
         btn.disabled = false; btn.textContent = 'دخول إلى النظام ←';
       }
     };
 
+    // إنشاء حساب جديد (مع حل ذكي لمشكلة "هذا البريد مسجل مسبقاً")
     window.handleRegister = async (e) => {
       e.preventDefault();
+      hideAuthAlert();
+      if (!navigator.onLine) return showAuthAlert('err', 'لا يوجد اتصال بالإنترنت حالياً.');
       const name = document.getElementById('regName').value.trim();
-      const email = document.getElementById('regEmail').value.trim();
+      const email = normEmail(document.getElementById('regEmail').value);
       const dept = document.getElementById('regDept').value.trim() || 'Technical Support FTTH';
       const shiftType = document.getElementById('regShift').value;
       const pass = document.getElementById('regPassword').value;
       const pass2 = document.getElementById('regPasswordConfirm').value;
 
-      if (pass !== pass2) return showToast('كلمتا المرور غير متطابقتين');
-      if (pass.length < 6) return showToast('كلمة المرور يجب أن تكون 6 أحرف على الأقل');
+      if (pass !== pass2) return showAuthAlert('err', 'كلمتا المرور غير متطابقتين.');
+      if (pass.length < 6) return showAuthAlert('err', 'كلمة المرور يجب أن تكون 6 أحرف على الأقل.');
 
       const btn = document.getElementById('registerBtn');
-      btn.disabled = true; btn.textContent = 'جاري إنشاء الحساب...';
-      isRegistering = true;
+      btn.disabled = true; btn.textContent = 'جاري إنشاء الحساب ومزامنته...';
+      isAuthBusy = true;
       try {
         const cred = await createUserWithEmailAndPassword(auth, email, pass);
         await setDoc(doc(db, "users", cred.user.uid), {
           name,
           email,
           role: 'employee',
+          active: true,
           dept,
           baseSalary: 600000,
           shiftType,
@@ -630,37 +777,59 @@
           createdAt: Date.now()
         });
         localStorage.setItem('madar_saved_email', email);
-        isRegistering = false;
         e.target.reset();
-        await loadUserAndEnterApp(cred.user);
-        showToast(`مرحباً بك يا ${name} في Madar net ✓`);
+        const ok = await loadUserAndEnterApp(cred.user, { name, dept, shiftType });
+        if (ok) showToast(`مرحباً بك يا ${name} في Madar net ✓`);
       } catch (err) {
-        isRegistering = false;
-        if (auth.currentUser) await signOut(auth).catch(()=>{});
-        if (err.code === 'auth/email-already-in-use') showToast('هذا البريد مسجل مسبقاً، يمكنك تسجيل الدخول');
-        else if (err.code === 'auth/weak-password') showToast('كلمة المرور ضعيفة جداً');
-        else if (err.code === 'auth/invalid-email') showToast('صيغة البريد الإلكتروني غير صحيحة');
-        else showToast('تعذر إنشاء الحساب، تأكد من الاتصال وصلاحيات القاعدة');
+        if (err.code === 'auth/email-already-in-use') {
+          // محاولة ذكية: إذا كان الحساب موجوداً في Auth (بسبب تسجيل ناقص قديم أو إضافة مسبقة) وأدخل نفس كلمة المرور الصحيحة، يتم الدخول ومزامنة قاعدة البيانات فوراً!
+          try {
+            const existingCred = await signInWithEmailAndPassword(auth, email, pass);
+            const ok = await loadUserAndEnterApp(existingCred.user, { name, dept, shiftType });
+            if (ok) {
+              localStorage.setItem('madar_saved_email', email);
+              showToast('تم العثور على حسابك ومزامنته بنجاح ✓');
+              return;
+            }
+          } catch {
+            showAuthAlert(
+              'warn',
+              `البريد <strong>${email}</strong> مسجل مسبقاً في النظام. إذا كنت قد سجّلت من قبل، استخدم تسجيل الدخول أو اطلب رابط استرداد كلمة المرور لتفعيله:`,
+              `<button type="button" class="auth-mini-btn" onclick="quickGoLogin('${email}')">الانتقال لتسجيل الدخول</button><button type="button" class="auth-mini-btn alt" onclick="quickGoReset('${email}')">استرداد كلمة المرور</button>`
+            );
+          }
+        } else if (err.code === 'auth/weak-password') {
+          showAuthAlert('err', 'كلمة المرور ضعيفة، اختر كلمة مرور أقوى (6 أحرف فأكثر).');
+        } else if (err.code === 'auth/invalid-email') {
+          showAuthAlert('err', 'صيغة البريد الإلكتروني غير صحيحة.');
+        } else if (err.code === 'permission-denied') {
+          showAuthAlert('err', '⚠️ تم إنشاء الحساب لكن صلاحيات Firestore Rules تمنع حفظ البيانات. حدّث قواعد قاعدة البيانات.');
+        } else {
+          showAuthAlert('err', 'تعذر إنشاء الحساب، تأكد من الاتصال بالإنترنت وأعد المحاولة.');
+        }
       } finally {
+        isAuthBusy = false;
         btn.disabled = false; btn.textContent = 'إنشاء الحساب والدخول ✓';
       }
     };
 
+    // استرداد كلمة المرور
     window.handleResetPassword = async (e) => {
       e.preventDefault();
-      const email = document.getElementById('resetEmail').value.trim();
-      if (!email) return showToast('أدخل بريدك الإلكتروني أولاً');
+      hideAuthAlert();
+      const email = normEmail(document.getElementById('resetEmail').value);
+      if (!email) return showAuthAlert('err', 'أدخل بريدك الإلكتروني أولاً.');
       const btn = document.getElementById('resetBtn');
       btn.disabled = true; btn.textContent = 'جاري الإرسال...';
       try {
         await sendPasswordResetEmail(auth, email);
-        document.getElementById('resetSentEmailText').textContent = `تم إرسال رسالة الاسترداد إلى (${email}) — تحقق من البريد الوارد أو Spam.`;
+        document.getElementById('resetSentEmailText').textContent = `تم إرسال رسالة الاسترداد إلى (${email}) — تحقق من البريد الوارد أو الرسائل غير المرغوب فيها (Spam).`;
         document.getElementById('resetSuccessBox').classList.add('show');
         showToast('تم إرسال رابط الاسترداد لبريدك ✓');
       } catch (err) {
-        if (err.code === 'auth/invalid-email') showToast('صيغة البريد غير صحيحة');
-        else if (err.code === 'auth/user-not-found') showToast('لا يوجد حساب مسجل بهذا البريد');
-        else showToast('تعذر الإرسال، تحقق من البريد الإلكتروني');
+        if (err.code === 'auth/invalid-email') showAuthAlert('err', 'صيغة البريد الإلكتروني غير صحيحة.');
+        else if (err.code === 'auth/user-not-found') showAuthAlert('warn', 'لا يوجد حساب مسجل بهذا البريد. يمكنك إنشاء حساب جديد.', `<button type="button" class="auth-mini-btn" onclick="switchAuthTab('register')">إنشاء حساب الآن</button>`);
+        else showAuthAlert('err', 'تعذر إرسال الرابط حالياً، تحقق من البريد والاتصال بالإنترنت.');
       } finally {
         btn.disabled = false; btn.textContent = 'إرسال رابط الاسترداد ✉️';
       }
@@ -677,12 +846,20 @@
 
     window.addNewEmployee = async (e) => {
       e.preventDefault(); if(currentUser?.role!=='manager')return; const btn=document.getElementById('addEmpSubmitBtn'); btn.disabled=true;
-      const name=document.getElementById('newEmpName').value.trim(), email=document.getElementById('newEmpEmail').value.trim(), dept=document.getElementById('newEmpDept').value.trim(), baseSalary=Number(document.getElementById('newEmpSalary').value), shiftType=document.getElementById('newEmpShiftType').value, offDay=Number(document.getElementById('newEmpOffDay').value), role=document.getElementById('newEmpRole').value;
+      const name=document.getElementById('newEmpName').value.trim(), email=normEmail(document.getElementById('newEmpEmail').value), dept=document.getElementById('newEmpDept').value.trim(), baseSalary=Number(document.getElementById('newEmpSalary').value), shiftType=document.getElementById('newEmpShiftType').value, offDay=Number(document.getElementById('newEmpOffDay').value), role=document.getElementById('newEmpRole').value;
       try{
         const cred=await createUserWithEmailAndPassword(secondaryAuth,email,Math.random().toString(36).slice(-10)+"A1!z9");
-        await setDoc(doc(db,"users",cred.user.uid),{ name, email, role, dept, baseSalary, shiftType, offDay, leaveBalance:workPolicy.monthlyLeaves??2, timeBalance:workPolicy.monthlyHours??6, compHours:0, lastResetCycle:getCycleInfo().cycleId });
-        await sendPasswordResetEmail(secondaryAuth,email); await signOut(secondaryAuth); await logAudit('إضافة موظف',name); e.target.reset(); closeModal('addEmployeeModal'); showToast(`تمت إضافة ${name} ✓`);
-      }catch(err){ showToast(err.code==='auth/email-already-in-use'?'مسجل مسبقاً':'تعذر الإضافة'); }finally{ btn.disabled=false; }
+        await setDoc(doc(db,"users",cred.user.uid),{ name, email, role, active:true, dept, baseSalary, shiftType, offDay, leaveBalance:workPolicy.monthlyLeaves??2, timeBalance:workPolicy.monthlyHours??6, compHours:0, lastResetCycle:getCycleInfo().cycleId, createdAt:Date.now() });
+        await sendPasswordResetEmail(secondaryAuth,email); await signOut(secondaryAuth); await logAudit('إضافة موظف',name); e.target.reset(); closeModal('addEmployeeModal'); showToast(`تمت إضافة ${name} وإرسال رابط تعيين كلمة المرور ✓`);
+      }catch(err){
+        if(err.code==='auth/email-already-in-use'){
+          // إعادة إرسال رابط التفعيل تلقائياً إذا كان البريد موجوداً مسبقاً في Firebase Auth
+          await sendPasswordResetEmail(auth,email).catch(()=>{});
+          showToast('هذا البريد موجود مسبقاً في Auth — تم إرسال رابط استرداد/تفعيل له لتسجيل الدخول ومزامنة حسابه ✉️');
+        }else{
+          showToast('تعذر الإضافة، تحقق من الاتصال وصلاحيات القاعدة');
+        }
+      }finally{ btn.disabled=false; }
     };
 
     window.openEditEmpModal = (uid) => {
@@ -698,22 +875,13 @@
       await updateDoc(doc(db,"users",document.getElementById('editEmpUid').value),{ name, dept:document.getElementById('editEmpDept').value.trim(), baseSalary:Number(document.getElementById('editEmpSalary').value), shiftType:document.getElementById('editEmpShiftType').value, offDay:Number(document.getElementById('editEmpOffDay').value), role:document.getElementById('editEmpRole').value, leaveBalance:Number(document.getElementById('editEmpLeaveBal').value), timeBalance:Number(document.getElementById('editEmpTimeBal').value), compHours:Number(document.getElementById('editEmpCompHours').value) });
       await logAudit('تعديل موظف',name); closeModal('editEmployeeModal'); showToast('تم الحفظ ✓');
     };
-    window.resendResetLink = async (email) => { try{ await sendPasswordResetEmail(auth,email); showToast(`تم الإرسال لـ ${email}`); }catch{ showToast('تعذر الإرسال'); } };
-    window.openRemoveEmpModal = (uid) => { if(uid===currentUser.uid)return showToast('لا يمكنك حذف نفسك'); const u=usersList.find(x=>x.uid===uid); if(!u)return; pendingRemoveUid=uid; document.getElementById('confirmRemoveText').innerHTML=`إزالة <strong>${u.name}</strong>؟`; openModal('confirmRemoveModal'); };
-    window.confirmRemoveEmployee = async () => { const u=usersList.find(x=>x.uid===pendingRemoveUid); await deleteDoc(doc(db,"users",pendingRemoveUid)); await logAudit('إزالة موظف',u?.name||pendingRemoveUid); closeModal('confirmRemoveModal'); pendingRemoveUid=null; showToast('تمت الإزالة ✓'); };
-
-    async function loadUserAndEnterApp(user) {
-      const snap = await getDoc(doc(db,"users",user.uid));
-      if(!snap.exists()){ await signOut(auth); showToast('تم إيقاف حسابك'); return; }
-      const i = snap.data();
-      currentUser = { uid:user.uid, name:i.name||user.email, email:i.email||user.email, role:i.role||'employee', dept:i.dept||'FTTH', baseSalary:i.baseSalary??600000, shiftType:i.shiftType||'صباحي', offDay:i.offDay??5, leaveBalance:i.leaveBalance??2, timeBalance:i.timeBalance??6, compHours:i.compHours??0, lastResetCycle:i.lastResetCycle||0, initials:(i.name||'MN').trim().slice(0,2) };
-      document.getElementById('loginView').style.display='none'; document.getElementById('appView').style.display='block';
-      document.getElementById('btnNewAnnounce').style.display = currentUser.role==='manager'?'inline-flex':'none';
-      syncHeaderAndSidebar(); startRealtimeListeners(); navigateTo(currentUser.role==='manager'?'mgr-home':'emp-home');
-    }
+    window.resendResetLink = async (email) => { try{ await sendPasswordResetEmail(auth,normEmail(email)); showToast(`تم الإرسال لـ ${email}`); }catch{ showToast('تعذر الإرسال'); } };
+    window.openRemoveEmpModal = (uid) => { if(uid===currentUser.uid)return showToast('لا يمكنك إيقاف حسابك'); const u=usersList.find(x=>x.uid===uid); if(!u)return; pendingRemoveUid=uid; document.getElementById('confirmRemoveText').innerHTML=`سيتم إيقاف دخول <strong>${u.name}</strong> مع حفظ سجلاته بالكامل وإمكانية إعادة تفعيله لاحقاً.`; openModal('confirmRemoveModal'); };
+    window.confirmRemoveEmployee = async () => { const u=usersList.find(x=>x.uid===pendingRemoveUid); await updateDoc(doc(db,"users",pendingRemoveUid),{ active:false, disabledAt:Date.now() }); await logAudit('إيقاف موظف',u?.name||pendingRemoveUid); closeModal('confirmRemoveModal'); pendingRemoveUid=null; showToast('تم إيقاف الحساب بنجاح ✓'); };
+    window.reactivateEmployee = async (uid) => { const u=usersList.find(x=>x.uid===uid); await updateDoc(doc(db,"users",uid),{ active:true, disabledAt:null }); await logAudit('تفعيل موظف',u?.name||uid); showToast('تمت إعادة تفعيل الحساب ✓'); };
 
     onAuthStateChanged(auth, async (user) => {
-      if (isRegistering) return;
+      if (isAuthBusy) return;
       unsubs.forEach(u=>u()); unsubs=[];
       if(!user){ currentUser=null; document.getElementById('appView').style.display='none'; document.getElementById('loginView').style.display='flex'; return; }
       await loadUserAndEnterApp(user);
@@ -728,6 +896,11 @@
       unsubs.push(onSnapshot(doc(db,"users",currentUser.uid), async (d) => {
         if(d.exists() && currentUser){
           const dt = d.data();
+          if (dt.active === false) {
+            await signOut(auth).catch(()=>{});
+            showAuthAlert('err', '⛔ تم إيقاف حسابك من قبل الإدارة.');
+            return;
+          }
           if(!resettingSelf && (dt.lastResetCycle || 0) !== getCycleInfo().cycleId){
             resettingSelf = true;
             await ensureUserCycleReset(currentUser.uid, dt).catch(()=>{});
@@ -747,7 +920,7 @@
         unsubs.push(onSnapshot(collection(db,"users"), async (s) => {
           usersList = s.docs.map(d=>({uid:d.id,...d.data()}));
           const cid = getCycleInfo().cycleId;
-          for(const u of usersList){ if((u.lastResetCycle||0) !== cid) ensureUserCycleReset(u.uid, u).catch(()=>{}); }
+          for(const u of usersList){ if(u.active!==false && (u.lastResetCycle||0) !== cid) ensureUserCycleReset(u.uid, u).catch(()=>{}); }
           renderUsersTable(); renderAll();
         }));
         unsubs.push(onSnapshot(collection(db,"audit_logs"),s=>{auditData=sortD(s.docs.map(d=>({id:d.id,...d.data()})));renderAudit();},()=>{}));
@@ -788,7 +961,7 @@
       document.getElementById('empNetSalaryCard').textContent=p.net.toLocaleString()+' د.ع';
       document.getElementById('empPayrollSummary').innerHTML=`<div class="payslip-row"><span>الراتب الأساسي</span><strong>${p.base.toLocaleString()} د.ع</strong></div><div class="payslip-row"><span>المكافآت (+)</span><strong style="color:var(--emerald)">+${p.bSum.toLocaleString()} د.ع</strong></div><div class="payslip-row"><span>الإضافي (${p.otH} س) (+)</span><strong style="color:var(--emerald)">+${p.otPay.toLocaleString()} د.ع</strong></div><div class="payslip-row"><span>الخصومات (−)</span><strong style="color:var(--coral)">-${p.wSum.toLocaleString()} د.ع</strong></div><div class="payslip-row"><span>السُلف (−)</span><strong style="color:var(--coral)">-${p.lSum.toLocaleString()} د.ع</strong></div><div class="payslip-row"><span>غير مدفوعة (−)</span><strong style="color:var(--coral)">-${p.unpDeduct.toLocaleString()} د.ع</strong></div><div class="payslip-row" style="border:none;font-size:1.1rem;padding-top:12px"><strong>الصافي:</strong><strong style="color:var(--primary)">${p.net.toLocaleString()} د.ع</strong></div>`;
     };
-    window.renderMgrPayroll = () => { if(currentUser?.role!=='manager')return; const ym=document.getElementById('mgrPayMonth')?.value||curMonth; document.getElementById('mgrPayrollBody').innerHTML=usersList.map(u=>{const p=calcPayroll(u,ym); return `<tr><td><strong>${u.name}</strong><br><small>${u.dept}</small></td><td>${p.base.toLocaleString()}</td><td style="color:var(--emerald)">+${(p.bSum+p.otPay).toLocaleString()}</td><td style="color:var(--coral)">-${(p.wSum+p.lSum+p.unpDeduct).toLocaleString()}</td><td><strong>${p.net.toLocaleString()} د.ع</strong></td><td><button class="btn-outline" onclick="openPayslip('${u.uid}','${ym}')">🖨️ PDF</button></td></tr>`;}).join(''); };
+    window.renderMgrPayroll = () => { if(currentUser?.role!=='manager')return; const ym=document.getElementById('mgrPayMonth')?.value||curMonth; document.getElementById('mgrPayrollBody').innerHTML=usersList.filter(u=>u.active!==false).map(u=>{const p=calcPayroll(u,ym); return `<tr><td><strong>${u.name}</strong><br><small>${u.dept}</small></td><td>${p.base.toLocaleString()}</td><td style="color:var(--emerald)">+${(p.bSum+p.otPay).toLocaleString()}</td><td style="color:var(--coral)">-${(p.wSum+p.lSum+p.unpDeduct).toLocaleString()}</td><td><strong>${p.net.toLocaleString()} د.ع</strong></td><td><button class="btn-outline" onclick="openPayslip('${u.uid}','${ym}')">🖨️ PDF</button></td></tr>`;}).join(''); };
     window.openPayslip = (uid, ymArg) => { const u=uid===currentUser.uid?currentUser:usersList.find(x=>x.uid===uid); if(!u)return; const ym=ymArg||document.getElementById('empPayMonth')?.value||curMonth, p=calcPayroll(u,ym); document.getElementById('payslipPrintContent').innerHTML=`<div style="text-align:center;margin-bottom:14px"><h2>Madar net HR</h2><p>كشف راتب شهر ${ym}</p></div><div class="payslip-row"><span>الموظف:</span><strong>${u.name}</strong></div><div class="payslip-row"><span>القسم:</span><strong>${u.dept}</strong></div><div class="payslip-row"><span>الأساسي:</span><strong>${p.base.toLocaleString()} د.ع</strong></div><div class="payslip-row"><span>مكافآت + إضافي:</span><strong>+${(p.bSum+p.otPay).toLocaleString()} د.ع</strong></div><div class="payslip-row"><span>خصومات + سلف:</span><strong>-${(p.wSum+p.lSum+p.unpDeduct).toLocaleString()} د.ع</strong></div><div class="payslip-row" style="font-size:1.15rem;border:none;padding-top:12px"><strong>الصافي للدفع:</strong><strong>${p.net.toLocaleString()} د.ع</strong></div>`; openModal('payslipModal'); };
 
     function renderBalancesAndPerformance() {
@@ -833,12 +1006,12 @@
     function renderAudit(){ document.getElementById('mgrAuditBody').innerHTML=auditData.map(a=>`<tr><td><strong>${a.by}</strong></td><td><span class="badge b-info">${a.action}</span></td><td>${a.details}</td><td><small>${a.time}</small></td></tr>`).join('')||`<tr><td colspan="4" style="text-align:center;padding:20px">لا توجد حركات</td></tr>`; }
     window.renderCalendar=()=>{ if(!currentUser)return; const val=document.getElementById('calMonthPicker').value||curMonth,[y,m]=val.split('-').map(Number),fd=new Date(y,m-1,1).getDay(),dim=new Date(y,m,0).getDate(),off=currentUser.offDay??5; let h=DAYS_AR.map(n=>`<div class="cal-head">${n}</div>`).join(''); for(let i=0;i<fd;i++)h+=`<div class="cal-day empty"></div>`; for(let d=1;d<=dim;d++){ const ds=`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`,dow=new Date(y,m-1,d).getDay(),att=attendanceData.find(a=>a.uid===currentUser.uid&&a.date===ds),lv=leavesData.find(l=>l.uid===currentUser.uid&&l.status==='مقبولة'&&(l.date||'').startsWith(ds)); let c='',t=''; if(att){const pm=(att.lateMins||0)+(att.earlyMins||0);c=pm>0?'late':'present';t=pm>0?`-${pm}د`:att.checkIn;}else if(lv){c='leave';t=lv.type;}else if(dow===off){c='off';t='عطلة';} h+=`<div class="cal-day ${c}"><span>${d}</span><span class="cal-tag">${t}</span></div>`; } document.getElementById('calendarGrid').innerHTML=h; };
     function renderPerfArchive(){ if(!currentUser)return; const now=new Date(); let h=''; for(let i=0;i<3;i++){ const dt=new Date(now.getFullYear(),now.getMonth()-i,1),ym=dt.toLocaleDateString('en-CA').slice(0,7),pen=attendanceData.filter(a=>a.uid===currentUser.uid&&(a.date||'').startsWith(ym)).reduce((s,a)=>s+Number(a.lateMins||0)+Number(a.earlyMins||0),0),pct=Math.max(50,100-pen*0.25).toFixed(1); h+=`<div class="bar-row"><div class="bar-meta"><span>شهر ${ym}</span><span>${pct}%</span></div><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div></div>`; } document.getElementById('perfArchiveBox').innerHTML=h; }
-    function renderRoster(){ if(currentUser?.role!=='manager')return; document.getElementById('mgrRosterBody').innerHTML=usersList.map(u=>{const off=u.offDay??5,st=getUserShiftTimes(u);let c='';for(let d=0;d<7;d++)c+=`<td>${d===off?'<span class="badge b-neutral">عطلة</span>':'<span class="badge b-success">دوام</span>'}</td>`;return `<tr><td><strong>${u.name}</strong></td><td>${u.dept||'-'}</td><td><span class="badge b-info">${u.shiftType||'صباحي'} (${st.start}-${st.end})</span></td>${c}<td><button class="icon-btn edit" onclick="openEditEmpModal('${u.uid}')">✏️</button></td></tr>`;}).join(''); }
-    function renderAnalytics(){ if(currentUser?.role!=='manager')return; const sc=usersList.filter(u=>u.role!=='manager').map(u=>{const att=attendanceData.filter(a=>a.uid===u.uid&&isInCurrentCycle(a.date)),pen=att.reduce((s,a)=>s+Number(a.lateMins||0)+Number(a.earlyMins||0),0);return {...u,attCount:att.length,pen,score:Number(Math.min(100,Math.max(0,100-pen*0.25+att.length*0.5)).toFixed(1))};}).sort((a,b)=>b.score-a.score); document.getElementById('mvpCard').innerHTML=sc[0]?`<div><small>🏆 الموظف المثالي للدورة الحالية</small><h2>${sc[0].name}</h2><small>${sc[0].dept} • حضور: ${sc[0].attCount} يوم</small></div><div class="perf-badge" style="font-size:1.2rem;padding:10px 20px">${sc[0].score}%</div>`:'<div>🏆 الموظف المثالي للدورة</div>'; const cnt={};leavesData.forEach(l=>cnt[l.type]=(cnt[l.type]||0)+1);const maxL=Math.max(1,...Object.values(cnt)); document.getElementById('chartLeaveTypes').innerHTML=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([t,c])=>`<div class="bar-row"><div class="bar-meta"><span>${t}</span><span>${c}</span></div><div class="bar-track"><div class="bar-fill" style="width:${(c/maxL*100).toFixed(0)}%"></div></div></div>`).join('')||'-'; const dp={};usersList.forEach(u=>{const d=u.dept||'عام';if(!dp[d])dp[d]=0;dp[d]+=attendanceData.filter(a=>a.uid===u.uid&&isInCurrentCycle(a.date)).length;});const maxD=Math.max(1,...Object.values(dp)); document.getElementById('chartDeptAttendance').innerHTML=Object.entries(dp).map(([d,v])=>`<div class="bar-row"><div class="bar-meta"><span>${d}</span><span>${v} بصمة</span></div><div class="bar-track"><div class="bar-fill" style="width:${(v/maxD*100).toFixed(0)}%;background:linear-gradient(90deg,#059669,#10b981)"></div></div></div>`).join(''); }
+    function renderRoster(){ if(currentUser?.role!=='manager')return; document.getElementById('mgrRosterBody').innerHTML=usersList.filter(u=>u.active!==false).map(u=>{const off=u.offDay??5,st=getUserShiftTimes(u);let c='';for(let d=0;d<7;d++)c+=`<td>${d===off?'<span class="badge b-neutral">عطلة</span>':'<span class="badge b-success">دوام</span>'}</td>`;return `<tr><td><strong>${u.name}</strong></td><td>${u.dept||'-'}</td><td><span class="badge b-info">${u.shiftType||'صباحي'} (${st.start}-${st.end})</span></td>${c}<td><button class="icon-btn edit" onclick="openEditEmpModal('${u.uid}')">✏️</button></td></tr>`;}).join(''); }
+    function renderAnalytics(){ if(currentUser?.role!=='manager')return; const sc=usersList.filter(u=>u.role!=='manager'&&u.active!==false).map(u=>{const att=attendanceData.filter(a=>a.uid===u.uid&&isInCurrentCycle(a.date)),pen=att.reduce((s,a)=>s+Number(a.lateMins||0)+Number(a.earlyMins||0),0);return {...u,attCount:att.length,pen,score:Number(Math.min(100,Math.max(0,100-pen*0.25+att.length*0.5)).toFixed(1))};}).sort((a,b)=>b.score-a.score); document.getElementById('mvpCard').innerHTML=sc[0]?`<div><small>🏆 الموظف المثالي للدورة الحالية</small><h2>${sc[0].name}</h2><small>${sc[0].dept} • حضور: ${sc[0].attCount} يوم</small></div><div class="perf-badge" style="font-size:1.2rem;padding:10px 20px">${sc[0].score}%</div>`:'<div>🏆 الموظف المثالي للدورة</div>'; const cnt={};leavesData.forEach(l=>cnt[l.type]=(cnt[l.type]||0)+1);const maxL=Math.max(1,...Object.values(cnt)); document.getElementById('chartLeaveTypes').innerHTML=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([t,c])=>`<div class="bar-row"><div class="bar-meta"><span>${t}</span><span>${c}</span></div><div class="bar-track"><div class="bar-fill" style="width:${(c/maxL*100).toFixed(0)}%"></div></div></div>`).join('')||'-'; const dp={};usersList.filter(u=>u.active!==false).forEach(u=>{const d=u.dept||'عام';if(!dp[d])dp[d]=0;dp[d]+=attendanceData.filter(a=>a.uid===u.uid&&isInCurrentCycle(a.date)).length;});const maxD=Math.max(1,...Object.values(dp)); document.getElementById('chartDeptAttendance').innerHTML=Object.entries(dp).map(([d,v])=>`<div class="bar-row"><div class="bar-meta"><span>${d}</span><span>${v} بصمة</span></div><div class="bar-track"><div class="bar-fill" style="width:${(v/maxD*100).toFixed(0)}%;background:linear-gradient(90deg,#059669,#10b981)"></div></div></div>`).join(''); }
 
     window.renderEmpLeaves=()=>{ const st=document.getElementById('empLeaveStatusFilter').value,tp=document.getElementById('empLeaveTypeFilter').value; document.getElementById('empLeavesBody').innerHTML=leavesData.filter(l=>l.uid===currentUser?.uid&&(st==='all'||l.status===st)&&(tp==='all'||l.type===tp)).map(l=>`<tr><td><strong>${l.emp}</strong></td><td>${l.dept}</td><td><span class="badge b-info">${l.type}</span></td><td>${l.duration}</td><td>${l.date}</td><td>${statusBadge(l.status)}</td><td>${l.note||'-'}</td><td>${l.status==='معلقة'?`<button class="icon-btn del" onclick="deleteDocByCol('leaves','${l.id}')">✕</button>`:'-'}</td></tr>`).join('')||`<tr><td colspan="8" style="text-align:center;padding:20px">لا توجد إجازات</td></tr>`; };
     window.renderMgrLeaves=()=>{ const st=document.getElementById('mgrLeaveStatusFilter').value,tp=document.getElementById('mgrLeaveTypeFilter').value,s=(document.getElementById('mgrLeaveSearch')?.value||'').trim().toLowerCase(); document.getElementById('mgrLeavesBody').innerHTML=leavesData.filter(l=>(st==='all'||l.status===st)&&(tp==='all'||l.type===tp)&&(!s||(l.emp||'').toLowerCase().includes(s))).map(l=>`<tr><td><strong>${l.emp}</strong></td><td>${l.dept}</td><td><span class="badge b-info">${l.type}</span></td><td>${l.duration}</td><td>${l.date} ${hasDeptConflict(l)?'<br><span class="badge b-danger">⚠️ تداخل</span>':''}</td><td>${statusBadge(l.status)}</td><td>${l.status==='معلقة'?`<button class="btn-anim btn-approve" onclick="decideLeave('${l.id}','مقبولة')">✓</button> <button class="btn-anim btn-reject" onclick="decideLeave('${l.id}','مرفوضة')">✕</button>`:`<small>${l.note||''}</small>`}</td></tr>`).join('')||`<tr><td colspan="7" style="text-align:center;padding:20px">لا توجد طلبات</td></tr>`; document.getElementById('mgrQuickLeavesBody').innerHTML=leavesData.filter(l=>l.status==='معلقة').slice(0,5).map(l=>`<tr><td><strong>${l.emp}</strong></td><td>${l.dept}</td><td><span class="badge b-info">${l.type}</span></td><td>${l.duration}</td><td>${l.date}</td><td><button class="btn-anim btn-approve" onclick="decideLeave('${l.id}','مقبولة')">✓</button> <button class="btn-anim btn-reject" onclick="decideLeave('${l.id}','مرفوضة')">✕</button></td></tr>`).join('')||`<tr><td colspan="6" style="text-align:center;padding:20px;color:var(--emerald)">🎉 لا توجد طلبات معلقة</td></tr>`; };
-    window.renderUsersTable=()=>{ const s=(document.getElementById('mgrEmpSearch')?.value||'').trim().toLowerCase(); document.getElementById('mgrUsersBody').innerHTML=usersList.filter(u=>!s||(u.name||'').toLowerCase().includes(s)||(u.dept||'').toLowerCase().includes(s)).map(u=>`<tr><td><strong>${u.name}</strong></td><td>${u.email}</td><td>${u.dept}</td><td><small>${u.shiftType||'صباحي'} | راتب: <strong>${Number(u.baseSalary??600000).toLocaleString()}</strong> | إجازة: <strong>${u.leaveBalance??2}</strong> | زمنية: <strong>${u.timeBalance??6}</strong></small></td><td><span class="badge ${u.role==='manager'?'b-danger':'b-info'}">${u.role==='manager'?'مدير':'موظف'}</span></td><td style="display:flex;gap:6px"><button class="icon-btn edit" onclick="openEditEmpModal('${u.uid}')">✏️</button><button class="btn-outline" onclick="resendResetLink('${u.email}')">✉️</button>${u.uid!==currentUser?.uid?`<button class="icon-btn del" onclick="openRemoveEmpModal('${u.uid}')">🗑️</button>`:''}</td></tr>`).join(''); const opts=usersList.map(u=>`<option value="${u.uid}" data-name="${u.name}" data-dept="${u.dept||'FTTH'}">${u.name}</option>`).join(''); ['mgrTargetEmp','assetEmp','taskEmp'].forEach(id=>document.getElementById(id).innerHTML=opts); };
+    window.renderUsersTable=()=>{ const s=(document.getElementById('mgrEmpSearch')?.value||'').trim().toLowerCase(); document.getElementById('mgrUsersBody').innerHTML=usersList.filter(u=>!s||(u.name||'').toLowerCase().includes(s)||(u.dept||'').toLowerCase().includes(s)).map(u=>{const off=u.active===false; return `<tr style="${off?'opacity:.62':''}"><td><strong>${u.name}</strong> ${off?'<span class="badge b-danger">موقوف</span>':''}</td><td>${u.email}</td><td>${u.dept}</td><td><small>${u.shiftType||'صباحي'} | راتب: <strong>${Number(u.baseSalary??600000).toLocaleString()}</strong> | إجازة: <strong>${u.leaveBalance??2}</strong> | زمنية: <strong>${u.timeBalance??6}</strong></small></td><td><span class="badge ${u.role==='manager'?'b-danger':'b-info'}">${u.role==='manager'?'مدير':'موظف'}</span></td><td style="display:flex;gap:6px"><button class="icon-btn edit" onclick="openEditEmpModal('${u.uid}')">✏️</button><button class="btn-outline" onclick="resendResetLink('${u.email}')">✉️</button>${u.uid!==currentUser?.uid?(off?`<button class="btn-anim btn-approve" onclick="reactivateEmployee('${u.uid}')">تفعيل ✓</button>`:`<button class="icon-btn del" title="إيقاف الحساب" onclick="openRemoveEmpModal('${u.uid}')">⛔</button>`):''}</td></tr>`;}).join(''); const opts=usersList.filter(u=>u.active!==false).map(u=>`<option value="${u.uid}" data-name="${u.name}" data-dept="${u.dept||'FTTH'}">${u.name}</option>`).join(''); ['mgrTargetEmp','assetEmp','taskEmp'].forEach(id=>document.getElementById(id).innerHTML=opts); };
 
     window.renderAll=()=>{
       if(!currentUser)return; syncHeaderAndSidebar(); renderProfile(); renderBalancesAndPerformance(); renderEmpLeaves(); renderMgrLeaves(); renderCalendar(); renderAnnouncements(); renderPerfArchive(); renderEmpPayroll();
@@ -890,7 +1063,7 @@
     window.decideHrRequest=async(id,st)=>{await updateDoc(doc(db,"hr_requests",id),{status:st,reply:`${st} بواسطة ${currentUser.name}`});showToast('تم التحديث ✓');};
     window.submitMgrBonus=async(e)=>{e.preventDefault();const sel=document.getElementById('mgrTargetEmp'),opt=sel.options[sel.selectedIndex],uid=sel.value,emp=opt.dataset.name,dept=opt.dataset.dept,act=document.getElementById('mgrActionType').value,amt=Number(document.getElementById('mgrAmount').value),desc=document.getElementById('mgrDesc').value;if(act==='bonus'){await addDoc(collection(db,"bonuses"),{uid,emp,dept,amount:amt,desc,month:curMonth,by:currentUser.name,createdAt:Date.now()});await logAudit('مكافأة',`${emp}: ${amt}`);}else{await addDoc(collection(db,"warnings"),{uid,emp,amount:amt,desc,month:curMonth,date:new Date().toLocaleDateString('en-CA'),createdAt:Date.now()});await logAudit('خصم',`${emp}: ${amt}`);}closeModal('mgrBonusModal');showToast('تم الاعتماد ✓');};
     window.deleteDocByCol=async(col,id)=>{await deleteDoc(doc(db,col,id));showToast('تم الحذف');};
-    window.exportExcelReport=()=>{const m=document.getElementById('reportMonth')?.value||curMonth,hdr=['الاسم','القسم','الراتب الأساسي','المكافآت','الإضافي','الخصومات والسلف','صافي الراتب'],rows=usersList.map(u=>{const p=calcPayroll(u,m);return[u.name,u.dept,p.base,p.bSum,p.otPay,p.wSum+p.lSum+p.unpDeduct,p.net];});const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+[hdr,...rows].map(r=>r.map(v=>`"${v}"`).join(',')).join('\n')],{type:'text/csv;charset=utf-8;'}));a.download=`MadarNet-Payroll-${m}.csv`;a.click();showToast('تم التصدير 📊');};
+    window.exportExcelReport=()=>{const m=document.getElementById('reportMonth')?.value||curMonth,hdr=['الاسم','القسم','الراتب الأساسي','المكافآت','الإضافي','الخصومات والسلف','صافي الراتب'],rows=usersList.filter(u=>u.active!==false).map(u=>{const p=calcPayroll(u,m);return[u.name,u.dept,p.base,p.bSum,p.otPay,p.wSum+p.lSum+p.unpDeduct,p.net];});const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+[hdr,...rows].map(r=>r.map(v=>`"${v}"`).join(',')).join('\n')],{type:'text/csv;charset=utf-8;'}));a.download=`MadarNet-Payroll-${m}.csv`;a.click();showToast('تم التصدير 📊');};
     window.exportBackupJSON=()=>{const dump={exportedAt:new Date().toISOString(),users:usersList,attendance:attendanceData,leaves:leavesData,loans:loansData,assets:assetsData,tasks:tasksData,bonuses:bonusesData,warnings:warningsData};const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(dump,null,2)],{type:'application/json'}));a.download=`MadarNet-Backup-${curMonth}.json`;a.click();showToast('تم تنزيل النسخة الاحتياطية 💾');};
     window.logout=async()=>{await signOut(auth);showToast('تم الخروج');};
     window.closeMobileSidebar=()=>{document.getElementById('sidebar').classList.remove('mobile-open');document.getElementById('sidebarBackdrop').classList.remove('show');};
