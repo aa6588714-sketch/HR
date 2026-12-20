@@ -1,0 +1,27 @@
+{
+  "name": "Madar net | الموارد البشرية",
+  "short_name": "Madar net",
+  "description": "نظام إدارة الموارد البشرية والدوام الذكي",
+  "start_url": "/HR/",
+  "scope": "/HR/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#070d1f",
+  "theme_color": "#070d1f",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
