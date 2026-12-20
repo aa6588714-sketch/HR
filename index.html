@@ -17,8 +17,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
   <style>
-    :root{--navy-deep:#070d1f;--navy-mid:#16203d;--primary:#2563eb;--cyan:#06b6d4;--emerald:#10b981;--coral:#f43f5e;--amber:#f59e0b;--violet:#7c3aed;--bg-body:#edf3fa;--bg-card:#fff;--bg-soft:#f5f9ff;--text-main:#0f172a;--text-muted:#64748b;--border:#e0e8f5;--shadow-sm:0 4px 12px rgba(7,13,31,.05);--shadow-md:0 14px 30px -6px rgba(37,99,235,.18);--radius:18px;--transition:all .3s cubic-bezier(.4,0,.2,1)}
-    body.dark{--bg-body:#070d1a;--bg-card:#10192e;--bg-soft:#17233f;--text-main:#f1f5f9;--text-muted:#94a3b8;--border:#243354;--navy-deep:#f8fafc;--shadow-sm:0 4px 14px rgba(0,0,0,.4)}
+    :root{--navy-deep:#070d1f;--navy-mid:#16203d;--primary:#2563eb;--cyan:#06b6d4;--emerald:#10b981;--coral:#f43f5e;--amber:#f59e0b;--violet:#7c3aed;--bg-body:#edf3fa;--bg-card:#fff;--bg-soft:#f5f9ff;--text-main:#0f172a;--text-muted:#64748b;--border:#e0e8f5;--org-line:#94a3b8;--shadow-sm:0 4px 12px rgba(7,13,31,.05);--shadow-md:0 14px 30px -6px rgba(37,99,235,.18);--radius:18px;--transition:all .3s cubic-bezier(.4,0,.2,1)}
+    body.dark{--bg-body:#070d1a;--bg-card:#10192e;--bg-soft:#17233f;--text-main:#f1f5f9;--text-muted:#94a3b8;--border:#243354;--org-line:#3b5280;--navy-deep:#f8fafc;--shadow-sm:0 4px 14px rgba(0,0,0,.4)}
     *{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo',sans-serif;-webkit-tap-highlight-color:transparent}
     html,body{width:100%;max-width:100vw;overflow-x:hidden;background:var(--bg-body);color:var(--text-main);min-height:100vh;transition:background .3s,color .3s}
     .madar-logo-svg{display:block;overflow:visible;flex-shrink:0}.orbit-cw{transform-origin:32px 32px;animation:spinCW 7s linear infinite}.orbit-ccw{transform-origin:32px 32px;animation:spinCCW 5s linear infinite}.orbit-core{transform-origin:32px 32px;animation:corePulse 2.4s ease-in-out infinite}
@@ -120,43 +120,74 @@
     .toast{position:fixed;bottom:20px;left:16px;right:16px;max-width:420px;margin:0 auto;text-align:center;z-index:6000;background:linear-gradient(135deg,#070d1f,#2563eb);color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;font-size:.88rem;box-shadow:0 12px 28px rgba(7,13,31,.35);transform:translateY(140px);opacity:0;transition:var(--transition)}.toast.show{transform:translateY(0);opacity:1}
     .payslip-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--border);font-size:.9rem}
 
-    /* === المخطط الهيكلي الشبكي بالبطاقات === */
-    .org-kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
-    .org-kpi{background:var(--bg-card);border:1px solid var(--border);border-radius:15px;padding:12px 15px;display:flex;align-items:center;justify-content:space-between;box-shadow:var(--shadow-sm);cursor:pointer;transition:var(--transition)}.org-kpi:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}.org-kpi small{display:block;font-size:.75rem;color:var(--text-muted);font-weight:700}.org-kpi strong{font-size:1.3rem;font-weight:900;color:var(--navy-deep)}.org-kpi-dot{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1rem;flex-shrink:0}
-    .org-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:13px 16px;margin-bottom:16px;box-shadow:var(--shadow-sm)}.org-toolbar-group{display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex:1 1 auto}
-    .org-search-wrap{position:relative;min-width:240px;flex:1 1 260px}.org-search-wrap input{width:100%;padding:9px 36px 9px 12px;border-radius:11px;border:1.5px solid var(--border);background:var(--bg-soft);color:var(--text-main);font-size:.86rem;font-weight:600;outline:none;transition:var(--transition)}.org-search-wrap input:focus{border-color:var(--primary);background:var(--bg-card);box-shadow:0 0 0 3px rgba(37,99,235,.12)}.org-search-icon{position:absolute;right:11px;top:50%;transform:translateY(-50%);color:var(--text-muted);pointer-events:none}
-    .org-canvas{background:var(--bg-card);border:1px solid var(--border);border-radius:20px;padding:26px 18px 34px;overflow-x:auto;-webkit-overflow-scrolling:touch;box-shadow:var(--shadow-sm);min-height:280px}
-    .org-tree{display:flex;flex-direction:column;align-items:center;width:max-content;min-width:100%;margin:0 auto;padding-bottom:18px}
-    .org-tree ul{position:relative;display:flex;justify-content:center;align-items:flex-start;list-style:none;padding:28px 0 0;margin:0;gap:14px}
-    .org-tree ul::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:2px;height:28px;background:linear-gradient(180deg,#2563eb,#06b6d4)}
+    /* === المخطط الهيكلي الشبكي (صباحي + مسائي) === */
+    .org-kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-bottom:14px}
+    .org-kpi{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:12px 15px;display:flex;align-items:center;justify-content:space-between;box-shadow:var(--shadow-sm);cursor:pointer;transition:var(--transition)}
+    .org-kpi:hover{transform:translateY(-3px);border-color:var(--primary)}.org-kpi small{display:block;font-size:.74rem;color:var(--text-muted);font-weight:700}.org-kpi strong{font-size:1.3rem;font-weight:900;color:var(--navy-deep)}
+    .org-kpi-ic{width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.05rem;flex-shrink:0}
+    .org-shift-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:13px}
+    .org-shift-tab{padding:9px 17px;border-radius:13px;border:1.5px solid var(--border);background:var(--bg-card);color:var(--text-muted);font-size:.86rem;font-weight:800;cursor:pointer;transition:var(--transition);display:inline-flex;align-items:center;gap:6px}
+    .org-shift-tab.active{background:linear-gradient(135deg,#070d1f,#1d4ed8);color:#fff;border-color:transparent;box-shadow:0 8px 18px rgba(37,99,235,.25)}
+    .org-shift-tab.morn.active{background:linear-gradient(135deg,#0284c7,#f59e0b)}.org-shift-tab.eve.active{background:linear-gradient(135deg,#312e81,#7c3aed)}
+    .org-toolbar{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:12px 14px;margin-bottom:13px;box-shadow:var(--shadow-sm);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+    .org-toolbar-grp{display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex:1 1 auto}
+    .org-search-box{position:relative;flex:1 1 250px;min-width:210px}
+    .org-search-box input{width:100%;padding:9px 36px 9px 12px;border-radius:11px;border:1.5px solid var(--border);background:var(--bg-soft);color:var(--text-main);font-size:.86rem;font-weight:600;outline:none}
+    .org-search-box input:focus{border-color:var(--primary);background:var(--bg-card);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+    .org-search-box span{position:absolute;right:11px;top:50%;transform:translateY(-50%);pointer-events:none}
+    .org-zoom-grp{display:inline-flex;align-items:center;gap:4px;background:var(--bg-soft);border:1px solid var(--border);border-radius:11px;padding:3px}
+    .org-zoom-btn{width:28px;height:28px;border:none;border-radius:8px;background:var(--bg-card);color:var(--text-main);font-weight:900;cursor:pointer}.org-zoom-btn:hover{background:var(--primary);color:#fff}
+    .org-legend{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:13px;font-size:.79rem;font-weight:700}
+    .org-leg-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:50px;border:1px solid transparent;font-size:.72rem;font-weight:800}
+    .org-lb-gm{background:#fef3c7;color:#92400e;border-color:#fcd34d}.org-lb-dept_mgr{background:#dbeafe;color:#1d4ed8;border-color:#93c5fd}.org-lb-leader{background:#ede9fe;color:#6d28d9;border-color:#c4b5fd}.org-lb-employee{background:#d1fae5;color:#047857;border-color:#6ee7b7}
+    .org-chain-hint{display:none;background:linear-gradient(135deg,rgba(245,158,11,.14),rgba(37,99,235,.1));border:1px solid rgba(245,158,11,.45);border-radius:12px;padding:9px 14px;margin-bottom:13px;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.82rem;font-weight:700}.org-chain-hint.show{display:flex}
+    .org-shifts-board{display:flex;flex-direction:column;gap:20px}
+    .org-shift-section{background:var(--bg-card);border:1.5px solid var(--border);border-radius:22px;overflow:hidden;box-shadow:var(--shadow-sm)}
+    .org-shift-head{padding:14px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;color:#fff}
+    .org-shift-head.morning{background:linear-gradient(135deg,#0369a1 0%,#0891b2 65%,#d97706 100%)}.org-shift-head.evening{background:linear-gradient(135deg,#1e1b4b 0%,#4338ca 55%,#7c3aed 100%)}
+    .org-shift-head h2{font-size:1.05rem;font-weight:900;display:flex;align-items:center;gap:8px}.org-shift-head small{opacity:.92;font-weight:600;font-size:.8rem}
+    .org-shift-canvas{padding:26px 18px 34px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:radial-gradient(circle,rgba(37,99,235,.06) 1px,transparent 1px);background-size:24px 24px}
+    .org-zoom-stage{transform-origin:top center;transition:transform .2s ease;width:max-content;min-width:100%;margin:0 auto}
+    .org-tree{display:flex;flex-direction:column;align-items:center;width:max-content;min-width:100%;margin:0 auto}
+    .org-tree ul{position:relative;display:flex;justify-content:center;align-items:flex-start;list-style:none;padding:24px 0 0;margin:0;gap:14px}
+    .org-tree ul::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:2px;height:24px;background:var(--org-line)}
     .org-tree > ul{padding-top:0}.org-tree > ul::before{display:none}
-    .org-tree li{position:relative;display:flex;flex-direction:column;align-items:center;padding:18px 4px 0}
-    .org-tree li::before,.org-tree li::after{content:'';position:absolute;top:0;width:50%;height:18px;border-top:2px solid #94a3b8}
-    body.dark .org-tree li::before,body.dark .org-tree li::after{border-top-color:#3b4f7a}
-    .org-tree li::before{right:0}.org-tree li::after{left:0;border-right:2px solid #94a3b8}body.dark .org-tree li::after{border-right-color:#3b4f7a}
-    .org-tree li:first-child::before,.org-tree li:last-child::after{border-top:none}.org-tree li:first-child::after{border-top-right-radius:10px}.org-tree li:last-child::before{border-top-left-radius:10px}
+    .org-tree li{position:relative;display:flex;flex-direction:column;align-items:center;padding:20px 4px 0}
+    .org-tree li::before{content:'';position:absolute;top:0;right:0;width:50%;height:20px;border-top:2px solid var(--org-line)}
+    .org-tree li::after{content:'';position:absolute;top:0;left:0;width:50%;height:20px;border-top:2px solid var(--org-line);border-right:2px solid var(--org-line)}
+    .org-tree li:first-child::before{border-top:none}.org-tree li:first-child::after{border-top-right-radius:10px}
+    .org-tree li:last-child::after{border-top:none;border-right:none}.org-tree li:last-child::before{border-left:2px solid var(--org-line);border-top-left-radius:10px}
     .org-tree li:only-child,.org-tree > ul > li{padding-top:0}.org-tree li:only-child::before,.org-tree li:only-child::after,.org-tree > ul > li::before,.org-tree > ul > li::after{display:none}
-    .org-node-card{position:relative;width:228px;background:var(--bg-card);border:1.5px solid var(--border);border-top:5px solid var(--primary);border-radius:16px;padding:13px 13px 18px;box-shadow:0 8px 20px rgba(7,13,31,.07);transition:var(--transition);text-align:right}
-    .org-node-card:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(37,99,235,.16)}
-    .org-node-card.lvl-gm{border-top-color:#f59e0b;background:linear-gradient(180deg,rgba(245,158,11,.09) 0%,var(--bg-card) 48%);width:255px}
-    .org-node-card.lvl-dept_mgr{border-top-color:#2563eb;background:linear-gradient(180deg,rgba(37,99,235,.07) 0%,var(--bg-card) 45%)}
-    .org-node-card.lvl-leader{border-top-color:#7c3aed;background:linear-gradient(180deg,rgba(124,58,237,.07) 0%,var(--bg-card) 45%)}
-    .org-node-card.lvl-employee{border-top-color:#10b981}
-    .org-node-card.org-match{border-color:#06b6d4!important;box-shadow:0 0 0 4px rgba(6,182,212,.25),0 14px 28px rgba(6,182,212,.22)!important;transform:scale(1.03)}.org-node-card.org-dim{opacity:.42}
-    .org-card-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-    .org-avatar{width:42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.9rem;color:#fff;flex-shrink:0}
-    .org-av-gm{background:linear-gradient(135deg,#b45309,#f59e0b)}.org-av-dept_mgr{background:linear-gradient(135deg,#1d4ed8,#06b6d4)}.org-av-leader{background:linear-gradient(135deg,#6d28d9,#a78bfa)}.org-av-employee{background:linear-gradient(135deg,#059669,#34d399)}
-    .org-name{font-weight:900;font-size:.92rem;color:var(--navy-deep);line-height:1.25}.org-title{font-size:.77rem;font-weight:700;color:var(--text-muted);margin-top:2px}
-    .org-meta{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:7px}
-    .org-lvl-badge{padding:2px 9px;border-radius:50px;font-size:.69rem;font-weight:800;white-space:nowrap}
-    .ob-gm{background:#fef3c7;color:#92400e;border:1px solid #fcd34d}.ob-dept_mgr{background:#dbeafe;color:#1d4ed8;border:1px solid #93c5fd}.ob-leader{background:#ede9fe;color:#6d28d9;border:1px solid #c4b5fd}.ob-employee{background:#d1fae5;color:#047857;border:1px solid #6ee7b7}
-    .org-card-actions{position:absolute;top:9px;left:9px;display:flex;gap:4px}.org-mini-act{width:24px;height:24px;border-radius:7px;border:1px solid var(--border);background:var(--bg-soft);color:var(--text-main);font-size:.7rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s}.org-mini-act:hover{border-color:var(--primary);color:var(--primary)}
-    .org-toggle-btn{position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);min-width:28px;height:26px;padding:0 8px;border-radius:99px;border:2px solid var(--bg-card);background:linear-gradient(135deg,#2563eb,#06b6d4);color:#fff;font-size:.82rem;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:3px;box-shadow:0 4px 10px rgba(37,99,235,.32);z-index:5;transition:.2s}
-    .org-toggle-btn:hover{transform:translateX(-50%) scale(1.1)}.org-toggle-btn.collapsed{background:linear-gradient(135deg,#6d28d9,#ec4899)}.org-children-hidden{display:none!important}.org-empty-state{text-align:center;padding:40px 18px;color:var(--text-muted);font-weight:700}
+    .org-emp-cluster-wrap{position:relative;padding-top:22px;display:flex;flex-direction:column;align-items:center}
+    .org-emp-cluster-wrap::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:2px;height:22px;background:var(--org-line)}
+    .org-emp-cluster{display:grid;grid-template-columns:repeat(2,202px);gap:10px;padding:10px;border-radius:16px;background:rgba(16,185,129,.06);border:1.5px dashed rgba(16,185,129,.42)}.org-emp-cluster.single{grid-template-columns:202px}
+    .org-ncard{position:relative;width:236px;background:var(--bg-card);border:1.5px solid var(--border);border-top:5px solid var(--primary);border-radius:16px;padding:12px 12px 16px;box-shadow:var(--shadow-sm);transition:var(--transition);cursor:pointer;text-align:right}
+    .org-ncard:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(37,99,235,.16)}
+    .org-ncard.lvl-gm{width:274px;border-top-color:#f59e0b;background:linear-gradient(180deg,rgba(245,158,11,.13),var(--bg-card) 52%)}
+    .org-ncard.lvl-dept_mgr{width:244px;border-top-color:#2563eb;background:linear-gradient(180deg,rgba(37,99,235,.09),var(--bg-card) 48%)}
+    .org-ncard.lvl-leader{width:228px;border-top-color:#7c3aed;background:linear-gradient(180deg,rgba(124,58,237,.09),var(--bg-card) 48%)}
+    .org-ncard.lvl-employee{width:100%;border-top-color:#10b981;border-top-width:4px;padding:10px 10px 12px}
+    .org-ncard.match{border-color:#06b6d4!important;box-shadow:0 0 0 4px rgba(6,182,212,.28),0 14px 28px rgba(6,182,212,.24)!important}
+    .org-ncard.chain-focus{border-color:#f59e0b!important;box-shadow:0 0 0 4px rgba(245,158,11,.26),0 12px 26px rgba(245,158,11,.22)!important}
+    .org-ncard.dim{opacity:.32;filter:grayscale(.25)}
+    .org-nc-acts{position:absolute;top:8px;left:8px;display:flex;gap:4px;z-index:2}
+    .org-nc-btn{width:24px;height:24px;border-radius:7px;border:1px solid var(--border);background:var(--bg-soft);color:var(--text-main);font-size:.7rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.18s}
+    .org-nc-btn:hover{border-color:var(--primary);color:var(--primary);background:var(--bg-card)}.org-nc-btn.del:hover{border-color:#e11d48;color:#e11d48;background:#fff1f2}
+    .org-nc-top{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+    .org-nc-av{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.86rem;color:#fff;flex-shrink:0}
+    .org-av-gm{background:linear-gradient(135deg,#b45309,#f59e0b)}.org-av-dept_mgr{background:linear-gradient(135deg,#1d4ed8,#06b6d4)}.org-av-leader{background:linear-gradient(135deg,#6d28d9,#a78bfa)}.org-av-employee{background:linear-gradient(135deg,#059669,#34d399);width:34px;height:34px;font-size:.76rem}
+    .org-nc-name{font-size:.9rem;font-weight:900;color:var(--navy-deep);line-height:1.22}.org-nc-title{font-size:.75rem;color:var(--text-muted);font-weight:700;margin-top:2px}
+    .org-nc-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+    .org-tag{padding:2px 8px;border-radius:50px;font-size:.67rem;font-weight:800;white-space:nowrap;background:var(--bg-soft);color:var(--text-main);border:1px solid var(--border)}
+    .org-tag.shift{background:#e0f2fe;color:#0369a1;border-color:#7dd3fc}.org-tag.shift.eve{background:#ede9fe;color:#5b21b6;border-color:#c4b5fd}
+    .org-nc-boss{margin-top:7px;padding-top:6px;border-top:1px dashed var(--border);font-size:.7rem;color:var(--text-muted);font-weight:700;display:flex;justify-content:space-between;gap:6px}.org-nc-boss strong{color:var(--text-main)}
+    .org-toggle-btn{position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);min-width:28px;height:26px;padding:0 9px;border-radius:99px;border:2px solid var(--bg-card);background:linear-gradient(135deg,#2563eb,#06b6d4);color:#fff;font-size:.82rem;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;box-shadow:0 5px 12px rgba(37,99,235,.32);z-index:5;transition:.2s}
+    .org-toggle-btn:hover{transform:translateX(-50%) scale(1.1)}.org-toggle-btn.collapsed{background:linear-gradient(135deg,#6d28d9,#e11d48)}.org-hidden-kids{display:none!important}
+    .org-empty{text-align:center;padding:34px;color:var(--text-muted);font-weight:700}
 
-    @media print{body:not(.print-org) *{visibility:hidden!important}body:not(.print-org) #payslipModal,body:not(.print-org) #payslipModal *{visibility:visible!important}body:not(.print-org) #payslipModal{position:absolute!important;inset:0!important;background:#fff!important;display:block!important}body:not(.print-org) #payslipModal .modal-box{box-shadow:none!important;border:1px solid #ccc!important;max-width:100%!important;color:#000!important;background:#fff!important}body.print-org *{visibility:hidden!important}body.print-org #page-org-chart,body.print-org #page-org-chart *{visibility:visible!important}body.print-org #page-org-chart{position:absolute!important;inset:0!important;background:#fff!important}.no-print,body.print-org .org-toolbar,body.print-org .org-card-actions{display:none!important}}
+    @media print{body:not(.print-org) *{visibility:hidden!important}body:not(.print-org) #payslipModal,body:not(.print-org) #payslipModal *{visibility:visible!important}body:not(.print-org) #payslipModal{position:absolute!important;inset:0!important;background:#fff!important;display:block!important}body:not(.print-org) #payslipModal .modal-box{box-shadow:none!important;border:1px solid #ccc!important;max-width:100%!important;color:#000!important;background:#fff!important}body.print-org *{visibility:hidden!important}body.print-org #page-org-chart,body.print-org #page-org-chart *{visibility:visible!important}body.print-org #page-org-chart{position:absolute!important;inset:0!important;background:#fff!important}.no-print,body.print-org .org-toolbar,body.print-org .org-shift-tabs,body.print-org .org-nc-acts,body.print-org .org-toggle-btn,body.print-org .org-chain-hint{display:none!important}}
     @media (max-width:992px){.dashboard-split,.grid-half,.grid-2{grid-template-columns:1fr}.sidebar{transform:translateX(100%)}.sidebar.mobile-open{transform:translateX(0)}.main-content{margin-right:0;padding:calc(78px + env(safe-area-inset-top)) 12px calc(24px + env(safe-area-inset-bottom))}.topbar-title-text,.user-info-text{display:none}}
-    @media (max-width:768px){.org-canvas{padding:16px 12px 26px}.org-tree{width:100%;align-items:stretch}.org-tree ul{flex-direction:column;align-items:stretch;padding:12px 16px 0 0;margin-right:10px;border-right:2px dashed rgba(37,99,235,.35);gap:14px}.org-tree > ul{padding:0;margin:0;border-right:none}.org-tree ul::before,.org-tree li::before,.org-tree li::after{display:none!important}.org-tree li{align-items:stretch;padding:0}.org-node-card,.org-node-card.lvl-gm{width:100%}}
+    @media (max-width:768px){.org-shift-canvas{padding:16px 12px 24px}.org-zoom-stage,.org-tree{width:100%;min-width:0;align-items:stretch}.org-tree ul{flex-direction:column;align-items:stretch;padding:12px 14px 0 0;margin-right:10px;border-right:2px dashed var(--org-line);gap:14px}.org-tree > ul{padding:0;margin:0;border-right:none}.org-tree ul::before,.org-tree li::before,.org-tree li::after,.org-emp-cluster-wrap::before{display:none!important}.org-tree li{align-items:stretch;padding:0}.org-ncard,.org-ncard.lvl-gm,.org-ncard.lvl-dept_mgr,.org-ncard.lvl-leader{width:100%}.org-emp-cluster,.org-emp-cluster.single{grid-template-columns:1fr;width:100%}}
     @media (max-width:600px){.topbar{padding-inline:10px}.brand-pill{padding:4px 9px;font-size:.9rem}.role-pill{display:none}.user-chip{padding:3px;border:none;background:transparent}.logout-btn{padding:6px 10px;font-size:.76rem}.menu-btn{width:35px;height:35px}.card{padding:14px;border-radius:15px;margin-bottom:12px}.page-header-bar{padding:12px 14px;border-radius:15px;margin-bottom:12px}.kpi-grid{grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}.kpi-card{padding:12px;border-radius:14px}.kpi-card:last-child:nth-child(odd){grid-column:span 2}.kpi-label{font-size:.74rem}.kpi-value{font-size:1.05rem}.kpi-icon{width:36px;height:36px;font-size:1rem}.gps-actions{width:100%}.gps-actions .btn-anim{flex:1;padding:11px 10px;font-size:.85rem}.filters-bar,.mgr-hero-actions{width:100%}.filters-bar .form-control{flex:1 1 100%;width:100%}.mgr-hero-actions .btn-anim,.mgr-hero-actions .form-control{flex:1 1 calc(50% - 6px)}.cal-grid{gap:4px}.cal-day{min-height:48px;padding:4px;font-size:.72rem}.auth-hero{padding:22px 18px 18px}.auth-body{padding:18px 16px 20px}.auth-grid-2{grid-template-columns:1fr}.modal-box{padding:18px}.chart-box{height:220px}}
   </style>
 </head>
@@ -212,7 +243,7 @@
               <div class="input-group"><label>الاسم الكامل</label><div class="input-wrap"><svg class="input-icon-r" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><input type="text" id="regName" required placeholder="مثال: علي حسين محمد"></div></div>
               <div class="input-group"><label>البريد الإلكتروني</label><div class="input-wrap"><svg class="input-icon-r" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><input type="email" id="regEmail" required placeholder="name@gmail.com" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false"></div></div>
               <div class="auth-grid-2">
-                <div class="input-group"><label>القسم</label><div class="input-wrap"><svg class="input-icon-r" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg><input type="text" id="regDept" list="deptSuggestions" required placeholder="القسم" value="Technical Support FTTH" style="padding-left:12px"><datalist id="deptSuggestions"><option value="Technical Support FTTH"><option value="NOC & Monitoring"><option value="Field Engineering"><option value="Sales & Marketing"><option value="Customer Service"></datalist></div></div>
+                <div class="input-group"><label>القسم</label><div class="input-wrap"><svg class="input-icon-r" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg><input type="text" id="regDept" list="deptSuggestions" required placeholder="القسم" value="الدعم الفني FTTH" style="padding-left:12px"><datalist id="deptSuggestions"><option value="الإدارة العامة"><option value="الدعم الفني FTTH"><option value="عمليات الشبكة NOC"><option value="المهندسون الميدانيون"><option value="المبيعات وخدمة المشتركين"><option value="الموارد البشرية HR"><option value="الحسابات والمالية"><option value="الصيانة والطوارئ"></datalist></div></div>
                 <div class="input-group"><label>الشفت</label><div class="input-wrap"><svg class="input-icon-r" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><select id="regShift" style="padding-left:12px"><option value="صباحي">صباحي ☀️</option><option value="مسائي">مسائي 🌙</option></select></div></div>
               </div>
               <div class="input-group"><label>كلمة المرور</label><div class="input-wrap"><svg class="input-icon-r" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><input type="password" id="regPassword" required minlength="6" placeholder="6 أحرف على الأقل" autocomplete="new-password" oninput="updatePassStrength()"><button type="button" class="toggle-pass" onclick="toggleAuthPass('regPassword', this)"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div><div class="pass-strength" id="passStrengthBox"><div class="pass-bar-track"><div class="pass-bar-fill" id="passStrengthBar"></div></div><div class="pass-strength-text" id="passStrengthLabel"></div></div></div>
@@ -293,36 +324,79 @@
         <div class="card"><h3 style="color:var(--primary);font-size:1rem;margin-bottom:12px">📊 أرشيف تقييم الأشهر السابقة</h3><div id="perfArchiveBox"></div></div>
       </section>
 
-      <!-- صفحة المخطط الهيكلي الشبكي بالبطاقات -->
+      <!-- صفحة المخطط الهيكلي الشبكي المدمجة (صباحي + مسائي) -->
       <section class="page-view" id="page-org-chart">
         <div class="page-header-bar">
-          <div class="page-header-title"><div class="title-icon">🌳</div><div><span>المخطط الهيكلي للشركة</span><div style="font-size:.76rem;color:var(--text-muted);font-weight:600">مدير عام ← مدير قسم ← ليدر ← موظفين</div></div></div>
+          <div class="page-header-title">
+            <div class="title-icon">🌳</div>
+            <div>
+              <span>Madar net — المخطط الهيكلي الشبكي</span>
+              <div style="font-size:.76rem;color:var(--text-muted);font-weight:600">المدير العام ← مدير القسم ← الليدر ← الموظفين</div>
+            </div>
+          </div>
           <div class="filters-bar" style="margin:0">
             <button type="button" class="btn-outline" onclick="printOrgChart()">🖨️ طباعة</button>
             <button type="button" class="btn-outline mgr-only-el" onclick="syncOrgFromUsers()">🔄 مزامنة الموظفين</button>
-            <button type="button" class="btn-anim mgr-only-el" onclick="openOrgNodeModal()">+ إضافة بطاقة</button>
+            <button type="button" class="btn-anim mgr-only-el" onclick="openOrgNodeModal()">+ إضافة موظف / منصب</button>
           </div>
         </div>
+
         <div class="org-kpi-row">
-          <div class="org-kpi" onclick="setOrgLevelFilter('all')"><div><small>إجمالي الكادر</small><strong id="orgStatTotal">0</strong></div><div class="org-kpi-dot g-cyan">👥</div></div>
-          <div class="org-kpi" onclick="setOrgLevelFilter('gm')"><div><small>المدير العام</small><strong id="orgStatGm">0</strong></div><div class="org-kpi-dot g-amber">👑</div></div>
-          <div class="org-kpi" onclick="setOrgLevelFilter('dept_mgr')"><div><small>مدراء الأقسام</small><strong id="orgStatDeptMgr">0</strong></div><div class="org-kpi-dot g-blue">🏢</div></div>
-          <div class="org-kpi" onclick="setOrgLevelFilter('leader')"><div><small>الليدرات</small><strong id="orgStatLeader">0</strong></div><div class="org-kpi-dot g-violet">🧭</div></div>
-          <div class="org-kpi" onclick="setOrgLevelFilter('employee')"><div><small>الموظفون</small><strong id="orgStatEmp">0</strong></div><div class="org-kpi-dot g-emerald">👤</div></div>
+          <div class="org-kpi" onclick="setOrgLevelFilter('all')"><div><small>إجمالي الكادر</small><strong id="orgKTotal">0</strong></div><div class="org-kpi-ic g-cyan">👥</div></div>
+          <div class="org-kpi" onclick="setOrgLevelFilter('gm')"><div><small>المدير العام</small><strong id="orgKGm">0</strong></div><div class="org-kpi-ic g-amber">👑</div></div>
+          <div class="org-kpi" onclick="setOrgLevelFilter('dept_mgr')"><div><small>مدراء الأقسام</small><strong id="orgKDm">0</strong></div><div class="org-kpi-ic g-blue">🏢</div></div>
+          <div class="org-kpi" onclick="setOrgLevelFilter('leader')"><div><small>الليدرات</small><strong id="orgKLd">0</strong></div><div class="org-kpi-ic g-violet">🧭</div></div>
+          <div class="org-kpi" onclick="setOrgLevelFilter('employee')"><div><small>الموظفون</small><strong id="orgKEmp">0</strong></div><div class="org-kpi-ic g-emerald">👤</div></div>
         </div>
+
+        <div class="org-shift-tabs">
+          <button type="button" class="org-shift-tab active" data-shift="all" onclick="setOrgShiftView('all')">🌐 الهيكل الكامل (صباحي + مسائي)</button>
+          <button type="button" class="org-shift-tab morn" data-shift="صباحي" onclick="setOrgShiftView('صباحي')">☀️ الدوام الصباحي</button>
+          <button type="button" class="org-shift-tab eve" data-shift="مسائي" onclick="setOrgShiftView('مسائي')">🌙 الدوام المسائي</button>
+        </div>
+
         <div class="org-toolbar">
-          <div class="org-toolbar-group">
-            <div class="org-search-wrap"><span class="org-search-icon">🔍</span><input type="text" id="orgSearchInput" placeholder="ابحث بالاسم أو الوظيفة أو القسم..." oninput="renderOrgChart()"></div>
-            <select class="form-control" id="orgLevelFilter" onchange="renderOrgChart()"><option value="all">كل المستويات</option><option value="gm">👑 مدير عام</option><option value="dept_mgr">🏢 مدير قسم</option><option value="leader">🧭 ليدر</option><option value="employee">👤 موظفين</option></select>
-            <select class="form-control" id="orgDeptFilter" onchange="renderOrgChart()"><option value="all">كل الأقسام</option></select>
+          <div class="org-toolbar-grp">
+            <div class="org-search-box"><span>🔍</span><input type="text" id="orgQInput" placeholder="ابحث بالاسم أو الوظيفة أو القسم..." oninput="renderOrgChart()"></div>
+            <select class="form-control" id="orgLvlFilter" onchange="renderOrgChart()">
+              <option value="all">كل الدرجات</option>
+              <option value="gm">👑 مدير عام</option>
+              <option value="dept_mgr">🏢 مدير قسم</option>
+              <option value="leader">🧭 ليدر</option>
+              <option value="employee">👤 موظفين</option>
+            </select>
+            <select class="form-control" id="orgDeptFilter" onchange="renderOrgChart()">
+              <option value="all">كل الأقسام</option>
+            </select>
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center">
             <button type="button" class="btn-outline" onclick="expandAllOrg()">+ توسيع الكل</button>
             <button type="button" class="btn-outline" onclick="collapseAllOrg()">− طي الكل</button>
-            <button type="button" class="btn-outline" onclick="resetOrgFilters()">مسح البحث</button>
+            <button type="button" class="btn-outline" onclick="clearOrgFilters()">مسح</button>
+            <div class="org-zoom-grp" title="تكبير / تصغير المخطط">
+              <button type="button" class="org-zoom-btn" onclick="changeOrgZoom(-0.1)">−</button>
+              <span id="orgZoomLbl" style="font-size:.76rem;font-weight:800;min-width:42px;text-align:center">100%</span>
+              <button type="button" class="org-zoom-btn" onclick="changeOrgZoom(0.1)">+</button>
+            </div>
           </div>
         </div>
-        <div class="org-canvas"><div class="org-tree" id="orgTreeRoot"></div></div>
+
+        <div class="org-legend">
+          <div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center">
+            <span class="org-leg-pill org-lb-gm">👑 مدير عام</span>
+            <span class="org-leg-pill org-lb-dept_mgr">🏢 مدير قسم</span>
+            <span class="org-leg-pill org-lb-leader">🧭 ليدر</span>
+            <span class="org-leg-pill org-lb-employee">👤 موظف</span>
+          </div>
+          <span style="color:var(--text-muted)">💡 اضغط على أي بطاقة لتحديد سلسلة المسؤولية (من مسؤول عن من)</span>
+        </div>
+
+        <div class="org-chain-hint" id="orgChainHint">
+          <span id="orgChainText"></span>
+          <button type="button" class="btn-outline" style="padding:5px 10px;font-size:.76rem" onclick="clearOrgChain()">إلغاء التحديد</button>
+        </div>
+
+        <div class="org-shifts-board" id="orgShiftsBoard"></div>
       </section>
 
       <section class="page-view" id="page-shift-handover">
@@ -373,31 +447,9 @@
       <section class="page-view" id="page-mgr-payroll"><div class="page-header-bar"><div class="page-header-title"><div class="title-icon">💵</div><span>الرواتب الشهرية</span></div><div class="filters-bar" style="margin:0"><input type="month" class="form-control" id="mgrPayMonth" onchange="renderMgrPayroll()"><button class="btn-anim btn-excel" onclick="exportExcelReport()">📊 Excel</button></div></div><div class="card"><div class="table-responsive"><table><thead><tr><th>الموظف</th><th>الأساسي</th><th>مكافآت وإضافي</th><th>خصومات وسلف</th><th>الصافي</th><th>كشف PDF</th></tr></thead><tbody id="mgrPayrollBody"></tbody></table></div></div></section>
       <section class="page-view" id="page-mgr-loans"><div class="page-header-bar"><div class="page-header-title"><div class="title-icon">💳</div><span>السُلف وعُهدة الأجهزة</span></div><button class="btn-anim" onclick="openModal('assetModal')">+ تسليم عُهدة</button></div><div class="card"><h3 style="color:var(--primary);margin-bottom:10px;font-size:1rem">💳 السُلف المالية</h3><div class="table-responsive"><table><thead><tr><th>الموظف</th><th>المبلغ</th><th>الشهر</th><th>السبب</th><th>الحالة</th><th>الإجراء</th></tr></thead><tbody id="mgrLoansBody"></tbody></table></div></div><div class="card"><h3 style="color:var(--primary);margin-bottom:10px;font-size:1rem">🛠️ العُهدة والأجهزة</h3><div class="table-responsive"><table><thead><tr><th>الموظف</th><th>الجهاز</th><th>التفاصيل</th><th>التاريخ</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="mgrAssetsBody"></tbody></table></div></div></section>
       <section class="page-view" id="page-mgr-tasks"><div class="page-header-bar"><div class="page-header-title"><div class="title-icon">📋</div><span>إدارة المهام</span></div><button class="btn-anim" onclick="openModal('taskModal')">+ إسناد مهمة</button></div><div class="card"><div class="table-responsive"><table><thead><tr><th>الموظف</th><th>المهمة</th><th>الأولوية</th><th>الموعد</th><th>الحالة</th><th>حذف</th></tr></thead><tbody id="mgrTasksBody"></tbody></table></div></div></section>
-
-      <section class="page-view" id="page-mgr-audit">
-        <div class="page-header-bar">
-          <div class="page-header-title"><div class="title-icon">🛡️</div><span>سجل الرقابة الإدارية</span></div>
-          <div class="filters-bar" style="margin:0"><input type="text" class="form-control" id="auditSearch" placeholder="🔍 ابحث بالمنفذ أو التفاصيل..." oninput="renderAudit()"><select class="form-control" id="auditActionFilter" onchange="renderAudit()"><option value="all">كل الإجراءات</option></select><button class="btn-anim btn-excel" onclick="exportAuditCSV()">📊 تصدير CSV</button></div>
-        </div>
-        <div class="card"><div class="table-responsive"><table><thead><tr><th>المنفذ</th><th>الإجراء</th><th>التفاصيل</th><th>الوقت</th></tr></thead><tbody id="mgrAuditBody"></tbody></table></div></div>
-      </section>
-
-      <section class="page-view" id="page-mgr-analytics">
-        <div class="page-header-bar"><div class="page-header-title"><div class="title-icon">📈</div><span>التحليلات والرسوم البيانية</span></div></div>
-        <div class="card mvp-card" id="mvpCard"></div>
-        <div class="grid-half">
-          <div class="card"><h3 style="color:var(--primary);font-size:1rem;margin-bottom:12px">📊 توزيع الإجازات حسب النوع</h3><div class="chart-box"><canvas id="chartLeavesCanvas"></canvas></div></div>
-          <div class="card"><h3 style="color:var(--primary);font-size:1rem;margin-bottom:12px">🏢 الحضور والتأخير حسب القسم</h3><div class="chart-box"><canvas id="chartDeptAttCanvas"></canvas></div></div>
-        </div>
-        <div class="card"><h3 style="color:var(--primary);font-size:1rem;margin-bottom:12px">📈 نشاط البصمات خلال آخر 7 أيام</h3><div class="chart-box"><canvas id="chartTrendCanvas"></canvas></div></div>
-      </section>
-
-      <section class="page-view" id="page-mgr-roster">
-        <div class="page-header-bar"><div class="page-header-title"><div class="title-icon">🗓️</div><span>جدول المناوبات والعطل</span></div><button class="btn-anim" onclick="openModal('shiftOverrideModal')">+ تغيير شفت ليوم محدد</button></div>
-        <div class="card"><h3 style="color:var(--primary);font-size:1rem;margin-bottom:10px">📅 الجدول الأسبوعي الثابت</h3><div class="table-responsive"><table><thead><tr><th>الموظف</th><th>القسم</th><th>الشفت</th><th>أحد</th><th>إثنين</th><th>ثلاثاء</th><th>أربعاء</th><th>خميس</th><th>جمعة</th><th>سبت</th><th class="mgr-only-el">تعديل</th></tr></thead><tbody id="mgrRosterBody"></tbody></table></div></div>
-        <div class="card"><h3 style="color:var(--violet);font-size:1rem;margin-bottom:10px">🔁 المناوبات المتغيرة (تعديل مؤقت ليوم محدد)</h3><div class="table-responsive"><table><thead><tr><th>الموظف</th><th>القسم</th><th>التاريخ</th><th>الشفت المؤقت</th><th>السبب</th><th>بواسطة</th><th>حذف</th></tr></thead><tbody id="shiftOverridesBody"></tbody></table></div></div>
-      </section>
-
+      <section class="page-view" id="page-mgr-audit"><div class="page-header-bar"><div class="page-header-title"><div class="title-icon">🛡️</div><span>سجل الرقابة الإدارية</span></div><div class="filters-bar" style="margin:0"><input type="text" class="form-control" id="auditSearch" placeholder="🔍 ابحث بالمنفذ أو التفاصيل..." oninput="renderAudit()"><select class="form-control" id="auditActionFilter" onchange="renderAudit()"><option value="all">كل الإجراءات</option></select><button class="btn-anim btn-excel" onclick="exportAuditCSV()">📊 تصدير CSV</button></div></div><div class="card"><div class="table-responsive"><table><thead><tr><th>المنفذ</th><th>الإجراء</th><th>التفاصيل</th><th>الوقت</th></tr></thead><tbody id="mgrAuditBody"></tbody></table></div></div></section>
+      <section class="page-view" id="page-mgr-analytics"><div class="page-header-bar"><div class="page-header-title"><div class="title-icon">📈</div><span>التحليلات والرسوم البيانية</span></div></div><div class="card mvp-card" id="mvpCard"></div><div class="grid-half"><div class="card"><h3 style="color:var(--primary);font-size:1rem;margin-bottom:12px">📊 توزيع الإجازات حسب النوع</h3><div class="chart-box"><canvas id="chartLeavesCanvas"></canvas></div></div><div class="card"><h3 style="color:var(--primary);font-size:1rem;margin-bottom:12px">🏢 الحضور والتأخير حسب القسم</h3><div class="chart-box"><canvas id="chartDeptAttCanvas"></canvas></div></div></div><div class="card"><h3 style="color:var(--primary);font-size:1rem;margin-bottom:12px">📈 نشاط البصمات خلال آخر 7 أيام</h3><div class="chart-box"><canvas id="chartTrendCanvas"></canvas></div></div></section>
+      <section class="page-view" id="page-mgr-roster"><div class="page-header-bar"><div class="page-header-title"><div class="title-icon">🗓️</div><span>جدول المناوبات والعطل</span></div><button class="btn-anim" onclick="openModal('shiftOverrideModal')">+ تغيير شفت ليوم محدد</button></div><div class="card"><h3 style="color:var(--primary);font-size:1rem;margin-bottom:10px">📅 الجدول الأسبوعي الثابت</h3><div class="table-responsive"><table><thead><tr><th>الموظف</th><th>القسم</th><th>الشفت</th><th>أحد</th><th>إثنين</th><th>ثلاثاء</th><th>أربعاء</th><th>خميس</th><th>جمعة</th><th>سبت</th><th class="mgr-only-el">تعديل</th></tr></thead><tbody id="mgrRosterBody"></tbody></table></div></div><div class="card"><h3 style="color:var(--violet);font-size:1rem;margin-bottom:10px">🔁 المناوبات المتغيرة (تعديل مؤقت ليوم محدد)</h3><div class="table-responsive"><table><thead><tr><th>الموظف</th><th>القسم</th><th>التاريخ</th><th>الشفت المؤقت</th><th>السبب</th><th>بواسطة</th><th>حذف</th></tr></thead><tbody id="shiftOverridesBody"></tbody></table></div></div></section>
       <section class="page-view" id="page-mgr-hr-requests"><div class="page-header-bar"><div class="page-header-title"><div class="title-icon">✉️</div><span>الطلبات والمقترحات</span></div></div><div class="card"><div class="table-responsive"><table><thead><tr><th>المرسل</th><th>النوع</th><th>التفاصيل</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="mgrHrReqBody"></tbody></table></div></div></section>
       <section class="page-view" id="page-announcements"><div class="page-header-bar"><div class="page-header-title"><div class="title-icon">📢</div><span>التعميمات الرسمية</span></div><button class="btn-anim" id="btnNewAnnounce" style="display:none" onclick="openModal('announceModal')">+ نشر تعميم</button></div><div id="announcementsList"></div></section>
       <section class="page-view" id="page-mgr-attendance"><div class="page-header-bar"><div class="page-header-title"><div class="title-icon">👆</div><span>بصمات الموظفين</span></div><div class="filters-bar" style="margin:0"><input type="text" class="form-control" id="mgrAttSearch" placeholder="🔍 ابحث..." oninput="renderAll()"><input type="month" class="form-control" id="mgrAttMonthFilter" onchange="renderAll()"><button class="btn-outline" onclick="document.getElementById('mgrAttMonthFilter').value='';document.getElementById('mgrAttSearch').value='';renderAll()">الكل</button></div></div><div class="card"><div class="table-responsive"><table><thead><tr><th>الموظف</th><th>القسم</th><th>التاريخ</th><th>الدخول</th><th>الخروج</th><th>تأخير</th><th>مبكر</th><th>الموقع</th></tr></thead><tbody id="mgrAttBody"></tbody></table></div></div></section>
@@ -405,24 +457,19 @@
       <section class="page-view" id="page-mgr-online"><div class="page-header-bar"><div class="page-header-title"><div class="title-icon">🌐</div><span>الدوام الأونلاين</span></div></div><div class="card"><div class="table-responsive"><table><thead><tr><th>الموظف</th><th>من</th><th>إلى</th><th>السبب</th><th>الحالة</th><th>الإجراء</th></tr></thead><tbody id="mgrOnlineBody"></tbody></table></div></div></section>
       <section class="page-view" id="page-mgr-overtime"><div class="page-header-bar"><div class="page-header-title"><div class="title-icon">⏱️</div><span>الساعات الإضافية</span></div></div><div class="card"><div class="table-responsive"><table><thead><tr><th>الموظف</th><th>التاريخ</th><th>الساعات</th><th>السبب</th><th>الحالة</th><th>الإجراء</th></tr></thead><tbody id="mgrOvertimeBody"></tbody></table></div></div></section>
       <section class="page-view" id="page-mgr-employees"><div class="page-header-bar"><div class="page-header-title"><div class="title-icon">👥</div><span>الموظفون</span></div><div class="filters-bar" style="margin:0"><input type="text" class="form-control" id="mgrEmpSearch" placeholder="🔍 بحث..." oninput="renderUsersTable()"><button class="btn-anim" onclick="openModal('addEmployeeModal')">+ إضافة موظف</button></div></div><div class="card"><div class="table-responsive"><table><thead><tr><th>الاسم</th><th>البريد</th><th>القسم</th><th>الشفت والراتب والأرصدة</th><th>الصلاحية</th><th>الإجراءات</th></tr></thead><tbody id="mgrUsersBody"></tbody></table></div></div></section>
-
-      <section class="page-view" id="page-notifications">
-        <div class="page-header-bar">
-          <div class="page-header-title"><div class="title-icon">🔔</div><span>الإشعارات والتنبيهات الفورية</span></div>
-          <div class="filters-bar" style="margin:0"><button class="btn-anim" id="enableNotifBtn" onclick="enableBrowserNotifications()">🔔 تفعيل إشعارات الجهاز</button><button class="btn-outline" onclick="markAllNotificationsRead()">تحديد الكل كمقروء ✓</button></div>
-        </div>
-        <div id="notificationsList"></div>
-      </section>
+      <section class="page-view" id="page-notifications"><div class="page-header-bar"><div class="page-header-title"><div class="title-icon">🔔</div><span>الإشعارات والتنبيهات الفورية</span></div><div class="filters-bar" style="margin:0"><button class="btn-anim" id="enableNotifBtn" onclick="enableBrowserNotifications()">🔔 تفعيل إشعارات الجهاز</button><button class="btn-outline" onclick="markAllNotificationsRead()">تحديد الكل كمقروء ✓</button></div></div><div id="notificationsList"></div></section>
     </main>
   </div>
-  <div class="modal-overlay" id="orgNodeModal"><div class="modal-box"><div class="modal-header"><h3 style="color:var(--primary)" id="orgModalTitle">🌳 إضافة / تعديل بطاقة بالهيكل</h3><button class="icon-btn del" onclick="closeModal('orgNodeModal')">✕</button></div><form onsubmit="saveOrgNode(event)"><input type="hidden" id="orgNodeId"><div class="grid-2"><div class="form-group"><label>الاسم الكامل</label><input type="text" class="form-control" id="orgNodeName" required placeholder="مثال: أحمد علي"></div><div class="form-group"><label>المسمى الوظيفي</label><input type="text" class="form-control" id="orgNodeTitle" required placeholder="مثال: مدير قسم الدعم الفني"></div></div><div class="grid-2"><div class="form-group"><label>المستوى في المخطط</label><select class="form-control" id="orgNodeRole"><option value="gm">👑 مدير عام</option><option value="dept_mgr">🏢 مدير قسم</option><option value="leader">🧭 ليدر</option><option value="employee" selected>👤 موظف</option></select></div><div class="form-group"><label>القسم</label><input type="text" class="form-control" id="orgNodeDept" list="deptSuggestions" required placeholder="FTTH / NOC / الإدارة"></div></div><div class="grid-2"><div class="form-group"><label>الشفت</label><select class="form-control" id="orgNodeShift"><option value="صباحي">صباحي ☀️</option><option value="مسائي">مسائي 🌙</option><option value="مرن / إداري">مرن / إداري</option></select></div><div class="form-group"><label>يتبع لـ (المسؤول المباشر)</label><select class="form-control" id="orgNodeParent"><option value="">تلقائي حسب المستوى والقسم</option></select></div></div><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px"><button type="button" class="btn-outline" onclick="closeModal('orgNodeModal')">إلغاء</button><button type="submit" class="btn-anim">حفظ البطاقة ✓</button></div></form></div></div>
+<!-- MODALS -->
+  <div class="modal-overlay" id="orgNodeModal"><div class="modal-box"><div class="modal-header"><h3 style="color:var(--primary)" id="orgModalTitle">🌳 إضافة موظف / منصب جديد</h3><button class="icon-btn del" onclick="closeModal('orgNodeModal')">✕</button></div><form onsubmit="saveOrgNode(event)"><input type="hidden" id="orgFId"><div class="grid-2"><div class="form-group"><label>الاسم الكامل</label><input type="text" class="form-control" id="orgFName" required placeholder="مثال: علي حسين"></div><div class="form-group"><label>المسمى الوظيفي</label><input type="text" class="form-control" id="orgFTitle" required placeholder="مثال: مدير قسم FTTH"></div></div><div class="grid-2"><div class="form-group"><label>الدرجة الوظيفية</label><select class="form-control" id="orgFRole" onchange="refreshOrgParentDropdown()"><option value="gm">👑 مدير عام</option><option value="dept_mgr">🏢 مدير قسم</option><option value="leader">🧭 ليدر</option><option value="employee" selected>👤 موظف</option></select></div><div class="form-group"><label>الدوام (الشفت)</label><select class="form-control" id="orgFShift" onchange="refreshOrgParentDropdown()"><option value="صباحي">☀️ صباحي</option><option value="مسائي">🌙 مسائي</option></select></div></div><div class="grid-2"><div class="form-group"><label>القسم</label><input type="text" class="form-control" id="orgFDept" list="deptSuggestions" required placeholder="اختر أو اكتب قسماً"></div><div class="form-group"><label>المسؤول المباشر (يتبع لـ)</label><select class="form-control" id="orgFParent"><option value="">بدون (قمة الهرم)</option></select></div></div><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px"><button type="button" class="btn-outline" onclick="closeModal('orgNodeModal')">إلغاء</button><button type="submit" class="btn-anim">حفظ في المخطط ✓</button></div></form></div></div>
+  <div class="modal-overlay" id="orgDelModal"><div class="modal-box" style="max-width:410px;text-align:center"><div style="font-size:2.4rem;margin-bottom:8px">🗑️</div><h3 style="color:var(--coral);margin-bottom:8px">تأكيد حذف البطاقة</h3><p id="orgDelText" style="font-size:.88rem;color:var(--text-muted);margin-bottom:16px;line-height:1.6"></p><div style="display:flex;justify-content:center;gap:10px"><button type="button" class="btn-outline" onclick="closeModal('orgDelModal')">إلغاء</button><button type="button" class="btn-anim btn-reject" style="padding:10px 20px" onclick="confirmOrgDelete()">نعم، احذف</button></div></div></div>
   <div class="modal-overlay" id="handoverModal"><div class="modal-box"><div class="modal-header"><h3 style="color:var(--primary)">🔄 تسليم شفت جديد</h3><button class="icon-btn del" onclick="closeModal('handoverModal')">✕</button></div><form onsubmit="submitHandover(event)"><div class="grid-2"><div class="form-group"><label>من شفت</label><select class="form-control" id="hoFromShift"><option value="صباحي">صباحي ☀️</option><option value="مسائي">مسائي 🌙</option></select></div><div class="form-group"><label>إلى شفت</label><select class="form-control" id="hoToShift"><option value="مسائي">مسائي 🌙</option><option value="صباحي">صباحي ☀️</option></select></div></div><div class="form-group"><label>الأولوية</label><select class="form-control" id="hoPrio"><option value="عادي">عادي</option><option value="متوسط">متوسط</option><option value="عاجل 🔥">عاجل 🔥</option></select></div><div class="form-group"><label>ملخص حالة الشفت</label><textarea class="form-control" id="hoSummary" rows="3" required placeholder="ملخص التذاكر والأعمال المنجزة..."></textarea></div><div class="form-group"><label>الأعطال المعلقة / الملاحظات الهامة</label><textarea class="form-control" id="hoPendingFaults" rows="2" placeholder="أرقام الكابينات أو التذاكر المفتوحة إن وجدت..."></textarea></div><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px"><button type="button" class="btn-outline" onclick="closeModal('handoverModal')">إلغاء</button><button type="submit" class="btn-anim">إرسال تسليم الشفت ✓</button></div></form></div></div>
   <div class="modal-overlay" id="shiftOverrideModal"><div class="modal-box"><div class="modal-header"><h3 style="color:var(--violet)">🔁 تغيير شفت موظف ليوم محدد</h3><button class="icon-btn del" onclick="closeModal('shiftOverrideModal')">✕</button></div><form onsubmit="submitShiftOverride(event)"><div class="form-group"><label>الموظف</label><select class="form-control" id="ovEmp" required></select></div><div class="grid-2"><div class="form-group"><label>التاريخ</label><input type="date" class="form-control" id="ovDate" required></div><div class="form-group"><label>الشفت المؤقت</label><select class="form-control" id="ovShift"><option value="صباحي">صباحي ☀️</option><option value="مسائي">مسائي 🌙</option><option value="عطلة">عطلة استثنائية ⚪</option></select></div></div><div class="form-group"><label>السبب / الملاحظة</label><input type="text" class="form-control" id="ovNote" placeholder="مثال: تغطية زميل أو مناوبة" required></div><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px"><button type="button" class="btn-outline" onclick="closeModal('shiftOverrideModal')">إلغاء</button><button type="submit" class="btn-anim">حفظ المناوبة ✓</button></div></form></div></div>
   <div class="modal-overlay" id="iosInstallModal"><div class="modal-box" style="max-width:420px;text-align:center"><div class="modal-header"><h3 style="color:var(--primary)">📲 تثبيت التطبيق على iPhone</h3><button class="icon-btn del" onclick="closeModal('iosInstallModal')">✕</button></div><div style="text-align:right;line-height:1.9;font-size:.9rem"><p>1. تأكد من فتح الموقع عبر متصفح <strong>Safari</strong>.</p><p>2. اضغط زر <strong>المشاركة (Share ⬆️)</strong> أسفل الشاشة.</p><p>3. اختر <strong>إضافة إلى الشاشة الرئيسية (Add to Home Screen)</strong>.</p><p>4. اضغط <strong>إضافة (Add)</strong> وسيظهر التطبيق فوراً بشاشة كاملة!</p></div><button class="btn-anim" style="width:100%;margin-top:14px" onclick="closeModal('iosInstallModal')">فهمت ✓</button></div></div>
   <div class="modal-overlay" id="payslipModal"><div class="modal-box"><div class="modal-header no-print"><h3 style="color:var(--primary)">🖨️ كشف الراتب الشهري</h3><button class="icon-btn del" onclick="closeModal('payslipModal')">✕</button></div><div id="payslipPrintContent"></div><div class="no-print" style="display:flex;justify-content:flex-end;gap:10px;margin-top:16px"><button class="btn-outline" onclick="closeModal('payslipModal')">إغلاق</button><button class="btn-anim" onclick="window.print()">🖨️ طباعة / PDF</button></div></div></div>
   <div class="modal-overlay" id="workPolicyModal"><div class="modal-box"><div class="modal-header"><h3 style="color:var(--primary)">⚙️ سياسة الدوام (التجديد يوم 25)</h3><button class="icon-btn del" onclick="closeModal('workPolicyModal')">✕</button></div><form onsubmit="saveWorkPolicy(event)"><div class="grid-2"><div class="form-group"><label>☀️ الصباحي من</label><input type="time" class="form-control" id="polMornStart" value="08:30" required></div><div class="form-group"><label>☀️ الصباحي إلى</label><input type="time" class="form-control" id="polMornEnd" value="16:00" required></div></div><div class="grid-2"><div class="form-group"><label>🌙 المسائي من</label><input type="time" class="form-control" id="polEveStart" value="15:00" required></div><div class="form-group"><label>🌙 المسائي إلى</label><input type="time" class="form-control" id="polEveEnd" value="22:30" required></div></div><div class="grid-2"><div class="form-group"><label>📅 إجازات الدورة (ثابت 2)</label><input type="number" min="0" class="form-control" id="polLeaves" value="2" required></div><div class="form-group"><label>⏰ زمنيات الدورة (ثابت 6)</label><input type="number" min="0" class="form-control" id="polHours" value="6" required></div></div><div class="form-group"><label>⏱️ دقائق السماح (تأخير + خروج مبكر)</label><input type="number" min="0" class="form-control" id="polMins" value="100" required></div><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px"><button type="button" class="btn-outline" onclick="closeModal('workPolicyModal')">إلغاء</button><button type="submit" class="btn-anim">حفظ السياسة ✓</button></div></form></div></div>
-  <div class="modal-overlay" id="addEmployeeModal"><div class="modal-box"><div class="modal-header"><h3 style="color:var(--primary)">إضافة موظف جديد</h3><button class="icon-btn del" onclick="closeModal('addEmployeeModal')">✕</button></div><form onsubmit="addNewEmployee(event)"><div class="grid-2"><div class="form-group"><label>الاسم</label><input type="text" class="form-control" id="newEmpName" required></div><div class="form-group"><label>البريد</label><input type="email" class="form-control" id="newEmpEmail" required></div></div><div class="grid-2"><div class="form-group"><label>القسم</label><input type="text" class="form-control" id="newEmpDept" required value="Technical Support FTTH"></div><div class="form-group"><label>الراتب الأساسي</label><input type="number" min="0" class="form-control" id="newEmpSalary" value="600000" required></div></div><div class="grid-2"><div class="form-group"><label>الشفت</label><select class="form-control" id="newEmpShiftType"><option value="صباحي">صباحي</option><option value="مسائي">مسائي</option></select></div><div class="form-group"><label>العطلة الأسبوعية</label><select class="form-control" id="newEmpOffDay"><option value="5">الجمعة</option><option value="6">السبت</option><option value="0">الأحد</option><option value="1">الإثنين</option><option value="2">الثلاثاء</option><option value="3">الأربعاء</option><option value="4">الخميس</option></select></div></div><div class="form-group"><label>الصلاحية</label><select class="form-control" id="newEmpRole"><option value="employee">موظف</option><option value="supervisor">مشرف قسم 🧭</option><option value="manager">مدير 🛡️</option></select></div><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px"><button type="button" class="btn-outline" onclick="closeModal('addEmployeeModal')">إلغاء</button><button type="submit" id="addEmpSubmitBtn" class="btn-anim">إضافة وإرسال الدعوة ✉️</button></div></form></div></div>
-  <div class="modal-overlay" id="editEmployeeModal"><div class="modal-box"><div class="modal-header"><h3 style="color:var(--primary)">✏️ تعديل الموظف</h3><button class="icon-btn del" onclick="closeModal('editEmployeeModal')">✕</button></div><form onsubmit="saveEditEmployee(event)"><input type="hidden" id="editEmpUid"><div class="grid-2"><div class="form-group"><label>الاسم</label><input type="text" class="form-control" id="editEmpName" required></div><div class="form-group"><label>القسم</label><input type="text" class="form-control" id="editEmpDept" required></div></div><div class="grid-2"><div class="form-group"><label>الراتب الأساسي</label><input type="number" min="0" class="form-control" id="editEmpSalary" required></div><div class="form-group"><label>الشفت</label><select class="form-control" id="editEmpShiftType"><option value="صباحي">صباحي</option><option value="مسائي">مسائي</option></select></div></div><div class="grid-2"><div class="form-group"><label>العطلة الأسبوعية</label><select class="form-control" id="editEmpOffDay"><option value="5">الجمعة</option><option value="6">السبت</option><option value="0">الأحد</option><option value="1">الإثنين</option><option value="2">الثلاثاء</option><option value="3">الأربعاء</option><option value="4">الخميس</option></select></div><div class="form-group"><label>الصلاحية</label><select class="form-control" id="editEmpRole"><option value="employee">موظف</option><option value="supervisor">مشرف قسم 🧭</option><option value="manager">مدير 🛡️</option></select></div></div><div class="grid-2"><div class="form-group"><label>رصيد الإجازات</label><input type="number" step="0.5" min="0" class="form-control" id="editEmpLeaveBal" required></div><div class="form-group"><label>الزمنيات (ساعة)</label><input type="number" step="0.5" min="0" class="form-control" id="editEmpTimeBal" required></div></div><div class="form-group"><label>الساعات التعويضية</label><input type="number" step="0.5" min="0" class="form-control" id="editEmpCompHours" required></div><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px"><button type="button" class="btn-outline" onclick="closeModal('editEmployeeModal')">إلغاء</button><button type="submit" class="btn-anim">حفظ ✓</button></div></form></div></div>
+  <div class="modal-overlay" id="addEmployeeModal"><div class="modal-box"><div class="modal-header"><h3 style="color:var(--primary)">إضافة موظف جديد</h3><button class="icon-btn del" onclick="closeModal('addEmployeeModal')">✕</button></div><form onsubmit="addNewEmployee(event)"><div class="grid-2"><div class="form-group"><label>الاسم</label><input type="text" class="form-control" id="newEmpName" required></div><div class="form-group"><label>البريد</label><input type="email" class="form-control" id="newEmpEmail" required></div></div><div class="grid-2"><div class="form-group"><label>القسم</label><input type="text" class="form-control" id="newEmpDept" list="deptSuggestions" required value="الدعم الفني FTTH"></div><div class="form-group"><label>الراتب الأساسي</label><input type="number" min="0" class="form-control" id="newEmpSalary" value="600000" required></div></div><div class="grid-2"><div class="form-group"><label>الشفت</label><select class="form-control" id="newEmpShiftType"><option value="صباحي">صباحي</option><option value="مسائي">مسائي</option></select></div><div class="form-group"><label>العطلة الأسبوعية</label><select class="form-control" id="newEmpOffDay"><option value="5">الجمعة</option><option value="6">السبت</option><option value="0">الأحد</option><option value="1">الإثنين</option><option value="2">الثلاثاء</option><option value="3">الأربعاء</option><option value="4">الخميس</option></select></div></div><div class="form-group"><label>الصلاحية</label><select class="form-control" id="newEmpRole"><option value="employee">موظف</option><option value="supervisor">مشرف قسم 🧭</option><option value="manager">مدير 🛡️</option></select></div><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px"><button type="button" class="btn-outline" onclick="closeModal('addEmployeeModal')">إلغاء</button><button type="submit" id="addEmpSubmitBtn" class="btn-anim">إضافة وإرسال الدعوة ✉️</button></div></form></div></div>
+  <div class="modal-overlay" id="editEmployeeModal"><div class="modal-box"><div class="modal-header"><h3 style="color:var(--primary)">✏️ تعديل الموظف</h3><button class="icon-btn del" onclick="closeModal('editEmployeeModal')">✕</button></div><form onsubmit="saveEditEmployee(event)"><input type="hidden" id="editEmpUid"><div class="grid-2"><div class="form-group"><label>الاسم</label><input type="text" class="form-control" id="editEmpName" required></div><div class="form-group"><label>القسم</label><input type="text" class="form-control" id="editEmpDept" list="deptSuggestions" required></div></div><div class="grid-2"><div class="form-group"><label>الراتب الأساسي</label><input type="number" min="0" class="form-control" id="editEmpSalary" required></div><div class="form-group"><label>الشفت</label><select class="form-control" id="editEmpShiftType"><option value="صباحي">صباحي</option><option value="مسائي">مسائي</option></select></div></div><div class="grid-2"><div class="form-group"><label>العطلة الأسبوعية</label><select class="form-control" id="editEmpOffDay"><option value="5">الجمعة</option><option value="6">السبت</option><option value="0">الأحد</option><option value="1">الإثنين</option><option value="2">الثلاثاء</option><option value="3">الأربعاء</option><option value="4">الخميس</option></select></div><div class="form-group"><label>الصلاحية</label><select class="form-control" id="editEmpRole"><option value="employee">موظف</option><option value="supervisor">مشرف قسم 🧭</option><option value="manager">مدير 🛡️</option></select></div></div><div class="grid-2"><div class="form-group"><label>رصيد الإجازات</label><input type="number" step="0.5" min="0" class="form-control" id="editEmpLeaveBal" required></div><div class="form-group"><label>الزمنيات (ساعة)</label><input type="number" step="0.5" min="0" class="form-control" id="editEmpTimeBal" required></div></div><div class="form-group"><label>الساعات التعويضية</label><input type="number" step="0.5" min="0" class="form-control" id="editEmpCompHours" required></div><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px"><button type="button" class="btn-outline" onclick="closeModal('editEmployeeModal')">إلغاء</button><button type="submit" class="btn-anim">حفظ ✓</button></div></form></div></div>
   <div class="modal-overlay" id="loanModal"><div class="modal-box"><div class="modal-header"><h3 style="color:var(--primary)">💳 طلب سلفة</h3><button class="icon-btn del" onclick="closeModal('loanModal')">✕</button></div><form onsubmit="submitLoan(event)"><div class="form-group"><label>المبلغ</label><input type="number" min="1000" class="form-control" id="newLoanAmt" required value="100000"></div><div class="form-group"><label>السبب</label><input type="text" class="form-control" id="newLoanReason" required></div><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px"><button type="button" class="btn-outline" onclick="closeModal('loanModal')">إلغاء</button><button type="submit" class="btn-anim">إرسال ✓</button></div></form></div></div>
   <div class="modal-overlay" id="assetModal"><div class="modal-box"><div class="modal-header"><h3 style="color:var(--primary)">🛠️ تسليم عُهدة</h3><button class="icon-btn del" onclick="closeModal('assetModal')">✕</button></div><form onsubmit="submitAsset(event)"><div class="form-group"><label>الموظف</label><select class="form-control" id="assetEmp" required></select></div><div class="form-group"><label>الجهاز</label><input type="text" class="form-control" id="assetName" required></div><div class="form-group"><label>السيريال / ملاحظة</label><input type="text" class="form-control" id="assetNote" required></div><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px"><button type="button" class="btn-outline" onclick="closeModal('assetModal')">إلغاء</button><button type="submit" class="btn-anim">حفظ ✓</button></div></form></div></div>
   <div class="modal-overlay" id="taskModal"><div class="modal-box"><div class="modal-header"><h3 style="color:var(--primary)">📋 إسناد مهمة</h3><button class="icon-btn del" onclick="closeModal('taskModal')">✕</button></div><form onsubmit="submitTask(event)"><div class="form-group"><label>الموظف</label><select class="form-control" id="taskEmp" required></select></div><div class="form-group"><label>العنوان</label><input type="text" class="form-control" id="taskTitle" required></div><div class="form-group"><label>التفاصيل</label><textarea class="form-control" id="taskDesc" rows="2" required></textarea></div><div class="grid-2"><div class="form-group"><label>الأولوية</label><select class="form-control" id="taskPrio"><option>عادي</option><option>عاجل 🔥</option></select></div><div class="form-group"><label>الموعد</label><input type="date" class="form-control" id="taskDue" required value="2026-12-18"></div></div><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px"><button type="button" class="btn-outline" onclick="closeModal('taskModal')">إلغاء</button><button type="submit" class="btn-anim">إرسال ✓</button></div></form></div></div>
@@ -446,9 +493,7 @@
     const secondaryApp = initializeApp(firebaseConfig, "Secondary"), secondaryAuth = getAuth(secondaryApp);
 
     const persistenceReady = setPersistence(auth, browserLocalPersistence).catch(() => {});
-    if (window.location.protocol === 'file:') {
-      setTimeout(() => showAuthAlert('warn', '⚠️ أنت تفتح الملف محلياً (<code>file://</code>). افتح الموقع عبر <code>https://</code> أو <code>localhost</code>.'), 200);
-    }
+    if (window.location.protocol === 'file:') setTimeout(() => showAuthAlert('warn', '⚠️ أنت تفتح الملف محلياً (<code>file://</code>). افتح الموقع عبر <code>https://</code> أو <code>localhost</code>.'), 200);
 
     let deferredInstallPrompt = null;
     const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
@@ -457,8 +502,7 @@
     window.addEventListener('appinstalled', () => { deferredInstallPrompt = null; document.getElementById('pwaBanner')?.classList.remove('show'); showToast('تم تثبيت تطبيق Madar net بنجاح ✓'); });
     window.triggerPwaInstall = async () => {
       if (deferredInstallPrompt) { deferredInstallPrompt.prompt(); const { outcome } = await deferredInstallPrompt.userChoice; if (outcome === 'accepted') document.getElementById('pwaBanner')?.classList.remove('show'); deferredInstallPrompt = null; }
-      else if (isIOS()) openModal('iosInstallModal');
-      else showToast('افتح قائمة المتصفح واختر: تثبيت التطبيق / Add to Home Screen');
+      else if (isIOS()) openModal('iosInstallModal'); else showToast('افتح قائمة المتصفح واختر: تثبيت التطبيق / Add to Home Screen');
     };
     window.dismissPwaBanner = () => { localStorage.setItem('pwa_banner_dismissed', '1'); document.getElementById('pwaBanner')?.classList.remove('show'); };
     const maybeShowPwaBanner = () => { if (!isStandalone() && localStorage.getItem('pwa_banner_dismissed') !== '1' && (deferredInstallPrompt || isIOS())) document.getElementById('pwaBanner')?.classList.add('show'); };
@@ -467,7 +511,6 @@
     let fcmListening = false, notifPrimed = false, alertedNotifIds = new Set();
     const getReadNotifIds = () => { try { return new Set(JSON.parse(localStorage.getItem('madar_read_notifs') || '[]')); } catch { return new Set(); } };
     const saveReadNotifIds = (set) => localStorage.setItem('madar_read_notifs', JSON.stringify([...set].slice(-200)));
-
     window.updateNotifButtonUI = () => {
       const btn = document.getElementById('enableNotifBtn'); if (!btn) return;
       if (!('Notification' in window)) { btn.textContent = 'الإشعارات غير مدعومة'; btn.disabled = true; return; }
@@ -476,47 +519,32 @@
       else { btn.textContent = '🔔 تفعيل إشعارات الجهاز'; btn.classList.remove('btn-approve'); }
     };
     const waitForSwActive = (reg) => new Promise((resolve) => {
-      if (reg.active) return resolve(reg);
-      const sw = reg.installing || reg.waiting; if (!sw) return resolve(reg);
+      if (reg.active) return resolve(reg); const sw = reg.installing || reg.waiting; if (!sw) return resolve(reg);
       sw.addEventListener('statechange', () => { if (sw.state === 'activated') resolve(reg); });
     });
     async function registerFcmToken(showMsg = false) {
-      if (!('Notification' in window) || !('serviceWorker' in navigator)) return;
-      if (window.location.protocol === 'file:' || Notification.permission !== 'granted') return;
+      if (!('Notification' in window) || !('serviceWorker' in navigator) || window.location.protocol === 'file:' || Notification.permission !== 'granted') return;
       try {
         const swReg = await navigator.serviceWorker.register('./firebase-messaging-sw.js', { scope: './firebase-cloud-messaging-push-scope' });
         await waitForSwActive(swReg);
-        const messaging = getMessaging(app);
-        const token = await getToken(messaging, { vapidKey: VAPID_KEY, serviceWorkerRegistration: swReg });
-        if (token && currentUser?.uid) {
-          await updateDoc(doc(db, "users", currentUser.uid), { fcmTokens: arrayUnion(token) });
-          console.log('FCM Token:', token);
-          if (showMsg) showToast('تم تفعيل إشعارات Firebase وحفظ الجهاز بنجاح ✓');
-        } else if (showMsg) showToast('تم منح الإذن، لكن تعذر استخراج Token الجهاز');
-        if (!fcmListening) {
-          fcmListening = true;
-          onMessage(messaging, (payload) => showToast(`🔔 ${payload.notification?.title || 'Madar net'}: ${payload.notification?.body || ''}`));
-        }
-      } catch (err) {
-        console.error('FCM Error:', err);
-        if (showMsg) showToast(`تعذر تفعيل FCM (${err.code || 'error'})`);
-      }
+        const messaging = getMessaging(app), token = await getToken(messaging, { vapidKey: VAPID_KEY, serviceWorkerRegistration: swReg });
+        if (token && currentUser?.uid) { await updateDoc(doc(db, "users", currentUser.uid), { fcmTokens: arrayUnion(token) }); if (showMsg) showToast('تم تفعيل إشعارات Firebase بنجاح ✓'); }
+        else if (showMsg) showToast('تم منح الإذن، تعذر استخراج Token');
+        if (!fcmListening) { fcmListening = true; onMessage(messaging, (payload) => showToast(`🔔 ${payload.notification?.title || 'Madar net'}: ${payload.notification?.body || ''}`)); }
+      } catch (err) { console.error('FCM:', err); if (showMsg) showToast(`تعذر تفعيل FCM (${err.code || 'error'})`); }
     }
     window.enableBrowserNotifications = async () => {
-      if (!('Notification' in window) || !('serviceWorker' in navigator)) return showToast('هذا المتصفح لا يدعم إشعارات Firebase');
-      const perm = await Notification.requestPermission(); updateNotifButtonUI();
-      if (perm !== 'granted') return showToast('لم يتم منح إذن الإشعارات');
-      await registerFcmToken(true);
-      try { new Notification('Madar net HR', { body: 'ستصلك الإشعارات الفورية على هذا الجهاز ✓', icon: 'logo.png' }); } catch {}
+      if (!('Notification' in window) || !('serviceWorker' in navigator)) return showToast('المتصفح لا يدعم إشعارات Firebase');
+      const perm = await Notification.requestPermission(); updateNotifButtonUI(); if (perm !== 'granted') return showToast('لم يتم منح إذن الإشعارات');
+      await registerFcmToken(true); try { new Notification('Madar net HR', { body: 'ستصلك الإشعارات الفورية على هذا الجهاز ✓', icon: 'logo.png' }); } catch {}
     };
     function pushDeviceNotification(n) {
-      if (!notifPrimed || alertedNotifIds.has(n.id)) return;
-      alertedNotifIds.add(n.id);
+      if (!notifPrimed || alertedNotifIds.has(n.id)) return; alertedNotifIds.add(n.id);
       if ('Notification' in window && Notification.permission === 'granted') { try { new Notification(n.title || 'Madar net', { body: n.msg || '', icon: 'logo.png' }); } catch {} }
       showToast(`🔔 ${n.title}: ${n.msg}`);
     }
     window.openNotificationsPage = () => { navigateTo('notifications'); markAllNotificationsRead(true); };
-    window.markAllNotificationsRead = (silent = false) => { const read = getReadNotifIds(); getVisibleNotifications().forEach(n => read.add(n.id)); saveReadNotifIds(read); renderNotifications(); if (!silent) showToast('تم تحديد جميع الإشعارات كمقروءة ✓'); };
+    window.markAllNotificationsRead = (silent = false) => { const read = getReadNotifIds(); getVisibleNotifications().forEach(n => read.add(n.id)); saveReadNotifIds(read); renderNotifications(); if (!silent) showToast('تم تحديد الكل كمقروء ✓'); };
     const getVisibleNotifications = () => notificationsData.filter(n => !n.targetUid || n.targetUid === currentUser?.uid || currentUser?.role === 'manager');
 
     const normEmail = (v) => (v || '').trim().toLowerCase();
@@ -525,22 +553,16 @@
     if (localStorage.getItem('hr_theme') === 'dark') { document.body.classList.add('dark'); document.getElementById('themeToggleBtn').textContent = '☀️'; }
     window.toggleTheme = () => { const d = document.body.classList.toggle('dark'); localStorage.setItem('hr_theme', d ? 'dark' : 'light'); document.getElementById('themeToggleBtn').textContent = d ? '☀️' : '🌙'; if (currentUser && currentUser.role === 'manager') renderAnalytics(); };
 
-    const savedEmail = localStorage.getItem('madar_saved_email');
-    if (savedEmail) document.getElementById('loginEmail').value = savedEmail;
-
+    const savedEmail = localStorage.getItem('madar_saved_email'); if (savedEmail) document.getElementById('loginEmail').value = savedEmail;
     window.hideAuthAlert = () => { const b = document.getElementById('authAlert'); if (b) { b.className = 'auth-alert'; b.innerHTML = ''; } };
     window.showAuthAlert = (type, message, actionsHtml = '') => { const b = document.getElementById('authAlert'); if (b) { b.className = `auth-alert show ${type}`; b.innerHTML = `<div>${message}</div>${actionsHtml ? `<div class="auth-alert-actions">${actionsHtml}</div>` : ''}`; } };
     window.quickGoLogin = (email) => { if (email) document.getElementById('loginEmail').value = normEmail(email); switchAuthTab('login'); document.getElementById('loginPassword').focus(); };
     window.quickGoReset = (email) => { if (email) document.getElementById('resetEmail').value = normEmail(email); switchAuthTab('reset'); };
-    window.quickSendResetNow = async (email) => {
-      const em = normEmail(email); if (!em) return;
-      try { await sendPasswordResetEmail(auth, em); showAuthAlert('ok', `✉️ تم إرسال رابط تعيين كلمة مرور جديدة إلى <strong>${em}</strong>.`); }
-      catch (err) { showAuthAlert('err', `تعذر إرسال رابط الاسترداد (${err.code || 'error'}).`); }
-    };
+    window.quickSendResetNow = async (email) => { const em = normEmail(email); if (!em) return; try { await sendPasswordResetEmail(auth, em); showAuthAlert('ok', `✉️ تم إرسال رابط تعيين كلمة مرور جديدة إلى <strong>${em}</strong>.`); } catch (err) { showAuthAlert('err', `تعذر الإرسال (${err.code || 'error'}).`); } };
     function describeAuthError(err) {
       const c = err?.code || '';
       if (c === 'auth/too-many-requests') return 'تم إيقاف المحاولات مؤقتاً لكثرتها. انتظر دقيقة أو استعد كلمة المرور.';
-      if (c === 'auth/network-request-failed') return 'تعذر الاتصال بخادم المصادقة، تحقق من اتصال الإنترنت.';
+      if (c === 'auth/network-request-failed') return 'تعذر الاتصال بخادم المصادقة، تحقق من الإنترنت.';
       if (c === 'auth/invalid-email') return 'صيغة البريد الإلكتروني غير صحيحة.';
       if (c === 'auth/weak-password') return 'كلمة المرور ضعيفة، يجب أن تكون 6 أحرف على الأقل.';
       if (c === 'auth/operation-not-allowed') return '⚠️ خدمة Email/Password غير مفعّلة في Firebase Console.';
@@ -550,8 +572,7 @@
       return `حدث خطأ غير متوقع (${c || err?.message || 'unknown'}).`;
     }
     window.switchAuthTab = (tab) => {
-      hideAuthAlert();
-      document.getElementById('authTabs').style.display = (tab === 'reset') ? 'none' : 'grid';
+      hideAuthAlert(); document.getElementById('authTabs').style.display = (tab === 'reset') ? 'none' : 'grid';
       document.querySelectorAll('.auth-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
       document.querySelectorAll('.auth-panel').forEach(p => p.classList.toggle('active', p.id === `auth-panel-${tab}`));
       if (tab === 'reset') { document.getElementById('resetSuccessBox').classList.remove('show'); const le = normEmail(document.getElementById('loginEmail').value) || normEmail(document.getElementById('regEmail').value); if (le && !document.getElementById('resetEmail').value) document.getElementById('resetEmail').value = le; }
@@ -564,8 +585,8 @@
       const val = document.getElementById('regPassword').value, box = document.getElementById('passStrengthBox'), bar = document.getElementById('passStrengthBar'), lbl = document.getElementById('passStrengthLabel');
       if (!val) { box.classList.remove('show'); return; } box.classList.add('show');
       let sc = 0; if (val.length >= 6) sc++; if (val.length >= 9) sc++; if (/[0-9]/.test(val)) sc++; if (/[A-Z]/.test(val) || /[^A-Za-z0-9]/.test(val)) sc++;
-      const lv = [{w:'25%',c:'#f43f5e',t:'قوة كلمة المرور: ضعيفة جداً'},{w:'45%',c:'#f59e0b',t:'قوة كلمة المرور: مقبولة'},{w:'75%',c:'#06b6d4',t:'قوة كلمة المرور: جيدة'},{w:'100%',c:'#10b981',t:'قوة كلمة المرور: قوية ✓'}][Math.max(0,sc-1)];
-      bar.style.width = lv.w; bar.style.background = lv.c; lbl.textContent = lv.t; lbl.style.color = lv.c;
+      const lv = [{w:'25%',c:'#f43f5e',t:'ضعيفة جداً'},{w:'45%',c:'#f59e0b',t:'مقبولة'},{w:'75%',c:'#06b6d4',t:'جيدة'},{w:'100%',c:'#10b981',t:'قوية ✓'}][Math.max(0,sc-1)];
+      bar.style.width = lv.w; bar.style.background = lv.c; lbl.textContent = 'قوة كلمة المرور: ' + lv.t; lbl.style.color = lv.c;
     };
 
     function getCycleInfo() {
@@ -585,13 +606,13 @@
 
     let currentUser = null, pendingRemoveUid = null, resettingSelf = false, isAuthBusy = false;
     let workPolicy = { morningStart:'08:30', morningEnd:'16:00', eveningStart:'15:00', eveningEnd:'22:30', monthlyLeaves:2, monthlyHours:6, monthlyMins:100 };
-    let leavesData=[], onlineData=[], overtimeData=[], attendanceData=[], bonusesData=[], warningsData=[], notificationsData=[], announcementsData=[], hrReqData=[], loansData=[], assetsData=[], tasksData=[], auditData=[], usersList=[], handoversData=[], shiftOverridesData=[], orgNodesData=[], orgCollapsed=new Set(), unsubs=[];
+    let leavesData=[], onlineData=[], overtimeData=[], attendanceData=[], bonusesData=[], warningsData=[], notificationsData=[], announcementsData=[], hrReqData=[], loansData=[], assetsData=[], tasksData=[], auditData=[], usersList=[], handoversData=[], shiftOverridesData=[], orgNodesData=[], unsubs=[];
+    let orgCollapsed=new Set(), orgShiftView='all', orgZoom=1, orgSelectedChainId=null, orgPendingDelId=null;
     let chartLeavesInst = null, chartDeptInst = null, chartTrendInst = null;
 
     const isManager = () => currentUser?.role === 'manager';
     const isSupervisor = () => currentUser?.role === 'supervisor';
     const isMgrOrSup = () => isManager() || isSupervisor();
-
     const getShiftOverride = (uid, dateStr) => shiftOverridesData.find(o => o.uid === uid && o.date === dateStr);
     const getShiftRangeByType = (shiftType) => shiftType === 'مسائي' ? { start: workPolicy.eveningStart||'15:00', end: workPolicy.eveningEnd||'22:30' } : { start: workPolicy.morningStart||'08:30', end: workPolicy.morningEnd||'16:00' };
     const getUserShiftTimes = (u, dateStr = new Date().toLocaleDateString('en-CA')) => {
@@ -612,8 +633,8 @@
       try { snap = await getDoc(userRef); } catch (err) { showAuthAlert('err', describeAuthError(err)); await signOut(auth).catch(()=>{}); return false; }
       if (!snap.exists()) {
         const email = normEmail(user.email || fallbackProfile.email);
-        const autoProfile = { name:(fallbackProfile.name||user.displayName||email.split('@')[0]||'موظف Madar net').trim(), email, role:'employee', active:true, dept:(fallbackProfile.dept||'Technical Support FTTH').trim(), baseSalary:600000, shiftType:fallbackProfile.shiftType||'صباحي', offDay:5, leaveBalance:Number(workPolicy.monthlyLeaves??2), timeBalance:Number(workPolicy.monthlyHours??6), compHours:0, lastResetCycle:getCycleInfo().cycleId, createdAt:Date.now() };
-        try { await setDoc(userRef, autoProfile); snap = await getDoc(userRef); } catch (err) { showAuthAlert('err', `${describeAuthError(err)} — لم يتمكن النظام من إنشاء ملفك في Firestore.`); await signOut(auth).catch(()=>{}); return false; }
+        const autoProfile = { name:(fallbackProfile.name||user.displayName||email.split('@')[0]||'موظف Madar net').trim(), email, role:'employee', active:true, dept:(fallbackProfile.dept||'الدعم الفني FTTH').trim(), baseSalary:600000, shiftType:fallbackProfile.shiftType||'صباحي', offDay:5, leaveBalance:Number(workPolicy.monthlyLeaves??2), timeBalance:Number(workPolicy.monthlyHours??6), compHours:0, lastResetCycle:getCycleInfo().cycleId, createdAt:Date.now() };
+        try { await setDoc(userRef, autoProfile); snap = await getDoc(userRef); } catch (err) { showAuthAlert('err', describeAuthError(err)); await signOut(auth).catch(()=>{}); return false; }
       }
       const i = snap.data();
       if (i.active === false) { await signOut(auth).catch(()=>{}); showAuthAlert('err', '⛔ تم إيقاف هذا الحساب من قبل الإدارة.'); return false; }
@@ -627,159 +648,89 @@
     }
 
     window.handleLogin = async (e) => {
-      e.preventDefault(); hideAuthAlert(); if (!navigator.onLine) return showAuthAlert('err', 'لا يوجد اتصال بالإنترنت حالياً.');
+      e.preventDefault(); hideAuthAlert(); if (!navigator.onLine) return showAuthAlert('err', 'لا يوجد اتصال بالإنترنت.');
       const btn = document.getElementById('loginBtn'), email = normEmail(document.getElementById('loginEmail').value), pass = document.getElementById('loginPassword').value;
-      btn.disabled = true; btn.textContent = 'جاري التحقق والدخول...'; isAuthBusy = true;
+      btn.disabled = true; btn.textContent = 'جاري التحقق...'; isAuthBusy = true;
       try {
-        await persistenceReady;
-        if (document.getElementById('rememberEmail').checked) localStorage.setItem('madar_saved_email', email); else localStorage.removeItem('madar_saved_email');
-        const cred = await signInWithEmailAndPassword(auth, email, pass);
-        const ok = await loadUserAndEnterApp(cred.user); if (ok) showToast(`أهلاً بك يا ${currentUser.name} ✓`);
-      } catch (err) {
-        showAuthAlert('err', describeAuthError(err), `<button type="button" class="auth-mini-btn" onclick="quickGoReset('${email}')">نسيت كلمة المرور؟</button><button type="button" class="auth-mini-btn alt" onclick="switchAuthTab('register')">إنشاء حساب جديد</button>`);
-      } finally { isAuthBusy = false; btn.disabled = false; btn.textContent = 'دخول إلى النظام ←'; }
+        await persistenceReady; if (document.getElementById('rememberEmail').checked) localStorage.setItem('madar_saved_email', email); else localStorage.removeItem('madar_saved_email');
+        const cred = await signInWithEmailAndPassword(auth, email, pass); const ok = await loadUserAndEnterApp(cred.user); if (ok) showToast(`أهلاً بك يا ${currentUser.name} ✓`);
+      } catch (err) { showAuthAlert('err', describeAuthError(err), `<button type="button" class="auth-mini-btn" onclick="quickGoReset('${email}')">نسيت كلمة المرور؟</button><button type="button" class="auth-mini-btn alt" onclick="switchAuthTab('register')">إنشاء حساب جديد</button>`); }
+      finally { isAuthBusy = false; btn.disabled = false; btn.textContent = 'دخول إلى النظام ←'; }
     };
-
     window.handleRegister = async (e) => {
-      e.preventDefault(); hideAuthAlert(); if (!navigator.onLine) return showAuthAlert('err', 'لا يوجد اتصال بالإنترنت حالياً.');
-      const name=document.getElementById('regName').value.trim(), email=normEmail(document.getElementById('regEmail').value), dept=document.getElementById('regDept').value.trim()||'Technical Support FTTH', shiftType=document.getElementById('regShift').value, pass=document.getElementById('regPassword').value, pass2=document.getElementById('regPasswordConfirm').value;
-      if (pass !== pass2) return showAuthAlert('err', 'كلمتا المرور غير متطابقتين.');
-      if (pass.length < 6) return showAuthAlert('err', 'كلمة المرور يجب أن تكون 6 أحرف على الأقل.');
-      const btn = document.getElementById('registerBtn'); btn.disabled = true; btn.textContent = 'جاري إنشاء الحساب...'; isAuthBusy = true;
-      let createdUser = null;
+      e.preventDefault(); hideAuthAlert(); if (!navigator.onLine) return showAuthAlert('err', 'لا يوجد اتصال بالإنترنت.');
+      const name=document.getElementById('regName').value.trim(), email=normEmail(document.getElementById('regEmail').value), dept=document.getElementById('regDept').value.trim()||'الدعم الفني FTTH', shiftType=document.getElementById('regShift').value, pass=document.getElementById('regPassword').value, pass2=document.getElementById('regPasswordConfirm').value;
+      if (pass !== pass2) return showAuthAlert('err', 'كلمتا المرور غير متطابقتين.'); if (pass.length < 6) return showAuthAlert('err', 'كلمة المرور 6 أحرف على الأقل.');
+      const btn = document.getElementById('registerBtn'); btn.disabled = true; btn.textContent = 'جاري الإنشاء...'; isAuthBusy = true; let createdUser = null;
       try {
-        await persistenceReady;
-        const cred = await createUserWithEmailAndPassword(auth, email, pass); createdUser = cred.user;
+        await persistenceReady; const cred = await createUserWithEmailAndPassword(auth, email, pass); createdUser = cred.user;
         await setDoc(doc(db, "users", createdUser.uid), { name, email, role:'employee', active:true, dept, baseSalary:600000, shiftType, offDay:5, leaveBalance:Number(workPolicy.monthlyLeaves??2), timeBalance:Number(workPolicy.monthlyHours??6), compHours:0, lastResetCycle:getCycleInfo().cycleId, createdAt:Date.now() });
-        localStorage.setItem('madar_saved_email', email); e.target.reset();
-        const ok = await loadUserAndEnterApp(createdUser, { name, dept, shiftType }); if (ok) showToast(`مرحباً بك يا ${name} في Madar net ✓`);
+        localStorage.setItem('madar_saved_email', email); e.target.reset(); const ok = await loadUserAndEnterApp(createdUser, { name, dept, shiftType }); if (ok) showToast(`مرحباً بك يا ${name} ✓`);
       } catch (err) {
-        if (createdUser && err.code !== 'auth/email-already-in-use') { await createdUser.delete().catch(()=>{}); showAuthAlert('err', `${describeAuthError(err)} — تم التراجع عن إنشاء الحساب ليبقى البريد متاحاً.`); return; }
+        if (createdUser && err.code !== 'auth/email-already-in-use') { await createdUser.delete().catch(()=>{}); showAuthAlert('err', describeAuthError(err)); return; }
         if (err.code === 'auth/email-already-in-use') {
-          try { const ex = await signInWithEmailAndPassword(auth, email, pass); const ok = await loadUserAndEnterApp(ex.user, { name, dept, shiftType }); if (ok) { localStorage.setItem('madar_saved_email', email); showToast('تم العثور على حسابك ومزامنته بنجاح ✓'); return; } }
-          catch { showAuthAlert('warn', `البريد <strong>${email}</strong> موجود مسبقاً. ادخل بكلمة مرورك أو اطلب رابط استرداد:`, `<button type="button" class="auth-mini-btn" onclick="quickGoLogin('${email}')">دخول بهذا البريد</button><button type="button" class="auth-mini-btn alt" onclick="quickSendResetNow('${email}')">إرسال رابط استرداد ✉️</button>`); }
+          try { const ex = await signInWithEmailAndPassword(auth, email, pass); const ok = await loadUserAndEnterApp(ex.user, { name, dept, shiftType }); if (ok) { localStorage.setItem('madar_saved_email', email); showToast('تم العثور على حسابك ومزامنته ✓'); return; } }
+          catch { showAuthAlert('warn', `البريد <strong>${email}</strong> موجود مسبقاً.`, `<button type="button" class="auth-mini-btn" onclick="quickGoLogin('${email}')">دخول بهذا البريد</button><button type="button" class="auth-mini-btn alt" onclick="quickSendResetNow('${email}')">إرسال رابط استرداد ✉️</button>`); }
         } else showAuthAlert('err', describeAuthError(err));
       } finally { isAuthBusy = false; btn.disabled = false; btn.textContent = 'إنشاء الحساب والدخول ✓'; }
     };
-
     window.handleResetPassword = async (e) => {
-      e.preventDefault(); hideAuthAlert(); const email = normEmail(document.getElementById('resetEmail').value); if (!email) return showAuthAlert('err', 'أدخل بريدك الإلكتروني أولاً.');
+      e.preventDefault(); hideAuthAlert(); const email = normEmail(document.getElementById('resetEmail').value); if (!email) return showAuthAlert('err', 'أدخل بريدك أولاً.');
       const btn = document.getElementById('resetBtn'); btn.disabled = true; btn.textContent = 'جاري الإرسال...';
-      try { await sendPasswordResetEmail(auth, email); document.getElementById('resetSentEmailText').textContent = `تم إرسال رسالة الاسترداد إلى (${email}) — تحقق من البريد الوارد أو Spam.`; document.getElementById('resetSuccessBox').classList.add('show'); showToast('تم إرسال رابط الاسترداد لبريدك ✓'); }
-      catch (err) { if (err.code === 'auth/user-not-found') showAuthAlert('warn', 'لا يوجد حساب مسجل بهذا البريد.', `<button type="button" class="auth-mini-btn" onclick="switchAuthTab('register')">إنشاء حساب الآن</button>`); else showAuthAlert('err', describeAuthError(err)); }
-      finally { btn.disabled = false; btn.textContent = 'إرسال رابط الاسترداد ✉️'; }
+      try { await sendPasswordResetEmail(auth, email); document.getElementById('resetSentEmailText').textContent = `تم الإرسال إلى (${email}) — تحقق من الوارد أو Spam.`; document.getElementById('resetSuccessBox').classList.add('show'); showToast('تم الإرسال ✓'); }
+      catch (err) { showAuthAlert('err', describeAuthError(err)); } finally { btn.disabled = false; btn.textContent = 'إرسال رابط الاسترداد ✉️'; }
     };
-
     window.forgotPassword = () => switchAuthTab('reset');
     window.changeMyPassword = async (e) => { e.preventDefault(); const p1=document.getElementById('newPass1').value,p2=document.getElementById('newPass2').value; if(p1!==p2) return showToast('غير متطابقتين'); try{ await updatePassword(auth.currentUser,p1); e.target.reset(); showToast('تم التغيير ✓'); }catch{ showToast('سجل خروجاً وأعد الدخول أولاً'); } };
 
-    window.saveWorkPolicy = async (e) => {
-      e.preventDefault(); if(!isManager())return;
-      const np={ morningStart:document.getElementById('polMornStart').value, morningEnd:document.getElementById('polMornEnd').value, eveningStart:document.getElementById('polEveStart').value, eveningEnd:document.getElementById('polEveEnd').value, monthlyLeaves:Number(document.getElementById('polLeaves').value), monthlyHours:Number(document.getElementById('polHours').value), monthlyMins:Number(document.getElementById('polMins').value) };
-      await setDoc(doc(db,"settings","work_policy"),np); await logAudit('سياسة الدوام',`صباحي ${np.morningStart}-${np.morningEnd} | مسائي ${np.eveningStart}-${np.eveningEnd}`); closeModal('workPolicyModal'); showToast('تم الحفظ ✓');
-    };
-
+    window.saveWorkPolicy = async (e) => { e.preventDefault(); if(!isManager())return; const np={ morningStart:document.getElementById('polMornStart').value, morningEnd:document.getElementById('polMornEnd').value, eveningStart:document.getElementById('polEveStart').value, eveningEnd:document.getElementById('polEveEnd').value, monthlyLeaves:Number(document.getElementById('polLeaves').value), monthlyHours:Number(document.getElementById('polHours').value), monthlyMins:Number(document.getElementById('polMins').value) }; await setDoc(doc(db,"settings","work_policy"),np); await logAudit('سياسة الدوام',`صباحي ${np.morningStart}-${np.morningEnd} | مسائي ${np.eveningStart}-${np.eveningEnd}`); closeModal('workPolicyModal'); showToast('تم الحفظ ✓'); };
     window.addNewEmployee = async (e) => {
       e.preventDefault(); if(!isManager())return; const btn=document.getElementById('addEmpSubmitBtn'); btn.disabled=true;
       const name=document.getElementById('newEmpName').value.trim(), email=normEmail(document.getElementById('newEmpEmail').value), dept=document.getElementById('newEmpDept').value.trim(), baseSalary=Number(document.getElementById('newEmpSalary').value), shiftType=document.getElementById('newEmpShiftType').value, offDay=Number(document.getElementById('newEmpOffDay').value), role=document.getElementById('newEmpRole').value;
       if (usersList.some(u => normEmail(u.email) === email)) { btn.disabled = false; return showToast('هذا البريد موجود بالفعل'); }
       let secUser = null;
-      try {
-        const cred=await createUserWithEmailAndPassword(secondaryAuth,email,Math.random().toString(36).slice(-10)+"A1!z9"); secUser = cred.user;
-        await setDoc(doc(db,"users",secUser.uid),{ name, email, role, active:true, dept, baseSalary, shiftType, offDay, leaveBalance:workPolicy.monthlyLeaves??2, timeBalance:workPolicy.monthlyHours??6, compHours:0, lastResetCycle:getCycleInfo().cycleId, createdAt:Date.now() });
-        await sendPasswordResetEmail(secondaryAuth,email); await signOut(secondaryAuth); await logAudit('إضافة موظف',`${name} (${roleLabel(role)})`); e.target.reset(); closeModal('addEmployeeModal'); showToast(`تمت إضافة ${name} ✓`);
-      } catch (err) {
-        if (secUser && err.code !== 'auth/email-already-in-use') await secUser.delete().catch(()=>{});
-        if (err.code==='auth/email-already-in-use') { await sendPasswordResetEmail(auth,email).catch(()=>{}); showToast('موجود مسبقاً في Auth — تم إرسال رابط استرداد له ✉️'); }
-        else showToast(describeAuthError(err));
-      } finally { btn.disabled=false; }
+      try { const cred=await createUserWithEmailAndPassword(secondaryAuth,email,Math.random().toString(36).slice(-10)+"A1!z9"); secUser = cred.user; await setDoc(doc(db,"users",secUser.uid),{ name, email, role, active:true, dept, baseSalary, shiftType, offDay, leaveBalance:workPolicy.monthlyLeaves??2, timeBalance:workPolicy.monthlyHours??6, compHours:0, lastResetCycle:getCycleInfo().cycleId, createdAt:Date.now() }); await sendPasswordResetEmail(secondaryAuth,email); await signOut(secondaryAuth); await logAudit('إضافة موظف',`${name} (${roleLabel(role)})`); e.target.reset(); closeModal('addEmployeeModal'); showToast(`تمت إضافة ${name} ✓`); }
+      catch (err) { if (secUser && err.code !== 'auth/email-already-in-use') await secUser.delete().catch(()=>{}); if (err.code==='auth/email-already-in-use') { await sendPasswordResetEmail(auth,email).catch(()=>{}); showToast('موجود مسبقاً في Auth — تم إرسال رابط استرداد ✉️'); } else showToast(describeAuthError(err)); }
+      finally { btn.disabled=false; }
     };
-
-    window.openEditEmpModal = (uid) => {
-      const u=usersList.find(x=>x.uid===uid); if(!u)return;
-      document.getElementById('editEmpUid').value=u.uid; document.getElementById('editEmpName').value=u.name||''; document.getElementById('editEmpDept').value=u.dept||'';
-      document.getElementById('editEmpSalary').value=u.baseSalary??600000; document.getElementById('editEmpShiftType').value=u.shiftType||'صباحي';
-      document.getElementById('editEmpOffDay').value=u.offDay??5; document.getElementById('editEmpRole').value=u.role||'employee';
-      document.getElementById('editEmpLeaveBal').value=u.leaveBalance??workPolicy.monthlyLeaves??2; document.getElementById('editEmpTimeBal').value=u.timeBalance??workPolicy.monthlyHours??6;
-      document.getElementById('editEmpCompHours').value=u.compHours??0; openModal('editEmployeeModal');
-    };
-    window.saveEditEmployee = async (e) => {
-      e.preventDefault(); if(!isManager())return; const name=document.getElementById('editEmpName').value.trim(), role=document.getElementById('editEmpRole').value;
-      await updateDoc(doc(db,"users",document.getElementById('editEmpUid').value),{ name, dept:document.getElementById('editEmpDept').value.trim(), baseSalary:Number(document.getElementById('editEmpSalary').value), shiftType:document.getElementById('editEmpShiftType').value, offDay:Number(document.getElementById('editEmpOffDay').value), role, leaveBalance:Number(document.getElementById('editEmpLeaveBal').value), timeBalance:Number(document.getElementById('editEmpTimeBal').value), compHours:Number(document.getElementById('editEmpCompHours').value) });
-      await logAudit('تعديل موظف',`${name} (${roleLabel(role)})`); closeModal('editEmployeeModal'); showToast('تم الحفظ ✓');
-    };
+    window.openEditEmpModal = (uid) => { const u=usersList.find(x=>x.uid===uid); if(!u)return; document.getElementById('editEmpUid').value=u.uid; document.getElementById('editEmpName').value=u.name||''; document.getElementById('editEmpDept').value=u.dept||''; document.getElementById('editEmpSalary').value=u.baseSalary??600000; document.getElementById('editEmpShiftType').value=u.shiftType||'صباحي'; document.getElementById('editEmpOffDay').value=u.offDay??5; document.getElementById('editEmpRole').value=u.role||'employee'; document.getElementById('editEmpLeaveBal').value=u.leaveBalance??workPolicy.monthlyLeaves??2; document.getElementById('editEmpTimeBal').value=u.timeBalance??workPolicy.monthlyHours??6; document.getElementById('editEmpCompHours').value=u.compHours??0; openModal('editEmployeeModal'); };
+    window.saveEditEmployee = async (e) => { e.preventDefault(); if(!isManager())return; const name=document.getElementById('editEmpName').value.trim(), role=document.getElementById('editEmpRole').value; await updateDoc(doc(db,"users",document.getElementById('editEmpUid').value),{ name, dept:document.getElementById('editEmpDept').value.trim(), baseSalary:Number(document.getElementById('editEmpSalary').value), shiftType:document.getElementById('editEmpShiftType').value, offDay:Number(document.getElementById('editEmpOffDay').value), role, leaveBalance:Number(document.getElementById('editEmpLeaveBal').value), timeBalance:Number(document.getElementById('editEmpTimeBal').value), compHours:Number(document.getElementById('editEmpCompHours').value) }); await logAudit('تعديل موظف',`${name} (${roleLabel(role)})`); closeModal('editEmployeeModal'); showToast('تم الحفظ ✓'); };
     window.resendResetLink = async (email) => { try{ await sendPasswordResetEmail(auth,normEmail(email)); showToast(`تم الإرسال لـ ${email}`); }catch{ showToast('تعذر الإرسال'); } };
     window.openRemoveEmpModal = (uid) => { if(uid===currentUser.uid)return showToast('لا يمكنك إيقاف حسابك'); const u=usersList.find(x=>x.uid===uid); if(!u)return; pendingRemoveUid=uid; document.getElementById('confirmRemoveText').innerHTML=`سيتم إيقاف دخول <strong>${u.name}</strong> مع حفظ سجلاته بالكامل وإمكانية إعادة تفعيله لاحقاً.`; openModal('confirmRemoveModal'); };
     window.confirmRemoveEmployee = async () => { const u=usersList.find(x=>x.uid===pendingRemoveUid); await updateDoc(doc(db,"users",pendingRemoveUid),{ active:false, disabledAt:Date.now() }); await logAudit('إيقاف موظف',u?.name||pendingRemoveUid); closeModal('confirmRemoveModal'); pendingRemoveUid=null; showToast('تم إيقاف الحساب ✓'); };
     window.reactivateEmployee = async (uid) => { const u=usersList.find(x=>x.uid===uid); await updateDoc(doc(db,"users",uid),{ active:true, disabledAt:null }); await logAudit('تفعيل موظف',u?.name||uid); showToast('تمت إعادة التفعيل ✓'); };
 
     onAuthStateChanged(auth, async (user) => {
-      if (isAuthBusy) return; await persistenceReady;
-      unsubs.forEach(u=>u()); unsubs=[];
+      if (isAuthBusy) return; await persistenceReady; unsubs.forEach(u=>u()); unsubs=[];
       if(!user){ currentUser=null; document.getElementById('appView').style.display='none'; document.getElementById('loginView').style.display='flex'; return; }
       await loadUserAndEnterApp(user);
     });
 
     function startRealtimeListeners() {
       const sortD=(a)=>a.sort((x,y)=>(y.createdAt||0)-(x.createdAt||0)), mgr=isManager(), sup=isSupervisor();
-      unsubs.push(onSnapshot(doc(db,"settings","work_policy"), d => {
-        if(d.exists()){ workPolicy=d.data(); document.getElementById('polMornStart').value=workPolicy.morningStart||'08:30'; document.getElementById('polMornEnd').value=workPolicy.morningEnd||'16:00'; document.getElementById('polEveStart').value=workPolicy.eveningStart||'15:00'; document.getElementById('polEveEnd').value=workPolicy.eveningEnd||'22:30'; document.getElementById('polLeaves').value=workPolicy.monthlyLeaves??2; document.getElementById('polHours').value=workPolicy.monthlyHours??6; document.getElementById('polMins').value=workPolicy.monthlyMins??100; renderBalancesAndPerformance(); renderProfile(); }
-      },()=>{}));
-      unsubs.push(onSnapshot(doc(db,"users",currentUser.uid), async (d) => {
-        if(d.exists() && currentUser){
-          const dt = d.data();
-          if (dt.active === false) { await signOut(auth).catch(()=>{}); showAuthAlert('err','⛔ تم إيقاف حسابك من قبل الإدارة.'); return; }
-          if(!resettingSelf && (dt.lastResetCycle || 0) !== getCycleInfo().cycleId){ resettingSelf = true; await ensureUserCycleReset(currentUser.uid, dt).catch(()=>{}); resettingSelf = false; return; }
-          Object.assign(currentUser, { name:dt.name||currentUser.name, role:dt.role||currentUser.role, dept:dt.dept||currentUser.dept, baseSalary:dt.baseSalary??600000, shiftType:dt.shiftType||'صباحي', offDay:dt.offDay??5, leaveBalance:dt.leaveBalance??workPolicy.monthlyLeaves??2, timeBalance:dt.timeBalance??workPolicy.monthlyHours??6, compHours:dt.compHours??0, lastResetCycle:dt.lastResetCycle||0 });
-          renderAll();
-        }
-      }));
-      const subScoped=(col,setter,useDeptForSup=true)=>{
-        const q = mgr ? collection(db,col) : (sup && useDeptForSup ? query(collection(db,col),where("dept","==",currentUser.dept)) : query(collection(db,col),where("uid","==",currentUser.uid)));
-        unsubs.push(onSnapshot(q,s=>{setter(sortD(s.docs.map(d=>({id:d.id,...d.data()}))));renderAll();},()=>{}));
-      };
-      subScoped("leaves",v=>leavesData=v,true); subScoped("online_requests",v=>onlineData=v,true); subScoped("overtime_requests",v=>overtimeData=v,true);
-      subScoped("attendance",v=>attendanceData=v,true); subScoped("tasks",v=>tasksData=v,true); subScoped("shift_overrides",v=>shiftOverridesData=v,true);
+      unsubs.push(onSnapshot(doc(db,"settings","work_policy"), d => { if(d.exists()){ workPolicy=d.data(); document.getElementById('polMornStart').value=workPolicy.morningStart||'08:30'; document.getElementById('polMornEnd').value=workPolicy.morningEnd||'16:00'; document.getElementById('polEveStart').value=workPolicy.eveningStart||'15:00'; document.getElementById('polEveEnd').value=workPolicy.eveningEnd||'22:30'; document.getElementById('polLeaves').value=workPolicy.monthlyLeaves??2; document.getElementById('polHours').value=workPolicy.monthlyHours??6; document.getElementById('polMins').value=workPolicy.monthlyMins??100; renderBalancesAndPerformance(); renderProfile(); } },()=>{}));
+      unsubs.push(onSnapshot(doc(db,"users",currentUser.uid), async (d) => { if(d.exists() && currentUser){ const dt = d.data(); if (dt.active === false) { await signOut(auth).catch(()=>{}); showAuthAlert('err','⛔ تم إيقاف حسابك.'); return; } if(!resettingSelf && (dt.lastResetCycle || 0) !== getCycleInfo().cycleId){ resettingSelf = true; await ensureUserCycleReset(currentUser.uid, dt).catch(()=>{}); resettingSelf = false; return; } Object.assign(currentUser, { name:dt.name||currentUser.name, role:dt.role||currentUser.role, dept:dt.dept||currentUser.dept, baseSalary:dt.baseSalary??600000, shiftType:dt.shiftType||'صباحي', offDay:dt.offDay??5, leaveBalance:dt.leaveBalance??workPolicy.monthlyLeaves??2, timeBalance:dt.timeBalance??workPolicy.monthlyHours??6, compHours:dt.compHours??0, lastResetCycle:dt.lastResetCycle||0 }); renderAll(); } }));
+      const subScoped=(col,setter,useDeptForSup=true)=>{ const q = mgr ? collection(db,col) : (sup && useDeptForSup ? query(collection(db,col),where("dept","==",currentUser.dept)) : query(collection(db,col),where("uid","==",currentUser.uid))); unsubs.push(onSnapshot(q,s=>{setter(sortD(s.docs.map(d=>({id:d.id,...d.data()}))));renderAll();},()=>{})); };
+      subScoped("leaves",v=>leavesData=v,true); subScoped("online_requests",v=>onlineData=v,true); subScoped("overtime_requests",v=>overtimeData=v,true); subScoped("attendance",v=>attendanceData=v,true); subScoped("tasks",v=>tasksData=v,true); subScoped("shift_overrides",v=>shiftOverridesData=v,true);
       subScoped("bonuses",v=>bonusesData=v,false); subScoped("warnings",v=>warningsData=v,false); subScoped("hr_requests",v=>hrReqData=v,false); subScoped("loans",v=>loansData=v,false); subScoped("assets",v=>assetsData=v,false);
       const hoQ = mgr ? collection(db,"shift_handovers") : query(collection(db,"shift_handovers"),where("dept","==",currentUser.dept));
       unsubs.push(onSnapshot(hoQ,s=>{handoversData=sortD(s.docs.map(d=>({id:d.id,...d.data()})));renderHandovers();renderAll();},()=>{}));
       const nQ = mgr ? collection(db,"notifications") : query(collection(db,"notifications"),where("targetUid","==",currentUser.uid));
-      unsubs.push(onSnapshot(nQ,s=>{
-        const arr = sortD(s.docs.map(d=>({id:d.id,...d.data()})));
-        if (!notifPrimed) { arr.forEach(n => alertedNotifIds.add(n.id)); notifPrimed = true; } else { arr.forEach(n => { if (!alertedNotifIds.has(n.id)) pushDeviceNotification(n); }); }
-        notificationsData = arr; renderNotifications();
-      },()=>{}));
+      unsubs.push(onSnapshot(nQ,s=>{ const arr = sortD(s.docs.map(d=>({id:d.id,...d.data()}))); if (!notifPrimed) { arr.forEach(n => alertedNotifIds.add(n.id)); notifPrimed = true; } else { arr.forEach(n => { if (!alertedNotifIds.has(n.id)) pushDeviceNotification(n); }); } notificationsData = arr; renderNotifications(); },()=>{}));
       unsubs.push(onSnapshot(collection(db,"announcements"),s=>{announcementsData=sortD(s.docs.map(d=>({id:d.id,...d.data()})));renderAnnouncements();},()=>{}));
       unsubs.push(onSnapshot(collection(db,"org_nodes"),s=>{orgNodesData=s.docs.map(d=>({id:d.id,...d.data()}));renderOrgChart();},()=>{}));
-      if (mgr || sup) {
-        const uQ = mgr ? collection(db,"users") : query(collection(db,"users"),where("dept","==",currentUser.dept));
-        unsubs.push(onSnapshot(uQ, async (s) => {
-          usersList = s.docs.map(d=>({uid:d.id,...d.data()}));
-          if (mgr) { const cid = getCycleInfo().cycleId; for (const u of usersList) { if (u.active !== false && (u.lastResetCycle||0) !== cid) ensureUserCycleReset(u.uid, u).catch(()=>{}); } }
-          renderUsersTable(); renderAll();
-        },()=>{}));
-      }
+      if (mgr || sup) { const uQ = mgr ? collection(db,"users") : query(collection(db,"users"),where("dept","==",currentUser.dept)); unsubs.push(onSnapshot(uQ, async (s) => { usersList = s.docs.map(d=>({uid:d.id,...d.data()})); if (mgr) { const cid = getCycleInfo().cycleId; for (const u of usersList) { if (u.active !== false && (u.lastResetCycle||0) !== cid) ensureUserCycleReset(u.uid, u).catch(()=>{}); } } renderUsersTable(); renderAll(); },()=>{})); }
       if (mgr) unsubs.push(onSnapshot(collection(db,"audit_logs"),s=>{auditData=sortD(s.docs.map(d=>({id:d.id,...d.data()})));renderAudit();},()=>{}));
     }
 
     function getGPS(){ return new Promise(r=>{ if(!navigator.geolocation)return r('GPS غير مدعوم'); navigator.geolocation.getCurrentPosition(p=>r(`${p.coords.latitude.toFixed(4)}, ${p.coords.longitude.toFixed(4)}`),()=>r('غير مفعل'),{enableHighAccuracy:true,timeout:4500}); }); }
     window.recordFingerprint = async (kind) => {
       if(!navigator.onLine) return showToast('لا يوجد إنترنت!');
-      const now=new Date(), today=now.toLocaleDateString('en-CA'), timeStr=now.toLocaleTimeString('ar-IQ',{hour:'2-digit',minute:'2-digit'});
-      const docId=`${currentUser.uid}_${today}`, ex=attendanceData.find(a=>a.id===docId), st=getUserShiftTimes(currentUser, today);
+      const now=new Date(), today=now.toLocaleDateString('en-CA'), timeStr=now.toLocaleTimeString('ar-IQ',{hour:'2-digit',minute:'2-digit'}), docId=`${currentUser.uid}_${today}`, ex=attendanceData.find(a=>a.id===docId), st=getUserShiftTimes(currentUser, today);
       if (st.effectiveType === 'عطلة' && kind === 'in') return showToast('اليوم مسجل لك عطلة استثنائية ⚪');
       showToast('جاري تسجيل البصمة...'); const loc=await getGPS(), nowMins=now.getHours()*60+now.getMinutes();
-      if(kind==='in'){
-        if(ex) return showToast('تم تسجيل الدخول مسبقاً اليوم');
-        const [sh,sm]=st.start.split(':').map(Number), lateMins=Math.max(0,nowMins-(sh*60+sm));
-        await setDoc(doc(db,"attendance",docId),{uid:currentUser.uid,emp:currentUser.name,dept:currentUser.dept,date:today,shiftUsed:st.effectiveType,checkIn:timeStr,checkOut:'--:--',lateMins,earlyMins:0,penaltyMins:lateMins,locationIn:loc,locationOut:'-',createdAt:Date.now()});
-        showToast(lateMins>0?`تم الدخول (تأخير ${lateMins} د)`:`تم الدخول في الموعد (${st.effectiveType}) ✓`);
-      } else {
-        if(!ex) return showToast('سجّل الدخول أولاً');
-        const [eh,em]=st.end.split(':').map(Number), earlyMins=Math.max(0,(eh*60+em)-nowMins), penaltyMins=Number(ex.lateMins||0)+earlyMins;
-        await updateDoc(doc(db,"attendance",docId),{checkOut:timeStr,locationOut:loc,earlyMins,penaltyMins});
-        showToast(earlyMins>0?`خروج مبكر (${earlyMins} د خُصمت من الدورة)`:'تم تسجيل الخروج ✓');
-      }
+      if(kind==='in'){ if(ex) return showToast('تم تسجيل الدخول مسبقاً اليوم'); const [sh,sm]=st.start.split(':').map(Number), lateMins=Math.max(0,nowMins-(sh*60+sm)); await setDoc(doc(db,"attendance",docId),{uid:currentUser.uid,emp:currentUser.name,dept:currentUser.dept,date:today,shiftUsed:st.effectiveType,checkIn:timeStr,checkOut:'--:--',lateMins,earlyMins:0,penaltyMins:lateMins,locationIn:loc,locationOut:'-',createdAt:Date.now()}); showToast(lateMins>0?`تم الدخول (تأخير ${lateMins} د)`:`تم الدخول في الموعد ✓`); }
+      else { if(!ex) return showToast('سجّل الدخول أولاً'); const [eh,em]=st.end.split(':').map(Number), earlyMins=Math.max(0,(eh*60+em)-nowMins), penaltyMins=Number(ex.lateMins||0)+earlyMins; await updateDoc(doc(db,"attendance",docId),{checkOut:timeStr,locationOut:loc,earlyMins,penaltyMins}); showToast(earlyMins>0?`خروج مبكر (${earlyMins} د)`:'تم تسجيل الخروج ✓'); }
     };
 
     function calcPayroll(u, ym) {
@@ -791,36 +742,25 @@
       const unp=leavesData.filter(l=>l.uid===u.uid&&l.status==='مقبولة'&&l.type==='غير مدفوعة'&&m(l.date)).length, unpDeduct=Math.round(unp*(base/30));
       return { base, bSum, otH, otPay, wSum, lSum, unpDeduct, net:Math.max(0,Math.round(base+bSum+otPay-wSum-lSum-unpDeduct)) };
     }
-    window.renderEmpPayroll = () => {
-      if(!currentUser)return; const ym=document.getElementById('empPayMonth')?.value||curMonth, p=calcPayroll(currentUser,ym);
-      document.getElementById('empNetSalaryCard').textContent=p.net.toLocaleString()+' د.ع';
-      document.getElementById('empPayrollSummary').innerHTML=`<div class="payslip-row"><span>الراتب الأساسي</span><strong>${p.base.toLocaleString()} د.ع</strong></div><div class="payslip-row"><span>المكافآت (+)</span><strong style="color:var(--emerald)">+${p.bSum.toLocaleString()} د.ع</strong></div><div class="payslip-row"><span>الإضافي (${p.otH} س) (+)</span><strong style="color:var(--emerald)">+${p.otPay.toLocaleString()} د.ع</strong></div><div class="payslip-row"><span>الخصومات (−)</span><strong style="color:var(--coral)">-${p.wSum.toLocaleString()} د.ع</strong></div><div class="payslip-row"><span>السُلف (−)</span><strong style="color:var(--coral)">-${p.lSum.toLocaleString()} د.ع</strong></div><div class="payslip-row"><span>غير مدفوعة (−)</span><strong style="color:var(--coral)">-${p.unpDeduct.toLocaleString()} د.ع</strong></div><div class="payslip-row" style="border:none;font-size:1.1rem;padding-top:12px"><strong>الصافي:</strong><strong style="color:var(--primary)">${p.net.toLocaleString()} د.ع</strong></div>`;
-    };
+    window.renderEmpPayroll = () => { if(!currentUser)return; const ym=document.getElementById('empPayMonth')?.value||curMonth, p=calcPayroll(currentUser,ym); document.getElementById('empNetSalaryCard').textContent=p.net.toLocaleString()+' د.ع'; document.getElementById('empPayrollSummary').innerHTML=`<div class="payslip-row"><span>الراتب الأساسي</span><strong>${p.base.toLocaleString()} د.ع</strong></div><div class="payslip-row"><span>المكافآت (+)</span><strong style="color:var(--emerald)">+${p.bSum.toLocaleString()} د.ع</strong></div><div class="payslip-row"><span>الإضافي (${p.otH} س) (+)</span><strong style="color:var(--emerald)">+${p.otPay.toLocaleString()} د.ع</strong></div><div class="payslip-row"><span>الخصومات (−)</span><strong style="color:var(--coral)">-${p.wSum.toLocaleString()} د.ع</strong></div><div class="payslip-row"><span>السُلف (−)</span><strong style="color:var(--coral)">-${p.lSum.toLocaleString()} د.ع</strong></div><div class="payslip-row"><span>غير مدفوعة (−)</span><strong style="color:var(--coral)">-${p.unpDeduct.toLocaleString()} د.ع</strong></div><div class="payslip-row" style="border:none;font-size:1.1rem;padding-top:12px"><strong>الصافي:</strong><strong style="color:var(--primary)">${p.net.toLocaleString()} د.ع</strong></div>`; };
     window.renderMgrPayroll = () => { if(!isManager())return; const ym=document.getElementById('mgrPayMonth')?.value||curMonth; document.getElementById('mgrPayrollBody').innerHTML=usersList.filter(u=>u.active!==false).map(u=>{const p=calcPayroll(u,ym); return `<tr><td><strong>${u.name}</strong><br><small>${u.dept}</small></td><td>${p.base.toLocaleString()}</td><td style="color:var(--emerald)">+${(p.bSum+p.otPay).toLocaleString()}</td><td style="color:var(--coral)">-${(p.wSum+p.lSum+p.unpDeduct).toLocaleString()}</td><td><strong>${p.net.toLocaleString()} د.ع</strong></td><td><button class="btn-outline" onclick="openPayslip('${u.uid}','${ym}')">🖨️ PDF</button></td></tr>`;}).join(''); };
     window.openPayslip = (uid, ymArg) => { const u=uid===currentUser.uid?currentUser:usersList.find(x=>x.uid===uid); if(!u)return; const ym=ymArg||document.getElementById('empPayMonth')?.value||curMonth, p=calcPayroll(u,ym); document.getElementById('payslipPrintContent').innerHTML=`<div style="text-align:center;margin-bottom:14px"><h2>Madar net HR</h2><p>كشف راتب شهر ${ym}</p></div><div class="payslip-row"><span>الموظف:</span><strong>${u.name}</strong></div><div class="payslip-row"><span>القسم:</span><strong>${u.dept}</strong></div><div class="payslip-row"><span>الأساسي:</span><strong>${p.base.toLocaleString()} د.ع</strong></div><div class="payslip-row"><span>مكافآت + إضافي:</span><strong>+${(p.bSum+p.otPay).toLocaleString()} د.ع</strong></div><div class="payslip-row"><span>خصومات + سلف:</span><strong>-${(p.wSum+p.lSum+p.unpDeduct).toLocaleString()} د.ع</strong></div><div class="payslip-row" style="font-size:1.15rem;border:none;padding-top:12px"><strong>الصافي للدفع:</strong><strong>${p.net.toLocaleString()} د.ع</strong></div>`; openModal('payslipModal'); };
 
     function renderBalancesAndPerformance() {
-      if(!currentUser)return;
-      const allowed=Number(workPolicy.monthlyMins??100), today=new Date().toLocaleDateString('en-CA'), st=getUserShiftTimes(currentUser,today), cyc=getCycleInfo();
-      document.getElementById('empShiftTypeLabel').textContent=st.effectiveType;
-      document.getElementById('empShiftLabel').textContent=st.effectiveType==='عطلة'?'عطلة استثنائية':`${st.start} - ${st.end}`;
-      document.getElementById('empTempShiftNote').innerHTML=st.isOverride?`<span class="badge b-violet">🔁 متغير اليوم</span>`:'';
-      document.getElementById('empCycleLabel').textContent=`${cyc.startStr} → ${cyc.endStr}`;
-      const mgrCL = document.getElementById('mgrCycleLabel'); if(mgrCL) mgrCL.textContent = isSupervisor() ? `نطاق الإشراف: قسم ${currentUser.dept} • الدورة: ${cyc.startStr} → ${cyc.endStr}` : `الدورة الحالية: ${cyc.startStr} إلى ${cyc.endStr} (تتجدد يوم 25)`;
-      const mgrH = document.getElementById('mgrHomeHeading'); if(mgrH) mgrH.textContent = isSupervisor() ? `لوحة مشرف قسم ${currentUser.dept} 🧭` : 'لوحة المدير — Madar net 🛡️';
-      document.getElementById('empAllowedMinsLabel').textContent=`${allowed} دقيقة للدورة (تتجدد يوم 25)`;
-      document.getElementById('empLeaveBal').textContent=`${currentUser.leaveBalance} يوم`; document.getElementById('empTimeBal').textContent=`${currentUser.timeBalance} ساعات`; document.getElementById('empCompHours').textContent=`${currentUser.compHours} ساعة`;
+      if(!currentUser)return; const allowed=Number(workPolicy.monthlyMins??100), today=new Date().toLocaleDateString('en-CA'), st=getUserShiftTimes(currentUser,today), cyc=getCycleInfo();
+      document.getElementById('empShiftTypeLabel').textContent=st.effectiveType; document.getElementById('empShiftLabel').textContent=st.effectiveType==='عطلة'?'عطلة استثنائية':`${st.start} - ${st.end}`;
+      document.getElementById('empTempShiftNote').innerHTML=st.isOverride?`<span class="badge b-violet">🔁 متغير اليوم</span>`:''; document.getElementById('empCycleLabel').textContent=`${cyc.startStr} → ${cyc.endStr}`;
+      const mgrCL=document.getElementById('mgrCycleLabel'); if(mgrCL) mgrCL.textContent = isSupervisor() ? `نطاق الإشراف: قسم ${currentUser.dept} • الدورة: ${cyc.startStr} → ${cyc.endStr}` : `الدورة الحالية: ${cyc.startStr} إلى ${cyc.endStr} (تتجدد يوم 25)`;
+      const mgrH=document.getElementById('mgrHomeHeading'); if(mgrH) mgrH.textContent = isSupervisor() ? `لوحة مشرف قسم ${currentUser.dept} 🧭` : 'لوحة المدير — Madar net 🛡️';
+      document.getElementById('empAllowedMinsLabel').textContent=`${allowed} دقيقة للدورة (تتجدد يوم 25)`; document.getElementById('empLeaveBal').textContent=`${currentUser.leaveBalance} يوم`; document.getElementById('empTimeBal').textContent=`${currentUser.timeBalance} ساعات`; document.getElementById('empCompHours').textContent=`${currentUser.compHours} ساعة`;
       const penMins=attendanceData.filter(a=>a.uid===currentUser.uid && isInCurrentCycle(a.date)).reduce((s,a)=>s+Number(a.lateMins||0)+Number(a.earlyMins||0),0), remMins=Math.max(0, allowed - penMins);
-      document.getElementById('empLateTotal').textContent=`${penMins} دقيقة`; document.getElementById('empRemainMins').textContent=remMins;
-      document.getElementById('donutCircle').style.strokeDashoffset=(502.65*(1-(allowed>0?remMins/allowed:0))).toFixed(2);
-      const cycWarn=warningsData.filter(w=>w.uid===currentUser.uid && isInCurrentCycle(w.date||new Date(w.createdAt||0).toLocaleDateString('en-CA'))).length;
-      document.getElementById('empPerfValue').textContent=`${Math.max(50,100-penMins*0.25-cycWarn*5).toFixed(2)} %`;
+      document.getElementById('empLateTotal').textContent=`${penMins} دقيقة`; document.getElementById('empRemainMins').textContent=remMins; document.getElementById('donutCircle').style.strokeDashoffset=(502.65*(1-(allowed>0?remMins/allowed:0))).toFixed(2);
+      const cycWarn=warningsData.filter(w=>w.uid===currentUser.uid && isInCurrentCycle(w.date||new Date(w.createdAt||0).toLocaleDateString('en-CA'))).length; document.getElementById('empPerfValue').textContent=`${Math.max(50,100-penMins*0.25-cycWarn*5).toFixed(2)} %`;
     }
 
     function syncHeaderAndSidebar() {
       document.getElementById('topUserName').textContent=currentUser.name; document.getElementById('topUserEmail').textContent=currentUser.email; document.getElementById('topAvatar').textContent=currentUser.initials;
-      const badge=document.getElementById('roleBadge'), sb=document.getElementById('sidebar'), act=document.querySelector('.page-view.active')?.id?.replace('page-','');
-      const mgr=isManager(), sup=isSupervisor();
+      const badge=document.getElementById('roleBadge'), sb=document.getElementById('sidebar'), act=document.querySelector('.page-view.active')?.id?.replace('page-',''), mgr=isManager(), sup=isSupervisor();
       document.querySelectorAll('.mgr-only-el').forEach(el => { el.style.display = mgr ? '' : 'none'; });
       const pL=leavesData.filter(x=>x.status==='معلقة').length, pLn=loansData.filter(x=>x.status==='معلقة').length, pOt=overtimeData.filter(x=>x.status==='معلقة').length, pHo=handoversData.filter(x=>x.status==='بانتظار الاستلام').length;
       const sumBox=`<div style="padding:10px 12px;margin-bottom:8px;border-radius:12px;background:var(--bg-soft);border:1px solid var(--border);font-size:.82rem"><strong>${currentUser.name}</strong><br><small style="color:var(--text-muted)">${mgr?'المدير 🛡️':(sup?`مشرف ${currentUser.dept} 🧭`:'الموظف 👤')}</small></div>`;
@@ -837,90 +777,113 @@
       if(act) document.querySelectorAll('.nav-item').forEach(el=>el.classList.toggle('active',el.dataset.page===act));
     }
 
-    // === المخطط الهيكلي الشبكي بالبطاقات ===
     const ORG_META = { gm:{label:'مدير عام',icon:'👑',order:1}, dept_mgr:{label:'مدير قسم',icon:'🏢',order:2}, leader:{label:'ليدر',icon:'🧭',order:3}, employee:{label:'موظف',icon:'👤',order:4} };
-    const getEffectiveOrgList = () => {
-      if (orgNodesData.length > 0) return orgNodesData.map(n => ({ ...n }));
-      return usersList.filter(u => u.active !== false).map(u => ({ id:u.uid, name:u.name||u.email, jobTitle:u.jobTitle||(u.role==='manager'?'المدير العام':(u.role==='supervisor'?`ليدر قسم ${u.dept||''}`:`موظف ${u.dept||''}`)), orgRole:u.orgRole||(u.role==='manager'?'gm':(u.role==='supervisor'?'leader':'employee')), dept:u.dept||'الإدارة العامة', shiftType:u.shiftType||'صباحي', parentId:u.parentId||'' }));
+    const getNormalizedOrgNodes = () => {
+      if (orgNodesData.length > 0) return orgNodesData.map(n => ({ id:n.id, name:n.name||'-', jobTitle:n.jobTitle||(ORG_META[n.orgRole||n.role]?.label||'موظف'), role:n.orgRole||n.role||'employee', shift:n.shift||n.shiftType||'صباحي', dept:n.dept||'الإدارة العامة', parentId:n.parentId||'' }));
+      return usersList.filter(u => u.active !== false).map(u => ({ id:u.uid, name:u.name||u.email, jobTitle:u.jobTitle||(u.role==='manager'?'المدير العام':(u.role==='supervisor'?`ليدر قسم ${u.dept||''}`:`موظف ${u.dept||''}`)), role:u.orgRole||(u.role==='manager'?'gm':(u.role==='supervisor'?'leader':'employee')), shift:u.shiftType||'صباحي', dept:u.dept||'الإدارة العامة', parentId:u.parentId||'' }));
     };
-    const buildOrgForest = (items) => {
-      const map = new Map(); items.forEach(x => map.set(x.id, { ...x, children: [] }));
-      const gms = items.filter(x => x.orgRole === 'gm'), deptMgrs = items.filter(x => x.orgRole === 'dept_mgr'), leaders = items.filter(x => x.orgRole === 'leader'), roots = [];
-      items.forEach(raw => {
-        const node = map.get(raw.id);
-        let pid = raw.parentId && raw.parentId !== raw.id && map.has(raw.parentId) ? raw.parentId : '';
+    window.setOrgShiftView = (sv) => { orgShiftView = sv; document.querySelectorAll('.org-shift-tab').forEach(b => b.classList.toggle('active', b.dataset.shift === sv)); renderOrgChart(); };
+    window.setOrgLevelFilter = (lv) => { document.getElementById('orgLvlFilter').value = lv; renderOrgChart(); };
+    window.clearOrgChain = () => { orgSelectedChainId = null; renderOrgChart(); };
+    window.clearOrgFilters = () => { document.getElementById('orgQInput').value=''; document.getElementById('orgLvlFilter').value='all'; document.getElementById('orgDeptFilter').value='all'; orgSelectedChainId=null; renderOrgChart(); };
+    window.changeOrgZoom = (delta) => { orgZoom = Math.min(1.4, Math.max(0.55, +(orgZoom + delta).toFixed(2))); document.getElementById('orgZoomLbl').textContent = Math.round(orgZoom * 100) + '%'; document.querySelectorAll('.org-zoom-stage').forEach(el => { el.style.transform = `scale(${orgZoom})`; }); };
+    window.toggleOrgCollapse = (id, ev) => { ev.stopPropagation(); if (orgCollapsed.has(id)) orgCollapsed.delete(id); else orgCollapsed.add(id); renderOrgChart(); };
+    window.expandAllOrg = () => { orgCollapsed.clear(); renderOrgChart(); };
+    window.collapseAllOrg = () => { getNormalizedOrgNodes().forEach(n => { if (n.role !== 'employee') orgCollapsed.add(n.id); }); renderOrgChart(); };
+    window.selectOrgChain = (id) => { orgSelectedChainId = (orgSelectedChainId === id) ? null : id; renderOrgChart(); };
+    window.printOrgChart = () => { document.body.classList.add('print-org'); window.print(); setTimeout(() => document.body.classList.remove('print-org'), 300); };
+
+    const getOrgChainSet = (all, id) => {
+      const set = new Set([id]), byId = new Map(all.map(n => [n.id, n])); let cur = byId.get(id), guard = 0;
+      while (cur && cur.parentId && byId.has(cur.parentId) && guard < 20) { set.add(cur.parentId); cur = byId.get(cur.parentId); guard++; }
+      const down = (pid) => all.filter(x => x.parentId === pid).forEach(ch => { if (!set.has(ch.id)) { set.add(ch.id); down(ch.id); } }); down(id); return set;
+    };
+    const buildOrgForest = (list) => {
+      const map = new Map(list.map(x => [x.id, { ...x, children: [] }]));
+      const gms = list.filter(x => x.role === 'gm'), dms = list.filter(x => x.role === 'dept_mgr'), lds = list.filter(x => x.role === 'leader'), roots = [];
+      list.forEach(x => {
+        const node = map.get(x.id); let pid = x.parentId && x.parentId !== x.id && map.has(x.parentId) ? x.parentId : '';
         if (!pid) {
-          if (raw.orgRole === 'dept_mgr' && gms[0] && gms[0].id !== raw.id) pid = gms[0].id;
-          else if (raw.orgRole === 'leader') { const dm = deptMgrs.find(x => x.dept === raw.dept && x.id !== raw.id); pid = dm ? dm.id : (gms[0] && gms[0].id !== raw.id ? gms[0].id : ''); }
-          else if (raw.orgRole === 'employee') { const ld = leaders.find(x => x.dept === raw.dept && x.id !== raw.id), dm = deptMgrs.find(x => x.dept === raw.dept && x.id !== raw.id); pid = ld ? ld.id : (dm ? dm.id : (gms[0] && gms[0].id !== raw.id ? gms[0].id : '')); }
+          if (x.role === 'dept_mgr' && gms[0] && gms[0].id !== x.id) pid = gms[0].id;
+          else if (x.role === 'leader') { const dm = dms.find(d => d.dept === x.dept && d.id !== x.id); pid = dm ? dm.id : (gms[0] && gms[0].id !== x.id ? gms[0].id : ''); }
+          else if (x.role === 'employee') { const ld = lds.find(l => l.dept === x.dept && l.id !== x.id), dm = dms.find(d => d.dept === x.dept && d.id !== x.id); pid = ld ? ld.id : (dm ? dm.id : (gms[0] && gms[0].id !== x.id ? gms[0].id : '')); }
         }
         if (pid && map.has(pid)) map.get(pid).children.push(node); else roots.push(node);
       });
-      const sortTree = (arr) => { arr.sort((a,b) => (ORG_META[a.orgRole]?.order||9)-(ORG_META[b.orgRole]?.order||9) || (a.name||'').localeCompare(b.name||'','ar')); arr.forEach(n => sortTree(n.children)); };
-      sortTree(roots); return roots;
+      const sort = (arr) => { arr.sort((a,b) => (ORG_META[a.role]?.order||9)-(ORG_META[b.role]?.order||9) || a.name.localeCompare(b.name,'ar')); arr.forEach(n => sort(n.children)); };
+      sort(roots); return roots;
     };
-    const countDescendants = (n) => n.children.reduce((s,c) => s + 1 + countDescendants(c), 0);
-    window.toggleOrgNode = (id) => { if (orgCollapsed.has(id)) orgCollapsed.delete(id); else orgCollapsed.add(id); renderOrgChart(); };
-    window.expandAllOrg = () => { orgCollapsed.clear(); renderOrgChart(); };
-    window.collapseAllOrg = () => { getEffectiveOrgList().forEach(x => { if (x.orgRole !== 'employee') orgCollapsed.add(x.id); }); renderOrgChart(); };
-    window.setOrgLevelFilter = (lvl) => { document.getElementById('orgLevelFilter').value = lvl; renderOrgChart(); };
-    window.resetOrgFilters = () => { document.getElementById('orgSearchInput').value=''; document.getElementById('orgLevelFilter').value='all'; document.getElementById('orgDeptFilter').value='all'; renderOrgChart(); };
-    window.printOrgChart = () => { document.body.classList.add('print-org'); window.print(); setTimeout(() => document.body.classList.remove('print-org'), 300); };
+    const countOrgDesc = (n) => n.children.reduce((s,c) => s + 1 + countOrgDesc(c), 0);
+
     window.renderOrgChart = () => {
-      const rootEl = document.getElementById('orgTreeRoot'); if (!rootEl) return;
-      const items = getEffectiveOrgList();
-      document.getElementById('orgStatTotal').textContent = items.length;
-      document.getElementById('orgStatGm').textContent = items.filter(x => x.orgRole === 'gm').length;
-      document.getElementById('orgStatDeptMgr').textContent = items.filter(x => x.orgRole === 'dept_mgr').length;
-      document.getElementById('orgStatLeader').textContent = items.filter(x => x.orgRole === 'leader').length;
-      document.getElementById('orgStatEmp').textContent = items.filter(x => x.orgRole === 'employee').length;
-      const dSel = document.getElementById('orgDeptFilter'), curDept = dSel.value || 'all', depts = [...new Set(items.map(x => x.dept).filter(Boolean))];
-      dSel.innerHTML = `<option value="all">كل الأقسام</option>` + depts.map(d => `<option value="${d}">${d}</option>`).join('');
-      dSel.value = depts.includes(curDept) ? curDept : 'all';
-      const q = (document.getElementById('orgSearchInput')?.value || '').trim().toLowerCase(), lvl = document.getElementById('orgLevelFilter')?.value || 'all', dept = dSel.value || 'all', isFiltering = !!(q || lvl !== 'all' || dept !== 'all');
-      const matchesSelf = (n) => { const meta = ORG_META[n.orgRole] || ORG_META.employee; return (!q || (n.name||'').toLowerCase().includes(q) || (n.jobTitle||'').toLowerCase().includes(q) || (n.dept||'').toLowerCase().includes(q) || meta.label.includes(q)) && (lvl === 'all' || n.orgRole === lvl) && (dept === 'all' || n.dept === dept); };
-      const checkSub = (n) => { const selfM = matchesSelf(n), childM = n.children.some(c => checkSub(c).visible); return { selfM, childM, visible: selfM || childM }; };
+      const board = document.getElementById('orgShiftsBoard'); if (!board) return;
+      const all = getNormalizedOrgNodes(), scope = orgShiftView === 'all' ? all : all.filter(n => n.shift === orgShiftView);
+      document.getElementById('orgKTotal').textContent = scope.length;
+      document.getElementById('orgKGm').textContent = scope.filter(x => x.role === 'gm').length;
+      document.getElementById('orgKDm').textContent = scope.filter(x => x.role === 'dept_mgr').length;
+      document.getElementById('orgKLd').textContent = scope.filter(x => x.role === 'leader').length;
+      document.getElementById('orgKEmp').textContent = scope.filter(x => x.role === 'employee').length;
+      const dSel = document.getElementById('orgDeptFilter'), curD = dSel.value || 'all', depts = [...new Set(all.map(x => x.dept).filter(Boolean))];
+      dSel.innerHTML = `<option value="all">كل الأقسام</option>` + depts.map(d => `<option value="${d}">${d}</option>`).join(''); dSel.value = depts.includes(curD) ? curD : 'all';
+      const q = (document.getElementById('orgQInput')?.value||'').trim().toLowerCase(), lvl = document.getElementById('orgLvlFilter').value, dept = dSel.value, filtering = !!(q || lvl !== 'all' || dept !== 'all');
+      const byId = new Map(all.map(n => [n.id, n])), chainSet = orgSelectedChainId && byId.has(orgSelectedChainId) ? getOrgChainSet(all, orgSelectedChainId) : null;
+      const chHint = document.getElementById('orgChainHint');
+      if (chainSet) { const t = byId.get(orgSelectedChainId), boss = t.parentId && byId.has(t.parentId) ? byId.get(t.parentId).name : 'رأس الهرم', subs = all.filter(x => x.parentId === t.id).length; document.getElementById('orgChainText').innerHTML = `🧭 المحدد: <strong>${t.name}</strong> (${ORG_META[t.role]?.label||'موظف'}) • يتبع لـ: <strong>${boss}</strong> • التابعون مباشرة: <strong>${subs}</strong>`; chHint.classList.add('show'); } else chHint.classList.remove('show');
+      const matchSelf = (n) => { const m = ORG_META[n.role] || ORG_META.employee; return (!q || n.name.toLowerCase().includes(q) || n.jobTitle.toLowerCase().includes(q) || n.dept.toLowerCase().includes(q) || m.label.includes(q)) && (lvl === 'all' || n.role === lvl) && (dept === 'all' || n.dept === dept); };
+      const subMatches = (n) => matchSelf(n) || n.children.some(c => subMatches(c));
+      const cardHtml = (n) => {
+        const m = ORG_META[n.role] || ORG_META.employee, boss = n.parentId && byId.has(n.parentId) ? byId.get(n.parentId).name : (n.role === 'gm' ? 'رأس الهرم' : 'تلقائي'), initials = n.name.trim().split(' ').slice(0,2).map(w=>w[0]||'').join('');
+        const isMatch = filtering && matchSelf(n), inChain = chainSet && chainSet.has(n.id), isDim = (filtering && !isMatch) || (chainSet && !inChain), hasKids = n.children.length > 0, isCol = !filtering && orgCollapsed.has(n.id), total = countOrgDesc(n);
+        const acts = isManager() ? `<div class="org-nc-acts"><button type="button" class="org-nc-btn" title="تعديل" onclick="event.stopPropagation();openOrgNodeModal('${n.id}')">✏️</button>${orgNodesData.some(x=>x.id===n.id)?`<button type="button" class="org-nc-btn del" title="حذف" onclick="event.stopPropagation();openOrgDelModal('${n.id}')">🗑️</button>`:''}</div>` : '';
+        return `<div class="org-ncard lvl-${n.role} ${isMatch?'match':''} ${inChain?'chain-focus':''} ${isDim?'dim':''}" onclick="selectOrgChain('${n.id}')">${acts}<div class="org-nc-top" style="padding-left:${isManager()?'52px':'0'}"><div class="org-nc-av org-av-${n.role}">${initials}</div><div style="min-width:0"><div class="org-nc-name">${n.name}</div><div class="org-nc-title">${n.jobTitle}</div></div></div><div class="org-nc-tags"><span class="org-leg-pill org-lb-${n.role}">${m.icon} ${m.label}</span><span class="org-tag">${n.dept}</span><span class="org-tag shift ${n.shift==='مسائي'?'eve':''}">${n.shift==='مسائي'?'🌙':'☀️'} ${n.shift}</span></div><div class="org-nc-boss"><span>يتبع لـ: <strong>${boss}</strong></span>${hasKids?`<span>الفريق: <strong>${total}</strong></span>`:''}</div>${hasKids?`<button type="button" class="org-toggle-btn ${isCol?'collapsed':''}" onclick="toggleOrgCollapse('${n.id}', event)">${isCol?`+ ${total}`:'−'}</button>`:''}</div>`;
+      };
       const visited = new Set();
       const renderNode = (n) => {
-        if (visited.has(n.id)) return ''; visited.add(n.id);
-        const meta = ORG_META[n.orgRole] || ORG_META.employee, res = checkSub(n);
-        if (isFiltering && !res.visible) return '';
-        const hasKids = n.children.length > 0, totalKids = countDescendants(n), isCol = !isFiltering && orgCollapsed.has(n.id), initials = (n.name||'MN').trim().slice(0,2);
-        const mgrActs = isManager() ? `<div class="org-card-actions"><button type="button" class="org-mini-act" title="تعديل" onclick="openOrgNodeModal('${n.id}')">✏️</button>${orgNodesData.some(x=>x.id===n.id)?`<button type="button" class="org-mini-act" title="حذف" onclick="deleteOrgNode('${n.id}')">🗑️</button>`:''}</div>` : '';
-        const toggleBtn = hasKids ? `<button type="button" class="org-toggle-btn ${isCol?'collapsed':''}" onclick="toggleOrgNode('${n.id}')">${isCol?`+ ${totalKids}`:'−'}</button>` : '';
-        return `<li><div class="org-node-card lvl-${n.orgRole||'employee'} ${isFiltering?(res.selfM?'org-match':'org-dim'):''}">${mgrActs}<div class="org-card-top"><div class="org-avatar org-av-${n.orgRole||'employee'}">${initials}</div><div style="min-width:0;padding-left:${isManager()?'44px':'0'}"><div class="org-name">${n.name||'-'}</div><div class="org-title">${n.jobTitle||meta.label}</div></div></div><div class="org-meta"><span class="org-lvl-badge ob-${n.orgRole||'employee'}">${meta.icon} ${meta.label}</span><span class="badge b-neutral">${n.dept||'-'}</span>${n.shiftType?`<span class="badge b-info">${n.shiftType}</span>`:''}</div>${toggleBtn}</div>${hasKids?`<ul class="${isCol?'org-children-hidden':''}">${n.children.map(renderNode).join('')}</ul>`:''}</li>`;
+        if (visited.has(n.id) || (filtering && !subMatches(n))) return ''; visited.add(n.id);
+        const isCol = !filtering && orgCollapsed.has(n.id), visKids = n.children.filter(c => !filtering || subMatches(c));
+        const allEmp = visKids.length > 0 && visKids.every(c => c.role === 'employee' && c.children.length === 0);
+        const kidsHtml = visKids.length > 0 ? (allEmp ? `<div class="org-emp-cluster-wrap ${isCol?'org-hidden-kids':''}"><div class="org-emp-cluster ${visKids.length===1?'single':''}">${visKids.map(cardHtml).join('')}</div></div>` : `<ul class="${isCol?'org-hidden-kids':''}">${visKids.map(renderNode).join('')}</ul>`) : '';
+        return `<li>${cardHtml(n)}${kidsHtml}</li>`;
       };
-      const html = buildOrgForest(items).map(renderNode).filter(Boolean).join('');
-      rootEl.innerHTML = html ? `<ul>${html}</ul>` : `<div class="org-empty-state">🔍 لا توجد بطاقات مطابقة للبحث الحالي${isManager()?'<br><br><button type="button" class="btn-anim" onclick="syncOrgFromUsers()">🔄 مزامنة الموظفين تلقائياً</button>':''}</div>`;
+      const shiftsToShow = orgShiftView === 'all' ? ['صباحي', 'مسائي'] : [orgShiftView];
+      board.innerHTML = shiftsToShow.map(sh => {
+        const list = all.filter(n => n.shift === sh), treeHtml = buildOrgForest(list).map(renderNode).filter(Boolean).join(''), isEve = sh === 'مسائي';
+        const stats = `${list.filter(x=>x.role==='gm').length} مدير عام • ${list.filter(x=>x.role==='dept_mgr').length} مدراء أقسام • ${list.filter(x=>x.role==='leader').length} ليدرات • ${list.filter(x=>x.role==='employee').length} موظف`;
+        return `<section class="org-shift-section"><div class="org-shift-head ${isEve?'evening':'morning'}"><h2>${isEve?'🌙 هيكل الدوام المسائي':'☀️ هيكل الدوام الصباحي'}</h2><small>${stats}</small></div><div class="org-shift-canvas"><div class="org-zoom-stage" style="transform:scale(${orgZoom})">${treeHtml?`<div class="org-tree"><ul>${treeHtml}</ul></div>`:`<div class="org-empty">لا توجد بطاقات مضافة في الدوام ${sh} بعد${isManager()?'<br><br><button type="button" class="btn-anim" onclick="syncOrgFromUsers()">🔄 مزامنة الموظفين</button>':''}</div>`}</div></div></section>`;
+      }).join('');
+    };
+    window.refreshOrgParentDropdown = (selectedParent) => {
+      const all = getNormalizedOrgNodes(), id = document.getElementById('orgFId').value, role = document.getElementById('orgFRole').value, shift = document.getElementById('orgFShift').value, pSel = document.getElementById('orgFParent'), cur = selectedParent !== undefined ? selectedParent : pSel.value;
+      const same = all.filter(n => n.id !== id && n.shift === shift && ORG_META[n.role].order <= ORG_META[role].order).sort((a,b) => ORG_META[a.role].order - ORG_META[b.role].order || a.name.localeCompare(b.name,'ar'));
+      const other = all.filter(n => n.id !== id && n.shift !== shift && n.role !== 'employee');
+      pSel.innerHTML = `<option value="">بدون مسؤول (قمة الهرم)</option>` + same.map(n => `<option value="${n.id}">${ORG_META[n.role].icon} ${n.name} — ${n.dept} (${ORG_META[n.role].label})</option>`).join('') + (other.length ? `<optgroup label="مسؤولون من الدوام الآخر">` + other.map(n => `<option value="${n.id}">${ORG_META[n.role].icon} ${n.name} — ${n.shift}</option>`).join('') + `</optgroup>` : '');
+      pSel.value = cur || '';
     };
     window.openOrgNodeModal = (id = '') => {
-      if (!isManager()) return; const items = getEffectiveOrgList(), parentSel = document.getElementById('orgNodeParent');
-      parentSel.innerHTML = `<option value="">تلقائي حسب المستوى والقسم</option>` + items.filter(x => x.id !== id).map(x => `<option value="${x.id}">${ORG_META[x.orgRole]?.icon||'👤'} ${x.name} — ${x.jobTitle||ORG_META[x.orgRole]?.label}</option>`).join('');
-      const ex = items.find(x => x.id === id);
-      document.getElementById('orgNodeId').value = ex ? ex.id : ''; document.getElementById('orgModalTitle').textContent = ex ? '✏️ تعديل بطاقة في الهيكل' : '🌳 إضافة بطاقة جديدة للهيكل';
-      document.getElementById('orgNodeName').value = ex ? (ex.name||'') : ''; document.getElementById('orgNodeTitle').value = ex ? (ex.jobTitle||'') : '';
-      document.getElementById('orgNodeRole').value = ex ? (ex.orgRole||'employee') : 'employee'; document.getElementById('orgNodeDept').value = ex ? (ex.dept||'Technical Support FTTH') : 'Technical Support FTTH';
-      document.getElementById('orgNodeShift').value = ex ? (ex.shiftType||'صباحي') : 'صباحي'; parentSel.value = ex ? (ex.parentId||'') : '';
-      openModal('orgNodeModal');
+      if (!isManager()) return; const ex = getNormalizedOrgNodes().find(n => n.id === id);
+      document.getElementById('orgFId').value = ex ? ex.id : ''; document.getElementById('orgModalTitle').textContent = ex ? '✏️ تعديل البطاقة' : '➕ إضافة موظف / منصب جديد';
+      document.getElementById('orgFName').value = ex ? ex.name : ''; document.getElementById('orgFTitle').value = ex ? ex.jobTitle : '';
+      document.getElementById('orgFRole').value = ex ? ex.role : 'employee'; document.getElementById('orgFShift').value = ex ? ex.shift : (orgShiftView === 'مسائي' ? 'مسائي' : 'صباحي');
+      document.getElementById('orgFDept').value = ex ? ex.dept : 'الدعم الفني FTTH'; refreshOrgParentDropdown(ex ? ex.parentId : ''); openModal('orgNodeModal');
     };
     window.saveOrgNode = async (e) => {
-      e.preventDefault(); if (!isManager()) return;
-      const rawId = document.getElementById('orgNodeId').value.trim(), data = { name:document.getElementById('orgNodeName').value.trim(), jobTitle:document.getElementById('orgNodeTitle').value.trim(), orgRole:document.getElementById('orgNodeRole').value, dept:document.getElementById('orgNodeDept').value.trim(), shiftType:document.getElementById('orgNodeShift').value, parentId:document.getElementById('orgNodeParent').value||'', updatedAt:Date.now() };
-      if (rawId) await setDoc(doc(db,"org_nodes",rawId), data, { merge:true }); else await addDoc(collection(db,"org_nodes"), data);
-      await logAudit('تحديث المخطط الهيكلي', `${data.name} (${ORG_META[data.orgRole]?.label})`); closeModal('orgNodeModal'); showToast('تم حفظ البطاقة في المخطط ✓');
+      e.preventDefault(); if (!isManager()) return; const id = document.getElementById('orgFId').value.trim();
+      const data = { name:document.getElementById('orgFName').value.trim(), jobTitle:document.getElementById('orgFTitle').value.trim(), orgRole:document.getElementById('orgFRole').value, shift:document.getElementById('orgFShift').value, shiftType:document.getElementById('orgFShift').value, dept:document.getElementById('orgFDept').value.trim(), parentId:document.getElementById('orgFParent').value || '', updatedAt:Date.now() };
+      if (id) await setDoc(doc(db,"org_nodes",id), data, { merge:true }); else await addDoc(collection(db,"org_nodes"), data);
+      await logAudit('تحديث المخطط الهيكلي', `${data.name} (${ORG_META[data.orgRole].label} - ${data.shift})`); closeModal('orgNodeModal'); showToast('تم الحفظ في المخطط ✓');
     };
-    window.deleteOrgNode = async (id) => { if (!isManager()) return; await deleteDoc(doc(db,"org_nodes",id)); await logAudit('حذف بطاقة هيكل', id); showToast('تم الحذف ✓'); };
+    window.openOrgDelModal = (id) => { if (!isManager()) return; const t = orgNodesData.find(x => x.id === id); if (!t) return; const kids = orgNodesData.filter(x => x.parentId === id).length; orgPendingDelId = id; document.getElementById('orgDelText').innerHTML = `هل تريد حذف <strong>${t.name}</strong>؟` + (kids ? `<br>⚠️ لديه <strong>${kids}</strong> تابعين سيتم ربطهم بمسؤوله الأعلى تلقائياً.` : ''); openModal('orgDelModal'); };
+    window.confirmOrgDelete = async () => { if (!isManager() || !orgPendingDelId) return; const t = orgNodesData.find(x => x.id === orgPendingDelId); const kids = orgNodesData.filter(x => x.parentId === orgPendingDelId); await Promise.all(kids.map(k => updateDoc(doc(db,"org_nodes",k.id), { parentId: t?.parentId || '' }))); await deleteDoc(doc(db,"org_nodes",orgPendingDelId)); if (orgSelectedChainId === orgPendingDelId) orgSelectedChainId = null; await logAudit('حذف بطاقة هيكل', t?.name || orgPendingDelId); closeModal('orgDelModal'); orgPendingDelId = null; showToast('تم الحذف وإعادة ربط التابعين ✓'); };
     window.syncOrgFromUsers = async () => {
       if (!isManager()) return; let count = 0;
       for (const u of usersList.filter(x => x.active !== false)) {
         if (!orgNodesData.some(x => x.id === u.uid)) {
           const role = u.orgRole || (u.role === 'manager' ? 'gm' : (u.role === 'supervisor' ? 'leader' : 'employee'));
           const title = u.jobTitle || (role === 'gm' ? 'المدير العام' : (role === 'leader' ? `ليدر قسم ${u.dept||''}` : `موظف ${u.dept||''}`));
-          await setDoc(doc(db,"org_nodes",u.uid), { name:u.name||u.email, jobTitle:title, orgRole:role, dept:u.dept||'الإدارة العامة', shiftType:u.shiftType||'صباحي', parentId:'', updatedAt:Date.now() }); count++;
+          await setDoc(doc(db,"org_nodes",u.uid), { name:u.name||u.email, jobTitle:title, orgRole:role, shift:u.shiftType||'صباحي', shiftType:u.shiftType||'صباحي', dept:u.dept||'الإدارة العامة', parentId:'', updatedAt:Date.now() }); count++;
         }
       }
-      await logAudit('مزامنة المخطط الهيكلي', `إضافة ${count} بطاقة جديدة`);
-      showToast(count > 0 ? `تمت مزامنة ${count} موظفاً في المخطط ✓` : 'جميع الموظفين متزامنون بالفعل ✓');
+      await logAudit('مزامنة المخطط الهيكلي', `إضافة ${count} بطاقة`); showToast(count > 0 ? `تمت مزامنة ${count} موظفاً ✓` : 'الجميع متزامنون بالفعل ✓');
     };
 
     function statusBadge(st){ if(['مقبولة','موافق','تم الإنجاز','مُرجع','تم الاستلام'].includes(st))return `<span class="badge b-success">✓ ${st}</span>`; if(['مرفوضة','مرفوض'].includes(st))return `<span class="badge b-danger">✕ ${st}</span>`; if(['قيد التنفيذ','بحوزة الموظف'].includes(st))return `<span class="badge b-info">⚙️ ${st}</span>`; return `<span class="badge b-warning">⏳ ${st}</span>`; }
@@ -928,28 +891,18 @@
     const hasDeptConflict=(l)=>l.status!=='مرفوضة'&&leavesData.some(o=>o.id!==l.id&&o.status!=='مرفوضة'&&o.dept===l.dept&&o.date===l.date);
     function renderProfile(){ if(!currentUser)return; const st=getUserShiftTimes(currentUser); document.getElementById('profName').textContent=currentUser.name; document.getElementById('profEmail').textContent=currentUser.email; document.getElementById('profDept').textContent=currentUser.dept; document.getElementById('profShift').textContent=`${currentUser.shiftType} (${st.start}-${st.end}) • عطلة: ${DAYS_AR[currentUser.offDay??5]}`; document.getElementById('profSalary').textContent=`${Number(currentUser.baseSalary).toLocaleString()} د.ع`; }
     function renderAnnouncements(){ if(!currentUser)return; const latest=announcementsData[0], box=document.getElementById('empAnnounceBox'); box.innerHTML=(latest&&!(latest.readBy||[]).some(x=>x.startsWith(currentUser.uid+'|')))?`<div class="announce-banner"><div><strong>📢 تعميم: ${latest.title}</strong><p style="font-size:.85rem">${latest.body}</p></div><button class="btn-anim btn-approve" onclick="markAnnouncementRead('${latest.id}')">قرأت ✓</button></div>`:''; document.getElementById('announcementsList').innerHTML=announcementsData.map(a=>{const r=(a.readBy||[]).map(x=>x.split('|')[1]||x),ir=(a.readBy||[]).some(x=>x.startsWith(currentUser.uid+'|')); return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><strong>📢 ${a.title}</strong>${isManager()?`<button class="icon-btn del" onclick="deleteDocByCol('announcements','${a.id}')">🗑️</button>`:(!ir?`<button class="btn-anim btn-approve" onclick="markAnnouncementRead('${a.id}')">قرأت ✓</button>`:`<span class="badge b-success">✓ مقروء</span>`)}</div><p style="margin-top:6px;font-size:.9rem">${a.body}</p>${isManager()?`<small style="color:var(--text-muted)">👁️ (${r.length}): ${r.join('، ')||'لا أحد'}</small>`:''}</div>`;}).join('')||`<div class="card" style="text-align:center">لا توجد تعميمات</div>`; }
-
-    window.renderHandovers = () => {
-      if (!currentUser) return; const st = document.getElementById('hoStatusFilter')?.value || 'all', list = handoversData.filter(h => st === 'all' || h.status === st);
-      document.getElementById('handoverList').innerHTML = list.map(h => {
-        const done = h.status === 'تم الاستلام', urg = (h.priority||'').includes('عاجل');
-        return `<div class="handover-card ${done?'done':(urg?'urgent':'')}"><div class="handover-meta"><strong>${h.emp}</strong><span class="badge b-info">${h.dept}</span><span class="badge b-violet">🔁 ${h.fromShift} ← ${h.toShift}</span><span class="badge ${urg?'b-danger':'b-neutral'}">${h.priority||'عادي'}</span>${statusBadge(h.status)}<small style="margin-right:auto;color:var(--text-muted)">${h.timeStr||''}</small></div><p style="font-size:.9rem;margin-bottom:6px">${h.summary}</p>${h.pendingFaults?`<div style="background:var(--bg-soft);border:1px solid var(--border);border-radius:10px;padding:8px 12px;font-size:.83rem;margin-bottom:8px"><strong>⚠️ الأعطال المعلقة:</strong> ${h.pendingFaults}</div>`:''}<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><small style="color:var(--text-muted)">${done?`تم الاستلام بواسطة: <strong>${h.receivedBy}</strong> (${h.receivedAt||''})`:'بانتظار استلام الشفت التالي'}</small><div style="display:flex;gap:8px">${!done&&h.uid!==currentUser.uid?`<button class="btn-anim btn-approve" onclick="receiveHandover('${h.id}')">استلام الشفت ✓</button>`:''}${(isManager()||h.uid===currentUser.uid)?`<button class="icon-btn del" onclick="deleteDocByCol('shift_handovers','${h.id}')">🗑️</button>`:''}</div></div></div>`;
-      }).join('') || `<div class="card" style="text-align:center;color:var(--text-muted)">لا توجد تقارير تسليم شفت حالياً</div>`;
-    };
-    window.submitHandover = async (e) => { e.preventDefault(); await addDoc(collection(db,"shift_handovers"),{ uid:currentUser.uid, emp:currentUser.name, dept:currentUser.dept, fromShift:document.getElementById('hoFromShift').value, toShift:document.getElementById('hoToShift').value, priority:document.getElementById('hoPrio').value, summary:document.getElementById('hoSummary').value.trim(), pendingFaults:document.getElementById('hoPendingFaults').value.trim(), status:'بانتظار الاستلام', timeStr:new Date().toLocaleString('ar-IQ'), receivedBy:'', receivedAt:'', createdAt:Date.now() }); e.target.reset(); closeModal('handoverModal'); showToast('تم إرسال تسليم الشفت ✓'); };
-    window.receiveHandover = async (id) => { await updateDoc(doc(db,"shift_handovers",id),{ status:'تم الاستلام', receivedBy:currentUser.name, receivedAt:new Date().toLocaleString('ar-IQ') }); showToast('تم تأكيد استلام الشفت ✓'); };
-    window.submitShiftOverride = async (e) => { e.preventDefault(); if(!isMgrOrSup())return; const sel=document.getElementById('ovEmp'), opt=sel.options[sel.selectedIndex], uid=sel.value, emp=opt.dataset.name, dept=opt.dataset.dept, date=document.getElementById('ovDate').value, tempShift=document.getElementById('ovShift').value, note=document.getElementById('ovNote').value.trim(); await setDoc(doc(db,"shift_overrides",`${uid}_${date}`),{ uid, emp, dept, date, tempShift, note, createdBy:currentUser.name, createdAt:Date.now() }); await addDoc(collection(db,"notifications"),{ targetUid:uid, title:'تعديل شفت مؤقت 🔁', time:'الآن', msg:`تم تغيير شفتك يوم ${date} إلى (${tempShift}) — ${note}`, createdAt:Date.now() }); await logAudit('تغيير شفت مؤقت',`${emp} | ${date} → ${tempShift}`); closeModal('shiftOverrideModal'); showToast('تم حفظ المناوبة المتغيرة ✓'); };
-    function renderShiftOverrides() { const el = document.getElementById('shiftOverridesBody'); if (!el) return; el.innerHTML = shiftOverridesData.map(o => `<tr><td><strong>${o.emp}</strong></td><td>${o.dept||'-'}</td><td>${o.date}</td><td><span class="badge ${o.tempShift==='عطلة'?'b-neutral':'b-violet'}">${o.tempShift}</span></td><td>${o.note||'-'}</td><td><small>${o.createdBy||'-'}</small></td><td><button class="icon-btn del" onclick="deleteDocByCol('shift_overrides','${o.id}')">🗑️</button></td></tr>`).join('') || `<tr><td colspan="7" style="text-align:center;padding:18px;color:var(--text-muted)">لا توجد مناوبات متغيرة مضافة</td></tr>`; }
-
+    window.renderHandovers = () => { if (!currentUser) return; const st = document.getElementById('hoStatusFilter')?.value || 'all', list = handoversData.filter(h => st === 'all' || h.status === st); document.getElementById('handoverList').innerHTML = list.map(h => { const done = h.status === 'تم الاستلام', urg = (h.priority||'').includes('عاجل'); return `<div class="handover-card ${done?'done':(urg?'urgent':'')}"><div class="handover-meta"><strong>${h.emp}</strong><span class="badge b-info">${h.dept}</span><span class="badge b-violet">🔁 ${h.fromShift} ← ${h.toShift}</span><span class="badge ${urg?'b-danger':'b-neutral'}">${h.priority||'عادي'}</span>${statusBadge(h.status)}<small style="margin-right:auto;color:var(--text-muted)">${h.timeStr||''}</small></div><p style="font-size:.9rem;margin-bottom:6px">${h.summary}</p>${h.pendingFaults?`<div style="background:var(--bg-soft);border:1px solid var(--border);border-radius:10px;padding:8px 12px;font-size:.83rem;margin-bottom:8px"><strong>⚠️ الأعطال المعلقة:</strong> ${h.pendingFaults}</div>`:''}<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><small style="color:var(--text-muted)">${done?`تم الاستلام بواسطة: <strong>${h.receivedBy}</strong> (${h.receivedAt||''})`:'بانتظار استلام الشفت التالي'}</small><div style="display:flex;gap:8px">${!done&&h.uid!==currentUser.uid?`<button class="btn-anim btn-approve" onclick="receiveHandover('${h.id}')">استلام الشفت ✓</button>`:''}${(isManager()||h.uid===currentUser.uid)?`<button class="icon-btn del" onclick="deleteDocByCol('shift_handovers','${h.id}')">🗑️</button>`:''}</div></div></div>`; }).join('') || `<div class="card" style="text-align:center;color:var(--text-muted)">لا توجد تقارير تسليم شفت</div>`; };
+    window.submitHandover = async (e) => { e.preventDefault(); await addDoc(collection(db,"shift_handovers"),{ uid:currentUser.uid, emp:currentUser.name, dept:currentUser.dept, fromShift:document.getElementById('hoFromShift').value, toShift:document.getElementById('hoToShift').value, priority:document.getElementById('hoPrio').value, summary:document.getElementById('hoSummary').value.trim(), pendingFaults:document.getElementById('hoPendingFaults').value.trim(), status:'بانتظار الاستلام', timeStr:new Date().toLocaleString('ar-IQ'), receivedBy:'', receivedAt:'', createdAt:Date.now() }); e.target.reset(); closeModal('handoverModal'); showToast('تم الإرسال ✓'); };
+    window.receiveHandover = async (id) => { await updateDoc(doc(db,"shift_handovers",id),{ status:'تم الاستلام', receivedBy:currentUser.name, receivedAt:new Date().toLocaleString('ar-IQ') }); showToast('تم الاستلام ✓'); };
+    window.submitShiftOverride = async (e) => { e.preventDefault(); if(!isMgrOrSup())return; const sel=document.getElementById('ovEmp'), opt=sel.options[sel.selectedIndex], uid=sel.value, emp=opt.dataset.name, dept=opt.dataset.dept, date=document.getElementById('ovDate').value, tempShift=document.getElementById('ovShift').value, note=document.getElementById('ovNote').value.trim(); await setDoc(doc(db,"shift_overrides",`${uid}_${date}`),{ uid, emp, dept, date, tempShift, note, createdBy:currentUser.name, createdAt:Date.now() }); await addDoc(collection(db,"notifications"),{ targetUid:uid, title:'تعديل شفت مؤقت 🔁', time:'الآن', msg:`تم تغيير شفتك يوم ${date} إلى (${tempShift}) — ${note}`, createdAt:Date.now() }); await logAudit('تغيير شفت مؤقت',`${emp} | ${date} → ${tempShift}`); closeModal('shiftOverrideModal'); showToast('تم الحفظ ✓'); };
+    function renderShiftOverrides() { const el = document.getElementById('shiftOverridesBody'); if (!el) return; el.innerHTML = shiftOverridesData.map(o => `<tr><td><strong>${o.emp}</strong></td><td>${o.dept||'-'}</td><td>${o.date}</td><td><span class="badge ${o.tempShift==='عطلة'?'b-neutral':'b-violet'}">${o.tempShift}</span></td><td>${o.note||'-'}</td><td><small>${o.createdBy||'-'}</small></td><td><button class="icon-btn del" onclick="deleteDocByCol('shift_overrides','${o.id}')">🗑️</button></td></tr>`).join('') || `<tr><td colspan="7" style="text-align:center;padding:18px;color:var(--text-muted)">لا توجد مناوبات متغيرة</td></tr>`; }
     const getFilteredAudit = () => { const s=(document.getElementById('auditSearch')?.value||'').trim().toLowerCase(), act=document.getElementById('auditActionFilter')?.value||'all'; return auditData.filter(a => (act==='all'||a.action===act) && (!s||(a.by||'').toLowerCase().includes(s)||(a.details||'').toLowerCase().includes(s)||(a.action||'').toLowerCase().includes(s))); };
     window.renderAudit = () => { const sel = document.getElementById('auditActionFilter'); if (sel) { const cur = sel.value || 'all', acts = [...new Set(auditData.map(a=>a.action).filter(Boolean))]; sel.innerHTML = `<option value="all">كل الإجراءات</option>` + acts.map(a=>`<option value="${a}">${a}</option>`).join(''); sel.value = acts.includes(cur) ? cur : 'all'; } document.getElementById('mgrAuditBody').innerHTML=getFilteredAudit().map(a=>`<tr><td><strong>${a.by}</strong></td><td><span class="badge b-info">${a.action}</span></td><td>${a.details}</td><td><small>${a.time}</small></td></tr>`).join('')||`<tr><td colspan="4" style="text-align:center;padding:20px">لا توجد حركات مطابقة</td></tr>`; };
-    window.exportAuditCSV = () => { const hdr=['المنفذ','الإجراء','التفاصيل','الوقت'], rows=getFilteredAudit().map(a=>[a.by,a.action,a.details,a.time]); const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\uFEFF'+[hdr,...rows].map(r=>r.map(v=>`"${String(v||'').replace(/"/g,'""')}"`).join(',')).join('\n')],{type:'text/csv;charset=utf-8;'})); a.download=`MadarNet-Audit-${curMonth}.csv`; a.click(); showToast('تم تصدير سجل الرقابة 📊'); };
+    window.exportAuditCSV = () => { const hdr=['المنفذ','الإجراء','التفاصيل','الوقت'], rows=getFilteredAudit().map(a=>[a.by,a.action,a.details,a.time]); const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\uFEFF'+[hdr,...rows].map(r=>r.map(v=>`"${String(v||'').replace(/"/g,'""')}"`).join(',')).join('\n')],{type:'text/csv;charset=utf-8;'})); a.download=`MadarNet-Audit-${curMonth}.csv`; a.click(); showToast('تم التصدير 📊'); };
     function renderNotifications() { if (!currentUser) return; const list = getVisibleNotifications(), read = getReadNotifIds(), unread = list.filter(n => !read.has(n.id)).length, b = document.getElementById('topNotifBadge'); if (b) { b.textContent = unread > 99 ? '99+' : unread; b.classList.toggle('show', unread > 0); } document.getElementById('notificationsList').innerHTML = list.map(n=>`<div class="notif-card ${read.has(n.id)?'':'unread'}"><div class="notif-icon">🔔</div><div><strong>${n.title}</strong> <small>• ${n.time}</small><p style="font-size:.86rem">${n.msg}</p></div></div>`).join('')||`<div class="card" style="text-align:center">لا توجد إشعارات</div>`; }
-
     window.renderCalendar=()=>{ if(!currentUser)return; const val=document.getElementById('calMonthPicker').value||curMonth,[y,m]=val.split('-').map(Number),fd=new Date(y,m-1,1).getDay(),dim=new Date(y,m,0).getDate(),off=currentUser.offDay??5; let h=DAYS_AR.map(n=>`<div class="cal-head">${n}</div>`).join(''); for(let i=0;i<fd;i++)h+=`<div class="cal-day empty"></div>`; for(let d=1;d<=dim;d++){ const ds=`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`,dow=new Date(y,m-1,d).getDay(),att=attendanceData.find(a=>a.uid===currentUser.uid&&a.date===ds),lv=leavesData.find(l=>l.uid===currentUser.uid&&l.status==='مقبولة'&&(l.date||'').startsWith(ds)),ov=getShiftOverride(currentUser.uid,ds); let c='',t=''; if(att){const pm=(att.lateMins||0)+(att.earlyMins||0);c=pm>0?'late':'present';t=pm>0?`-${pm}د`:att.checkIn;}else if(lv){c='leave';t=lv.type;}else if(ov){c=ov.tempShift==='عطلة'?'off':'override';t=ov.tempShift;}else if(dow===off){c='off';t='عطلة';} if(ov&&att)c+=' override'; h+=`<div class="cal-day ${c}"><span>${d}</span><span class="cal-tag">${t}</span></div>`; } document.getElementById('calendarGrid').innerHTML=h; };
     function renderPerfArchive(){ if(!currentUser)return; const now=new Date(); let h=''; for(let i=0;i<3;i++){ const dt=new Date(now.getFullYear(),now.getMonth()-i,1),ym=dt.toLocaleDateString('en-CA').slice(0,7),pen=attendanceData.filter(a=>a.uid===currentUser.uid&&(a.date||'').startsWith(ym)).reduce((s,a)=>s+Number(a.lateMins||0)+Number(a.earlyMins||0),0),pct=Math.max(50,100-pen*0.25).toFixed(1); h+=`<div class="bar-row"><div class="bar-meta"><span>شهر ${ym}</span><span>${pct}%</span></div><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div></div>`; } document.getElementById('perfArchiveBox').innerHTML=h; }
     function renderRoster(){ if(!isMgrOrSup())return; document.getElementById('mgrRosterBody').innerHTML=usersList.filter(u=>u.active!==false).map(u=>{const off=u.offDay??5,st=getShiftRangeByType(u.shiftType);let c='';for(let d=0;d<7;d++)c+=`<td>${d===off?'<span class="badge b-neutral">عطلة</span>':'<span class="badge b-success">دوام</span>'}</td>`;return `<tr><td><strong>${u.name}</strong></td><td>${u.dept||'-'}</td><td><span class="badge b-info">${u.shiftType||'صباحي'} (${st.start}-${st.end})</span></td>${c}<td class="mgr-only-el" style="${isManager()?'':'display:none'}"><button class="icon-btn edit" onclick="openEditEmpModal('${u.uid}')">✏️</button></td></tr>`;}).join(''); renderShiftOverrides(); }
-
     function renderAnalytics(){
       if(!isManager())return;
       const sc=usersList.filter(u=>u.role!=='manager'&&u.active!==false).map(u=>{const att=attendanceData.filter(a=>a.uid===u.uid&&isInCurrentCycle(a.date)),pen=att.reduce((s,a)=>s+Number(a.lateMins||0)+Number(a.earlyMins||0),0);return {...u,attCount:att.length,pen,score:Number(Math.min(100,Math.max(0,100-pen*0.25+att.length*0.5)).toFixed(1))};}).sort((a,b)=>b.score-a.score);
@@ -966,7 +919,6 @@
       if (chartTrendInst) chartTrendInst.destroy(); const c3=document.getElementById('chartTrendCanvas');
       if (c3) chartTrendInst = new Chart(c3, { type:'line', data:{ labels:days, datasets:[{ label:'عدد الحاضرين', data:vals, borderColor:'#2563eb', backgroundColor:'rgba(37,99,235,.15)', fill:true, tension:.38, pointRadius:4, pointBackgroundColor:'#06b6d4' }] }, options:{ responsive:true, maintainAspectRatio:false, scales:{ x:{ ticks:{ color:txtCol }, grid:{ display:false } }, y:{ beginAtZero:true, ticks:{ stepSize:1, color:txtCol }, grid:{ color:gridCol } } }, plugins:{ legend:{ labels:{ color:txtCol, font:{ family:'Cairo' } } } } } });
     }
-
     window.supRecommend = async (col, id, supStatus) => { if (!isSupervisor()) return; await updateDoc(doc(db, col, id), { supStatus, supNote:`${supStatus} بواسطة المشرف ${currentUser.name}` }); await logAudit('توصية مشرف', `${col} -> ${supStatus}`); showToast(`تم تسجيل ${supStatus} ✓`); };
     window.renderEmpLeaves=()=>{ const st=document.getElementById('empLeaveStatusFilter').value,tp=document.getElementById('empLeaveTypeFilter').value; document.getElementById('empLeavesBody').innerHTML=leavesData.filter(l=>l.uid===currentUser?.uid&&(st==='all'||l.status===st)&&(tp==='all'||l.type===tp)).map(l=>`<tr><td><strong>${l.emp}</strong></td><td>${l.dept}</td><td><span class="badge b-info">${l.type}</span></td><td>${l.duration}</td><td>${l.date}</td><td>${statusBadge(l.status)}</td><td>${supBadge(l)} <small>${l.note||'-'}</small></td><td>${l.status==='معلقة'?`<button class="icon-btn del" onclick="deleteDocByCol('leaves','${l.id}')">✕</button>`:'-'}</td></tr>`).join('')||`<tr><td colspan="8" style="text-align:center;padding:20px">لا توجد إجازات</td></tr>`; };
     const actionBtnsForReq = (col, it, okLabel, noLabel) => { if (isManager()) return `${supBadge(it)} <button class="btn-anim btn-approve" onclick="${col==='leaves'?'decideLeave':(col==='online_requests'?'decideOnline':'decideOvertime')}('${it.id}','${okLabel}')">✓</button> <button class="btn-anim btn-reject" onclick="${col==='leaves'?'decideLeave':(col==='online_requests'?'decideOnline':'decideOvertime')}('${it.id}','${noLabel}')">✕</button>`; if (isSupervisor()) return `${supBadge(it)} <button class="btn-anim btn-sup" onclick="supRecommend('${col}','${it.id}','توصية بالموافقة')">✓ توصية</button> <button class="btn-anim btn-reject" onclick="supRecommend('${col}','${it.id}','اعتراض مشرف')">✕</button>`; return ''; };
