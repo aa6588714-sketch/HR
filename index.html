@@ -8,8 +8,8 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Madar net" />
-  <link rel="icon" type="image/png" href="logo.png" />
-  <link rel="apple-touch-icon" href="logo.png" />
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  <link rel="apple-touch-icon" href="logo.svg" />
   <link rel="manifest" href="manifest.json" />
   <title>Madar net | نظام إدارة الموارد البشرية</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -120,7 +120,7 @@
     .toast{position:fixed;bottom:20px;left:16px;right:16px;max-width:420px;margin:0 auto;text-align:center;z-index:6000;background:linear-gradient(135deg,#070d1f,#2563eb);color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;font-size:.88rem;box-shadow:0 12px 28px rgba(7,13,31,.35);transform:translateY(140px);opacity:0;transition:var(--transition)}.toast.show{transform:translateY(0);opacity:1}
     .payslip-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--border);font-size:.9rem}
 
-    /* === المخطط الهيكلي الشبكي (صباحي + مسائي) === */
+    /* المخطط الهيكلي الشبكي (صباحي + مسائي) */
     .org-kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-bottom:14px}
     .org-kpi{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:12px 15px;display:flex;align-items:center;justify-content:space-between;box-shadow:var(--shadow-sm);cursor:pointer;transition:var(--transition)}
     .org-kpi:hover{transform:translateY(-3px);border-color:var(--primary)}.org-kpi small{display:block;font-size:.74rem;color:var(--text-muted);font-weight:700}.org-kpi strong{font-size:1.3rem;font-weight:900;color:var(--navy-deep)}
@@ -324,15 +324,11 @@
         <div class="card"><h3 style="color:var(--primary);font-size:1rem;margin-bottom:12px">📊 أرشيف تقييم الأشهر السابقة</h3><div id="perfArchiveBox"></div></div>
       </section>
 
-      <!-- صفحة المخطط الهيكلي الشبكي المدمجة (صباحي + مسائي) -->
       <section class="page-view" id="page-org-chart">
         <div class="page-header-bar">
           <div class="page-header-title">
             <div class="title-icon">🌳</div>
-            <div>
-              <span>Madar net — المخطط الهيكلي الشبكي</span>
-              <div style="font-size:.76rem;color:var(--text-muted);font-weight:600">المدير العام ← مدير القسم ← الليدر ← الموظفين</div>
-            </div>
+            <div><span>Madar net — المخطط الهيكلي الشبكي</span><div style="font-size:.76rem;color:var(--text-muted);font-weight:600">المدير العام ← مدير القسم ← الليدر ← الموظفين</div></div>
           </div>
           <div class="filters-bar" style="margin:0">
             <button type="button" class="btn-outline" onclick="printOrgChart()">🖨️ طباعة</button>
@@ -340,7 +336,6 @@
             <button type="button" class="btn-anim mgr-only-el" onclick="openOrgNodeModal()">+ إضافة موظف / منصب</button>
           </div>
         </div>
-
         <div class="org-kpi-row">
           <div class="org-kpi" onclick="setOrgLevelFilter('all')"><div><small>إجمالي الكادر</small><strong id="orgKTotal">0</strong></div><div class="org-kpi-ic g-cyan">👥</div></div>
           <div class="org-kpi" onclick="setOrgLevelFilter('gm')"><div><small>المدير العام</small><strong id="orgKGm">0</strong></div><div class="org-kpi-ic g-amber">👑</div></div>
@@ -348,62 +343,34 @@
           <div class="org-kpi" onclick="setOrgLevelFilter('leader')"><div><small>الليدرات</small><strong id="orgKLd">0</strong></div><div class="org-kpi-ic g-violet">🧭</div></div>
           <div class="org-kpi" onclick="setOrgLevelFilter('employee')"><div><small>الموظفون</small><strong id="orgKEmp">0</strong></div><div class="org-kpi-ic g-emerald">👤</div></div>
         </div>
-
         <div class="org-shift-tabs">
           <button type="button" class="org-shift-tab active" data-shift="all" onclick="setOrgShiftView('all')">🌐 الهيكل الكامل (صباحي + مسائي)</button>
           <button type="button" class="org-shift-tab morn" data-shift="صباحي" onclick="setOrgShiftView('صباحي')">☀️ الدوام الصباحي</button>
           <button type="button" class="org-shift-tab eve" data-shift="مسائي" onclick="setOrgShiftView('مسائي')">🌙 الدوام المسائي</button>
         </div>
-
         <div class="org-toolbar">
           <div class="org-toolbar-grp">
             <div class="org-search-box"><span>🔍</span><input type="text" id="orgQInput" placeholder="ابحث بالاسم أو الوظيفة أو القسم..." oninput="renderOrgChart()"></div>
-            <select class="form-control" id="orgLvlFilter" onchange="renderOrgChart()">
-              <option value="all">كل الدرجات</option>
-              <option value="gm">👑 مدير عام</option>
-              <option value="dept_mgr">🏢 مدير قسم</option>
-              <option value="leader">🧭 ليدر</option>
-              <option value="employee">👤 موظفين</option>
-            </select>
-            <select class="form-control" id="orgDeptFilter" onchange="renderOrgChart()">
-              <option value="all">كل الأقسام</option>
-            </select>
+            <select class="form-control" id="orgLvlFilter" onchange="renderOrgChart()"><option value="all">كل الدرجات</option><option value="gm">👑 مدير عام</option><option value="dept_mgr">🏢 مدير قسم</option><option value="leader">🧭 ليدر</option><option value="employee">👤 موظفين</option></select>
+            <select class="form-control" id="orgDeptFilter" onchange="renderOrgChart()"><option value="all">كل الأقسام</option></select>
           </div>
           <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center">
             <button type="button" class="btn-outline" onclick="expandAllOrg()">+ توسيع الكل</button>
             <button type="button" class="btn-outline" onclick="collapseAllOrg()">− طي الكل</button>
             <button type="button" class="btn-outline" onclick="clearOrgFilters()">مسح</button>
-            <div class="org-zoom-grp" title="تكبير / تصغير المخطط">
-              <button type="button" class="org-zoom-btn" onclick="changeOrgZoom(-0.1)">−</button>
-              <span id="orgZoomLbl" style="font-size:.76rem;font-weight:800;min-width:42px;text-align:center">100%</span>
-              <button type="button" class="org-zoom-btn" onclick="changeOrgZoom(0.1)">+</button>
-            </div>
+            <div class="org-zoom-grp"><button type="button" class="org-zoom-btn" onclick="changeOrgZoom(-0.1)">−</button><span id="orgZoomLbl" style="font-size:.76rem;font-weight:800;min-width:42px;text-align:center">100%</span><button type="button" class="org-zoom-btn" onclick="changeOrgZoom(0.1)">+</button></div>
           </div>
         </div>
-
         <div class="org-legend">
-          <div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center">
-            <span class="org-leg-pill org-lb-gm">👑 مدير عام</span>
-            <span class="org-leg-pill org-lb-dept_mgr">🏢 مدير قسم</span>
-            <span class="org-leg-pill org-lb-leader">🧭 ليدر</span>
-            <span class="org-leg-pill org-lb-employee">👤 موظف</span>
-          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center"><span class="org-leg-pill org-lb-gm">👑 مدير عام</span><span class="org-leg-pill org-lb-dept_mgr">🏢 مدير قسم</span><span class="org-leg-pill org-lb-leader">🧭 ليدر</span><span class="org-leg-pill org-lb-employee">👤 موظف</span></div>
           <span style="color:var(--text-muted)">💡 اضغط على أي بطاقة لتحديد سلسلة المسؤولية (من مسؤول عن من)</span>
         </div>
-
-        <div class="org-chain-hint" id="orgChainHint">
-          <span id="orgChainText"></span>
-          <button type="button" class="btn-outline" style="padding:5px 10px;font-size:.76rem" onclick="clearOrgChain()">إلغاء التحديد</button>
-        </div>
-
+        <div class="org-chain-hint" id="orgChainHint"><span id="orgChainText"></span><button type="button" class="btn-outline" style="padding:5px 10px;font-size:.76rem" onclick="clearOrgChain()">إلغاء التحديد</button></div>
         <div class="org-shifts-board" id="orgShiftsBoard"></div>
       </section>
 
       <section class="page-view" id="page-shift-handover">
-        <div class="page-header-bar">
-          <div class="page-header-title"><div class="title-icon">🔄</div><span>سجل تسليم الشفت (Morning ↔ Evening)</span></div>
-          <div class="filters-bar" style="margin:0"><select class="form-control" id="hoStatusFilter" onchange="renderHandovers()"><option value="all">كل الحالات</option><option value="بانتظار الاستلام">بانتظار الاستلام</option><option value="تم الاستلام">تم الاستلام</option></select><button class="btn-anim" onclick="openModal('handoverModal')">+ تسليم شفت جديد</button></div>
-        </div>
+        <div class="page-header-bar"><div class="page-header-title"><div class="title-icon">🔄</div><span>سجل تسليم الشفت (Morning ↔ Evening)</span></div><div class="filters-bar" style="margin:0"><select class="form-control" id="hoStatusFilter" onchange="renderHandovers()"><option value="all">كل الحالات</option><option value="بانتظار الاستلام">بانتظار الاستلام</option><option value="تم الاستلام">تم الاستلام</option></select><button class="btn-anim" onclick="openModal('handoverModal')">+ تسليم شفت جديد</button></div></div>
         <div id="handoverList"></div>
       </section>
 
@@ -460,7 +427,7 @@
       <section class="page-view" id="page-notifications"><div class="page-header-bar"><div class="page-header-title"><div class="title-icon">🔔</div><span>الإشعارات والتنبيهات الفورية</span></div><div class="filters-bar" style="margin:0"><button class="btn-anim" id="enableNotifBtn" onclick="enableBrowserNotifications()">🔔 تفعيل إشعارات الجهاز</button><button class="btn-outline" onclick="markAllNotificationsRead()">تحديد الكل كمقروء ✓</button></div></div><div id="notificationsList"></div></section>
     </main>
   </div>
-<!-- MODALS -->
+   <!-- MODALS -->
   <div class="modal-overlay" id="orgNodeModal"><div class="modal-box"><div class="modal-header"><h3 style="color:var(--primary)" id="orgModalTitle">🌳 إضافة موظف / منصب جديد</h3><button class="icon-btn del" onclick="closeModal('orgNodeModal')">✕</button></div><form onsubmit="saveOrgNode(event)"><input type="hidden" id="orgFId"><div class="grid-2"><div class="form-group"><label>الاسم الكامل</label><input type="text" class="form-control" id="orgFName" required placeholder="مثال: علي حسين"></div><div class="form-group"><label>المسمى الوظيفي</label><input type="text" class="form-control" id="orgFTitle" required placeholder="مثال: مدير قسم FTTH"></div></div><div class="grid-2"><div class="form-group"><label>الدرجة الوظيفية</label><select class="form-control" id="orgFRole" onchange="refreshOrgParentDropdown()"><option value="gm">👑 مدير عام</option><option value="dept_mgr">🏢 مدير قسم</option><option value="leader">🧭 ليدر</option><option value="employee" selected>👤 موظف</option></select></div><div class="form-group"><label>الدوام (الشفت)</label><select class="form-control" id="orgFShift" onchange="refreshOrgParentDropdown()"><option value="صباحي">☀️ صباحي</option><option value="مسائي">🌙 مسائي</option></select></div></div><div class="grid-2"><div class="form-group"><label>القسم</label><input type="text" class="form-control" id="orgFDept" list="deptSuggestions" required placeholder="اختر أو اكتب قسماً"></div><div class="form-group"><label>المسؤول المباشر (يتبع لـ)</label><select class="form-control" id="orgFParent"><option value="">بدون (قمة الهرم)</option></select></div></div><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px"><button type="button" class="btn-outline" onclick="closeModal('orgNodeModal')">إلغاء</button><button type="submit" class="btn-anim">حفظ في المخطط ✓</button></div></form></div></div>
   <div class="modal-overlay" id="orgDelModal"><div class="modal-box" style="max-width:410px;text-align:center"><div style="font-size:2.4rem;margin-bottom:8px">🗑️</div><h3 style="color:var(--coral);margin-bottom:8px">تأكيد حذف البطاقة</h3><p id="orgDelText" style="font-size:.88rem;color:var(--text-muted);margin-bottom:16px;line-height:1.6"></p><div style="display:flex;justify-content:center;gap:10px"><button type="button" class="btn-outline" onclick="closeModal('orgDelModal')">إلغاء</button><button type="button" class="btn-anim btn-reject" style="padding:10px 20px" onclick="confirmOrgDelete()">نعم، احذف</button></div></div></div>
   <div class="modal-overlay" id="handoverModal"><div class="modal-box"><div class="modal-header"><h3 style="color:var(--primary)">🔄 تسليم شفت جديد</h3><button class="icon-btn del" onclick="closeModal('handoverModal')">✕</button></div><form onsubmit="submitHandover(event)"><div class="grid-2"><div class="form-group"><label>من شفت</label><select class="form-control" id="hoFromShift"><option value="صباحي">صباحي ☀️</option><option value="مسائي">مسائي 🌙</option></select></div><div class="form-group"><label>إلى شفت</label><select class="form-control" id="hoToShift"><option value="مسائي">مسائي 🌙</option><option value="صباحي">صباحي ☀️</option></select></div></div><div class="form-group"><label>الأولوية</label><select class="form-control" id="hoPrio"><option value="عادي">عادي</option><option value="متوسط">متوسط</option><option value="عاجل 🔥">عاجل 🔥</option></select></div><div class="form-group"><label>ملخص حالة الشفت</label><textarea class="form-control" id="hoSummary" rows="3" required placeholder="ملخص التذاكر والأعمال المنجزة..."></textarea></div><div class="form-group"><label>الأعطال المعلقة / الملاحظات الهامة</label><textarea class="form-control" id="hoPendingFaults" rows="2" placeholder="أرقام الكابينات أو التذاكر المفتوحة إن وجدت..."></textarea></div><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px"><button type="button" class="btn-outline" onclick="closeModal('handoverModal')">إلغاء</button><button type="submit" class="btn-anim">إرسال تسليم الشفت ✓</button></div></form></div></div>
@@ -485,11 +452,11 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
     import { getAuth, setPersistence, browserLocalPersistence, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, updatePassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-    import { getFirestore, collection, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, query, where, arrayUnion } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+    import { initializeFirestore, collection, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, query, where, arrayUnion } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
     import { getMessaging, getToken, onMessage } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-messaging.js";
 
     const firebaseConfig = { apiKey: "AIzaSyDjM8g_rEL_qFxeaQED_WI0zrcA8MjxaD8", authDomain: "hr01-418c5.firebaseapp.com", projectId: "hr01-418c5", storageBucket: "hr01-418c5.firebasestorage.app", messagingSenderId: "826053020125", appId: "1:826053020125:web:b266da56952aeb195bce34", measurementId: "G-V8P4PPRM2Y" };
-    const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app);
+    const app = initializeApp(firebaseConfig), auth = getAuth(app), db = initializeFirestore(app, { experimentalForceLongPolling: true });
     const secondaryApp = initializeApp(firebaseConfig, "Secondary"), secondaryAuth = getAuth(secondaryApp);
 
     const persistenceReady = setPersistence(auth, browserLocalPersistence).catch(() => {});
@@ -536,11 +503,11 @@
     window.enableBrowserNotifications = async () => {
       if (!('Notification' in window) || !('serviceWorker' in navigator)) return showToast('المتصفح لا يدعم إشعارات Firebase');
       const perm = await Notification.requestPermission(); updateNotifButtonUI(); if (perm !== 'granted') return showToast('لم يتم منح إذن الإشعارات');
-      await registerFcmToken(true); try { new Notification('Madar net HR', { body: 'ستصلك الإشعارات الفورية على هذا الجهاز ✓', icon: 'logo.png' }); } catch {}
+      await registerFcmToken(true); try { new Notification('Madar net HR', { body: 'ستصلك الإشعارات الفورية على هذا الجهاز ✓', icon: 'logo.svg' }); } catch {}
     };
     function pushDeviceNotification(n) {
       if (!notifPrimed || alertedNotifIds.has(n.id)) return; alertedNotifIds.add(n.id);
-      if ('Notification' in window && Notification.permission === 'granted') { try { new Notification(n.title || 'Madar net', { body: n.msg || '', icon: 'logo.png' }); } catch {} }
+      if ('Notification' in window && Notification.permission === 'granted') { try { new Notification(n.title || 'Madar net', { body: n.msg || '', icon: 'logo.svg' }); } catch {} }
       showToast(`🔔 ${n.title}: ${n.msg}`);
     }
     window.openNotificationsPage = () => { navigateTo('notifications'); markAllNotificationsRead(true); };
