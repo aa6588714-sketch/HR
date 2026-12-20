@@ -17,8 +17,8 @@ messaging.onBackgroundMessage((payload) => {
   const title = payload.notification?.title || "Madar net HR";
   const options = {
     body: payload.notification?.body || "لديك إشعار جديد",
-    icon: "./logo.png",
-    badge: "./logo.png",
+    icon: "./logo.svg",
+    badge: "./logo.svg",
     dir: "rtl",
     lang: "ar"
   };
